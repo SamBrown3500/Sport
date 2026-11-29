@@ -1,4 +1,4 @@
-# hardwoodnarratives.com
+# hindsighthoops.com
 
 A calendar of NBA history. The site name lives in `src/site.ts`; change it there and the header, footer and tab title follow. Browse by decade, year, month or day back to 1900, or search any date, player, team or story and every related narrative comes up in date order.
 
