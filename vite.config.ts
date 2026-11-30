@@ -8,7 +8,7 @@ export default defineConfig({
   plugins: [
     react(),
     viteSingleFile(),
-    // Fills %SITE_NAME% in index.html from src/site.ts.
-    { name: 'site-name', transformIndexHtml: (html) => html.replaceAll('%SITE_NAME%', site.name) },
+    // Fills %SITE_NAME% and %SITE_DESCRIPTION% in index.html from src/site.ts.
+    { name: 'site-name', transformIndexHtml: (html) => html.replaceAll('%SITE_NAME%', site.name).replaceAll('%SITE_DESCRIPTION%', site.description) },
   ],
 });

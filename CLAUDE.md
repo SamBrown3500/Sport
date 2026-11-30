@@ -1,4 +1,4 @@
-# hardwoodnarratives.com
+# hindsighthoops.com
 
 Calendar of NBA (basketball only) narratives. The site name is set once in `src/site.ts`. Vite + React + TypeScript, data in `src/data/*.ts`, all page reads go through `src/lib/db.ts`.
 

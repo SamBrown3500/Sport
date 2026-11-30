@@ -76,7 +76,7 @@ export default function App() {
       <header className="masthead">
         <div className="masthead-inner">
           <a className="brand" href={href.home}>
-            {site.brand[0]}<span>{site.brand[1]}</span>
+            {site.brand[0]} <span>{site.brand[1]}</span>
           </a>
           <form className="searchbar" role="search" onSubmit={(e) => { e.preventDefault(); location.hash = 'search'; }}>
             <label htmlFor="q" className="visually-hidden">Search dates, players, teams and stories</label>
