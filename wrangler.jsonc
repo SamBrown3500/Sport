@@ -1,8 +1,9 @@
-// Cloudflare settings for the live site (the Worker "sport", deployed from main).
+// Cloudflare settings for the live site, deployed from main. No "name" here: the
+// Worker's name comes from the Cloudflare dashboard and its deploy command, and
+// Cloudflare stops the build if the two differ.
 // "single-page-application" serves index.html for every page address, such as
 // /story-the-decision, so each page has its own link that search engines can index.
 {
-  "name": "sport",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
