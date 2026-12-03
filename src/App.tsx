@@ -4,6 +4,7 @@ import {
 } from './pages';
 import { href, useRoute, type Route } from './lib/router';
 import { site } from './site';
+import { Logo } from './logo';
 import { ForumNewPage, ForumPage, ForumThreadPage } from './forum';
 import { Home, TimelinePage } from './visual';
 import { MovePage, MovesPage, OffseasonPage } from './moves';
@@ -76,6 +77,7 @@ export default function App() {
       <header className="masthead">
         <div className="masthead-inner">
           <a className="brand" href={href.home}>
+            <Logo />
             {site.brand[0]} <span>{site.brand[1]}</span>
           </a>
           <form className="searchbar" role="search" onSubmit={(e) => { e.preventDefault(); location.hash = 'search'; }}>
