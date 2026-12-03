@@ -1,0 +1,11 @@
+// Cloudflare settings for the live site (the Worker "sport", deployed from main).
+// "single-page-application" serves index.html for every page address, such as
+// /story-the-decision, so each page has its own link that search engines can index.
+{
+  "name": "sport",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "single-page-application"
+  }
+}

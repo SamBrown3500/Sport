@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import {
   CategoryPage, Day, NotionsPage, Decade, Directory, Month, NotFound, OnThisDay, PlayerPage, SearchPage, SeasonPage, SeasonsPage, SourcePage, SourcesPage, StoryPage, TeamPage, Year,
 } from './pages';
-import { href, useRoute, type Route } from './lib/router';
+import { href, keyOf, navigate, useRoute, usePaths, type Route } from './lib/router';
+import { fullTitle, pageMeta } from './lib/pages';
 import { site } from './site';
 import { ForumNewPage, ForumPage, ForumThreadPage } from './forum';
 import { Home, TimelinePage } from './visual';
@@ -56,6 +57,26 @@ export default function App() {
 
   useEffect(() => store.set('q', query), [query]);
 
+  // Each page's own title, description and address, for browser tabs and search engines.
+  useEffect(() => {
+    document.title = fullTitle(route);
+    const meta = (selector: string, attr: string, value: string) => {
+      document.querySelectorAll(selector).forEach((el) => el.setAttribute(attr, value));
+    };
+    const description = pageMeta(route).description ?? site.description;
+    meta('meta[name="description"], meta[property="og:description"]', 'content', description);
+    meta('meta[property="og:title"]', 'content', document.title);
+    if (usePaths) {
+      let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.appendChild(canonical);
+      }
+      canonical.href = `https://${site.domain}/${keyOf(location.pathname)}`;
+    }
+  }, [route]);
+
   // "/" focuses search, like most reference sites.
   useEffect(() => {
     const on = (e: KeyboardEvent) => {
@@ -68,7 +89,7 @@ export default function App() {
 
   const onType = (value: string) => {
     setQuery(value);
-    if (route.page !== 'search' && value.trim()) location.hash = 'search';
+    if (route.page !== 'search' && value.trim()) navigate(href.search);
   };
 
   return (
@@ -78,7 +99,7 @@ export default function App() {
           <a className="brand" href={href.home}>
             {site.brand[0]} <span>{site.brand[1]}</span>
           </a>
-          <form className="searchbar" role="search" onSubmit={(e) => { e.preventDefault(); location.hash = 'search'; }}>
+          <form className="searchbar" role="search" onSubmit={(e) => { e.preventDefault(); navigate(href.search); }}>
             <label htmlFor="q" className="visually-hidden">Search dates, players, teams and stories</label>
             <input id="q" ref={input} type="search" autoComplete="off" value={query}
               placeholder="Search a date, player, team or story"

@@ -4,7 +4,7 @@ import type { Story } from './data/types';
 import { NOTION_VERDICTS } from './data/notions';
 import { allStories, getStory } from './lib/db';
 import { formatDate } from './lib/dates';
-import { href } from './lib/router';
+import { href, navigate } from './lib/router';
 import { notionFor } from './lib/notions';
 import { currentSeason, FIRST_SEASON, seasonLabel, seasonOf } from './lib/seasons';
 import {
@@ -193,7 +193,7 @@ export function ForumNewPage({ kind, story: storyId }: { kind: 'debate' | 'sugge
           expected: clean(expected, LIMITS.field), happened: clean(happened, LIMITS.field) || undefined,
           link: safeLink(link),
         });
-      location.hash = href.forumThread(id).slice(1);
+      navigate(href.forumThread(id));
     } catch {
       setError("That didn't save. Try again in a moment.");
       setBusy(false);
@@ -311,7 +311,7 @@ export function ForumThreadPage({ id }: { id: string }) {
   const tally = stanceTally(replies);
   const remove = async () => {
     await forum.removeThread(t.id);
-    location.hash = href.forum.slice(1);
+    navigate(href.forum);
   };
   return (
     <>
