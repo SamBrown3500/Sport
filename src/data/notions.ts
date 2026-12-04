@@ -611,4 +611,8 @@ export const notions: Record<string, Notion> = {
   "sixers-trade-wilt-to-lakers-1968": ["Adding Chamberlain to West and Baylor made the Lakers the team to beat.", "They went 55-27 and reached the Finals but lost Game 7 at home to Boston.", 'mixed'],
   "lakers-11-5-favorites-1969-finals": ["Las Vegas made the Lakers 11-5 Finals favorites over Boston because of Chamberlain.", "Boston won Game 7 at the Forum, 108-106.", 'busted'],
   "underdog-celtics-wilt-benched-1969": ["With Chamberlain, the Lakers were expected to be invincible.", "The underdog Celtics won Game 7 while van Breda Kolff kept a hurt Chamberlain on the bench.", 'busted'],
+  "sonics-5-17-to-finals-1978": ["Seattle started 5-17 with a rebuilt roster and fired its coach.", "Under Lenny Wilkens it went 42-18 and reached the Finals, losing Game 7 at home.", 'mixed'],
+  "watch-out-for-kareems-lakers-1978": ["In March the surging Lakers looked like a title contender.", "They went 45-37 and lost to Seattle in the first round.", 'busted'],
+  "magic-wants-out-westhead-fired-1981": ["Eleven games in, the Lakers were in turmoil: Magic asked to be traded and Westhead was fired the next day.", "Under Riley they went 50-21 and won the title, with Johnson the Finals MVP.", 'busted'],
+  "champion-lakers-win-flip-take-worthy-1982": ["Worthy was the expected No. 1 pick, ahead of Cummings and Wilkins.", "Worthy won three titles, Cummings was Rookie of the Year, and Wilkins had the biggest career.", 'mixed'],
 };

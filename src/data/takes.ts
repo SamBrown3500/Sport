@@ -648,4 +648,8 @@ export const takes: Record<string, string> = {
   "sixers-trade-wilt-to-lakers-1968": "Trading for Wilt was supposed to make the 1968-69 Lakers the team to beat, and they did reach the Finals, but they lost Game 7 at home to Boston.",
   "lakers-11-5-favorites-1969-finals": "Vegas made the Lakers 11-5 favorites in the 1969 Finals because of Wilt, but the Celtics won Game 7 at the Forum.",
   "underdog-celtics-wilt-benched-1969": "With Wilt the Lakers were supposed to be invincible, but the underdog Celtics won Game 7 while a hurt Chamberlain sat on the bench.",
+  "sonics-5-17-to-finals-1978": "The 1977-78 Sonics started 5-17 and looked lost, but Lenny Wilkens took over and they reached the Finals.",
+  "watch-out-for-kareems-lakers-1978": "In March 1978 Kareem's Lakers looked like a title threat, but they lost in the first round to Seattle.",
+  "magic-wants-out-westhead-fired-1981": "Magic asking out and getting his coach fired looked like a mess in November 1981, but the Lakers won the title under Pat Riley.",
+  "champion-lakers-win-flip-take-worthy-1982": "Worthy was the obvious No. 1 pick in 1982 and won three titles, but Dominique Wilkins, taken third, had the bigger career.",
 };
