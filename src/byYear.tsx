@@ -14,6 +14,8 @@ import { matchesSource, type SourceFilter } from './lib/filters';
 import { normalize } from './lib/search';
 import { FilterBox, SourcePicker } from './filterBar';
 import { Headshot, TeamBadge, TeamBanner, TeamTheme } from './teamLook';
+import { CareerChart } from './timelineLook';
+import { careerHighlights, statsFor } from './lib/playerStats';
 
 /*
  * The year-over-year layer (gam, 2026-11-26): team and player pages read as a
@@ -234,6 +236,8 @@ export function PlayerPage({ id }: { id: string }) {
   if (!p) return null;
   const groups = bySeason(list);
   const notes = notionsIn(list).sort(newestFirst);
+  const stats = statsFor(id);
+  const highlights = careerHighlights(stats);
   const first = groups[groups.length - 1]?.[0];
   const last = groups[0]?.[0];
   return (
@@ -246,28 +250,12 @@ export function PlayerPage({ id }: { id: string }) {
         {first !== undefined && (
           <p className="lede">{list.length} narratives from {seasonLabel(first)}{last !== first ? ` to ${seasonLabel(last)}` : ''}, {notes.length} with a preconceived notion.</p>
         )}
+        {highlights.length > 0 && <ul className="tl-awards">{highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
       </PageHead>
       </div>
-      <Section title="Year by year" count={groups.length}>
-        <p className="section-lede">One line per season: the stories told about {p.name} that year. A dot marks a preconceived notion: <span className="nv-dot nv-busted" /> busted, <span className="nv-dot nv-mixed" /> partly right, <span className="nv-dot nv-held" /> held.</p>
-        {groups.length ? (
-          <div className="table-wrap">
-            <table className="stats yby">
-              <thead><tr><th scope="col">Season</th><th scope="col">Teams</th><th scope="col">The story that season</th></tr></thead>
-              <tbody>
-                {groups.map(([season, stories]) => (
-                  <tr key={season}>
-                    <th scope="row"><a href={href.season(season)}>{seasonLabel(season)}</a></th>
-                    <td className="wrap">{[...new Set(stories.flatMap((s) => s.teams))].slice(0, 3).map((t) => (
-                      <a key={t} href={href.team(t)} className="tm">{getTeam(t)?.name.split(' ').slice(-1)[0]}</a>
-                    ))}</td>
-                    <td className="wrap"><Headlines stories={stories} /></td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        ) : <Empty>No narratives on file yet.</Empty>}
+      <Section title="Career at a glance" count={groups.length}>
+        <p className="section-lede">One column per season and one block per narrative about {p.name}, coloured by how its preconceived notion turned out. Click a season to see that year's stats, playoff finish and awards, and its narratives.</p>
+        {groups.length || stats.length ? <CareerChart id={id} name={p.name} stories={list} /> : <Empty>No narratives on file yet.</Empty>}
       </Section>
       <Section title="Preconceived notions" count={notes.length} aside={<Tally list={notes} />}>
         <NotionsTable list={notes} />
