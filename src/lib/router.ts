@@ -1,10 +1,23 @@
 import { useEffect, useState } from 'react';
+import { site } from '../site';
 
 /*
- * Hash routes use only letters, digits and hyphens (e.g. #day-1962-03-02) so a
- * link to any page can be copied and shared, including from the hosted preview.
- * When this moves to a server-rendered app these become real paths like /1962/03/02.
+ * Every page has a key made of letters, digits and hyphens (e.g. day-1962-03-02).
+ * On the live site the key is the path (hindsighthoops.com/day-1962-03-02), so
+ * search engines can index each page; Cloudflare serves index.html for every
+ * path (see wrangler.jsonc). In the hosted preview, which is a single file, the
+ * key is the hash instead (#day-1962-03-02). Old hash links still work on the
+ * live site and are moved to their path.
  */
+
+/** True on the live site (and local dev), where pages have real paths. */
+export const usePaths: boolean = (() => {
+  if (typeof location === 'undefined' || !/^https?:$/.test(location.protocol)) return false;
+  const h = location.hostname;
+  return h === site.domain || h.endsWith(`.${site.domain}`) || h.endsWith('.workers.dev') || h === 'localhost' || h === '127.0.0.1';
+})();
+
+const link = (key: string) => (usePaths ? `/${key}` : `#${key}`);
 export type Route =
   | { page: 'home' }
   | { page: 'search' }
@@ -71,35 +84,35 @@ export function parse(hash: string): Route {
 const p2 = (n: number) => String(n).padStart(2, '0');
 
 export const href = {
-  home: '#',
-  search: '#search',
-  decade: (d: number) => `#decade-${d}`,
-  year: (y: number) => `#year-${y}`,
-  month: (y: number, m: number) => `#month-${y}-${p2(m)}`,
-  day: (y: number, m: number, d: number) => `#day-${y}-${p2(m)}-${p2(d)}`,
-  onThisDay: (m?: number, d?: number) => (m && d ? `#on-this-day-${p2(m)}-${p2(d)}` : '#on-this-day'),
-  story: (id: string) => `#story-${id}`,
-  player: (id: string) => `#player-${id}`,
-  team: (id: string) => `#team-${id}`,
-  players: '#players',
-  teams: '#teams',
-  sources: '#sources',
-  source: (id: string) => `#source-${id}`,
-  seasons: '#nba-seasons',
-  season: (start: number) => `#nba-season-${start}`,
-  category: (id: string) => `#category-${id}`,
-  notions: '#notions',
-  notionsBy: (v: 'busted' | 'held' | 'mixed' | 'open') => `#notions-${v}`,
-  forum: '#forum',
-  forumTab: (t: 'debates' | 'suggestions') => `#forum-${t}`,
-  forumThread: (id: string) => `#forum-thread-${id}`,
-  forumSuggest: '#forum-suggest',
-  forumDebate: (story?: string) => (story ? `#forum-debate-${story}` : '#forum-debate'),
-  timeline: '#timeline',
-  moves: '#moves',
-  movesBy: (f: string) => `#moves-${f}`,
-  move: (id: string) => `#move-${id}`,
-  offseason: (year: number) => `#offseason-${year}`,
+  home: usePaths ? '/' : '#',
+  search: link('search'),
+  decade: (d: number) => link(`decade-${d}`),
+  year: (y: number) => link(`year-${y}`),
+  month: (y: number, m: number) => link(`month-${y}-${p2(m)}`),
+  day: (y: number, m: number, d: number) => link(`day-${y}-${p2(m)}-${p2(d)}`),
+  onThisDay: (m?: number, d?: number) => (m && d ? link(`on-this-day-${p2(m)}-${p2(d)}`) : link('on-this-day')),
+  story: (id: string) => link(`story-${id}`),
+  player: (id: string) => link(`player-${id}`),
+  team: (id: string) => link(`team-${id}`),
+  players: link('players'),
+  teams: link('teams'),
+  sources: link('sources'),
+  source: (id: string) => link(`source-${id}`),
+  seasons: link('nba-seasons'),
+  season: (start: number) => link(`nba-season-${start}`),
+  category: (id: string) => link(`category-${id}`),
+  notions: link('notions'),
+  notionsBy: (v: 'busted' | 'held' | 'mixed' | 'open') => link(`notions-${v}`),
+  forum: link('forum'),
+  forumTab: (t: 'debates' | 'suggestions') => link(`forum-${t}`),
+  forumThread: (id: string) => link(`forum-thread-${id}`),
+  forumSuggest: link('forum-suggest'),
+  forumDebate: (story?: string) => (story ? link(`forum-debate-${story}`) : link('forum-debate')),
+  timeline: link('timeline'),
+  moves: link('moves'),
+  movesBy: (f: string) => link(`moves-${f}`),
+  move: (id: string) => link(`move-${id}`),
+  offseason: (year: number) => link(`offseason-${year}`),
 };
 
 /** Link for a partial ISO date at whatever precision it has. */
@@ -110,15 +123,52 @@ export function hrefForDate(date: string): string {
   return href.year(y);
 }
 
+/** The page key from a link made by `href` ('/story-x' or '#story-x' -> 'story-x'). */
+export const keyOf = (link: string) => link.replace(/^[/#]/, '');
+
+function currentKey(): string {
+  if (!usePaths) return keyOf(location.hash);
+  // An old hash link (#story-x) on the live site: move it to its path.
+  if (location.hash.length > 1 && parse(location.hash).page !== 'home') {
+    history.replaceState(null, '', `/${keyOf(location.hash)}`);
+  }
+  return keyOf(location.pathname);
+}
+
+const NAV = 'hh:navigate';
+
+/** Go to a page made by `href`, from code (links navigate on their own). */
+export function navigate(to: string) {
+  if (!usePaths) { location.hash = keyOf(to); return; }
+  if (to !== location.pathname) history.pushState(null, '', to);
+  window.dispatchEvent(new Event(NAV));
+}
+
+/** On the live site, keep clicks on the site's own links inside the app. */
+function onClick(e: MouseEvent) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = (e.target as Element | null)?.closest?.('a');
+  if (!a || a.target || a.hasAttribute('download')) return;
+  const to = a.getAttribute('href');
+  if (!to || !to.startsWith('/') || to.startsWith('//')) return;
+  e.preventDefault();
+  navigate(to);
+}
+
 export function useRoute(): Route {
-  const [route, setRoute] = useState(() => parse(location.hash));
+  const [route, setRoute] = useState(() => parse(currentKey()));
   useEffect(() => {
     const on = () => {
-      setRoute(parse(location.hash));
+      setRoute(parse(currentKey()));
       window.scrollTo(0, 0);
     };
-    window.addEventListener('hashchange', on);
-    return () => window.removeEventListener('hashchange', on);
+    const events = usePaths ? ['popstate', NAV] : ['hashchange'];
+    for (const ev of events) window.addEventListener(ev, on);
+    if (usePaths) document.addEventListener('click', onClick);
+    return () => {
+      for (const ev of events) window.removeEventListener(ev, on);
+      document.removeEventListener('click', onClick);
+    };
   }, []);
   return route;
 }
