@@ -162,7 +162,9 @@ function StatLine({ row }: { row: SeasonStats }) {
   );
 }
 
-function SeasonPanel({ name, season, stories, row }: { name: string; season: number; stories: Story[]; row?: SeasonStats }) {
+function SeasonPanel({ name, season, stories, row, hasStats }: { name: string; season: number; stories: Story[]; row?: SeasonStats; hasStats: boolean }) {
+  const dnp = row && !row.g && /^Did not play/.test(row.team) ? row.team.replace(/^Did not play\s*-?\s*/, '') : undefined;
+  if (dnp !== undefined) row = undefined;
   const awards = row ? awardsFor(row) : [];
   const po = row ? (season > LAST_BBREF_SEASON ? { head: 'Season in progress', rest: '', won: false } : playoffLine(row)) : undefined;
   return (
@@ -180,7 +182,7 @@ function SeasonPanel({ name, season, stories, row }: { name: string; season: num
               : <li className="is-minor">No awards or votes</li>}
           </ul>
         </>
-      ) : null}
+      ) : hasStats ? <p className="tl-po">{dnp !== undefined ? <><strong>Did not play</strong>{dnp ? `: ${dnp.replace(/^\((.*)\)$/, '$1')}` : ''}</> : <span className="muted">No NBA or ABA games that season</span>}</p> : null}
       <p className="tl-count">{stories.length ? `${stories.length} narrative${stories.length > 1 ? 's' : ''} about ${name} that season` : 'No narratives on file for this season yet'}</p>
       {stories.map((s) => <TimelineCard key={s.id} story={s} showNotion showYear />)}
     </div>
@@ -192,7 +194,7 @@ export function CareerChart({ id, name, stories }: { id: string; name: string; s
   const stats = statsFor(id);
   const bySeason = new Map<number, Story[]>();
   for (const s of stories) bySeason.set(seasonOf(s), [...(bySeason.get(seasonOf(s)) ?? []), s]);
-  const statSeasons = stats.map((r) => r.season);
+  const statSeasons = stats.filter((r) => r.g).map((r) => r.season);
   const all = [...new Set([...statSeasons, ...bySeason.keys()])].sort((a, b) => a - b);
   // Fill the gaps so the chart reads as a continuous career.
   const seasons = all.length ? Array.from({ length: all[all.length - 1] - all[0] + 1 }, (_, i) => all[0] + i) : [];
@@ -224,7 +226,7 @@ export function CareerChart({ id, name, stories }: { id: string; name: string; s
         })}
       </div>
       <VerdictLegend open extra="a gray dash means no narratives that season yet" />
-      <SeasonPanel name={name} season={chosen} stories={bySeason.get(chosen) ?? []} row={stats.find((r) => r.season === chosen)} />
+      <SeasonPanel name={name} season={chosen} stories={bySeason.get(chosen) ?? []} row={stats.find((r) => r.season === chosen)} hasStats={stats.length > 0} />
       {stats.length > 0 && <p className="note">Season stats pulled from Basketball Reference on {PLAYER_STATS_PULLED}.</p>}
     </>
   );

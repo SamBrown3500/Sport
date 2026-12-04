@@ -33,8 +33,8 @@ export const bbrefPlayerUrl = (id: string): string | undefined => {
 export const ordinal = (n: number) => n + ((n % 100 > 10 && n % 100 < 14) ? 'th' : (['th', 'st', 'nd', 'rd'][n % 10] ?? 'th'));
 
 const AWARD_NAMES: Record<string, string> = {
-  MVP: 'MVP', ROY: 'Rookie of the Year', DPOY: 'Defensive Player of the Year', SMOY: 'Sixth Man of the Year',
-  MIP: 'Most Improved Player', CPOY: 'Clutch Player of the Year', 'Finals MVP': 'Finals MVP',
+  MVP: 'MVP', ROY: 'Rookie of the Year', DPOY: 'Defensive Player of the Year', SMOY: 'Sixth Man of the Year', '6MOY': 'Sixth Man of the Year',
+  MIP: 'Most Improved Player', CPOY: 'Clutch Player of the Year', 'Finals MVP': 'Finals MVP', 'ABA Playoffs': 'ABA Playoffs MVP',
 };
 
 export interface Award { label: string; top?: boolean; minor?: boolean }
@@ -61,7 +61,8 @@ const ROUNDS: Record<string, string> = {
   FIN: 'the Finals', ECF: 'the East finals', WCF: 'the West finals', ECS: 'the East semifinals', WCS: 'the West semifinals',
   EC1: 'the East first round', WC1: 'the West first round', DF: 'the division finals', DSF: 'the division semifinals',
   ESF: 'the East semifinals', WSF: 'the West semifinals', EDF: 'the East division finals', WDF: 'the West division finals',
-  EDS: 'the East division semifinals', WDS: 'the West division semifinals', QF: 'the quarterfinals', SF: 'the semifinals',
+  EDS: 'the East division semifinals', WDS: 'the West division semifinals', QF: 'the quarterfinals', SF: 'the semifinals', SMI: 'the semifinals',
+  CDS: 'the Central division semifinals', EDR: 'the East division playoffs', WDR: 'the West division playoffs',
 };
 
 /** How the player's playoffs ended that season, in words. */
