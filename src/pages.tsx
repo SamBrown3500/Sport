@@ -14,6 +14,7 @@ import { FIRST_YEAR, MONTHS, daysInMonth, formatDate, formatSpan, iso, span } fr
 import { href, hrefForDate } from './lib/router';
 import { search } from './lib/search';
 import { SeasonFacts } from './seasonFacts';
+import { MonthBar, TimelineCard, VerdictLegend, YearFacts, YearTimeline } from './timelineLook';
 export { NotionsPage } from './byYear';
 import { matchesSource, matchesVerdict, outletId, outletOf, outlets, sourceMatches, verdictOf, type SourceFilter, type VerdictFilter } from './lib/filters';
 import { FilterBox, SourcePicker, VerdictToggle } from './filterBar';
@@ -187,17 +188,8 @@ export function Year({ year }: { year: number }) {
         </p>
         <SeasonLinks seasons={seasonsInYear(year).filter((s) => s <= currentSeason())} />
       </PageHead>
-      <div className="monthgrid">
-        {MONTHS.map((name, i) => {
-          const n = byMonth.find((m) => m.month === i + 1)?.stories.length ?? 0;
-          return (
-            <a key={name} href={href.month(year, i + 1)} className={n ? '' : 'is-quiet'}>
-              <strong>{name.slice(0, 3)}</strong>
-              <span>{n || '—'}</span>
-            </a>
-          );
-        })}
-      </div>
+      <YearFacts season={year - 1} />
+      <MonthBar year={year} counts={MONTHS.map((_, i) => byMonth.find((m) => m.month === i + 1)?.stories.length ?? 0)} />
       {list.length > 0 && (
         <div className="yearbar">
           <label className="teampick">
@@ -218,27 +210,14 @@ export function Year({ year }: { year: number }) {
         <>
           <Section title={team === 'all' ? 'Moments, month by month' : `${teamName} moments, month by month`} count={events.length}>
             {byMonth.length || undated.length ? (
-              <div className="byseason">
-                {byMonth.map((m) => (
-                  <div key={m.month} className="byseason-group">
-                    <h3>
-                      <a href={href.month(year, m.month)}>{m.name}</a>
-                      <small className="muted"> · {seasonLabel(m.month >= 7 ? year : year - 1)} season{m.month === 6 ? ', Finals and draft' : m.month === 7 ? ', free agency' : m.month === 2 ? ', trade deadline' : ''}</small>
-                    </h3>
-                    <Timeline stories={m.stories} showYear={false} />
-                  </div>
-                ))}
-                {undated.length > 0 && (
-                  <div className="byseason-group">
-                    <h3>Sometime in {year}</h3>
-                    <Timeline stories={undated} showYear={false} />
-                  </div>
-                )}
-              </div>
+              <>
+                <VerdictLegend />
+                <YearTimeline year={year} stories={events} />
+              </>
             ) : <Empty>No dated moments on file{team === 'all' ? '' : ` for the ${teamName}`} this year yet.</Empty>}
           </Section>
           <Section title="Storylines running this year" count={ongoing.length}>
-            <Timeline stories={ongoing} empty="No long-running storylines cover this year yet." />
+            {ongoing.length ? ongoing.map((s) => <TimelineCard key={s.id} story={s} showYear />) : <Empty>No long-running storylines cover this year yet.</Empty>}
           </Section>
         </>
       ) : (
