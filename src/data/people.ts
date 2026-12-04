@@ -479,6 +479,7 @@ export const players: Player[] = [
   { id: 'doug-christie', name: 'Doug Christie', league: 'NBA' },
   { id: 'bill-walton', name: 'Bill Walton', league: 'NBA' },
   { id: 'maurice-lucas', name: 'Maurice Lucas', league: 'NBA' },
+  { id: 'bill-van-breda-kolff', name: 'Bill van Breda Kolff', league: 'NBA', aliases: ['Butch van Breda Kolff', 'Van Breda Kolff'] },
   { id: 'jack-ramsay', name: 'Jack Ramsay', league: 'NBA', aliases: ['Dr. Jack'] },
   { id: 'terry-porter', name: 'Terry Porter', league: 'NBA' },
   { id: 'paul-allen', name: 'Paul Allen', league: 'NBA' },
