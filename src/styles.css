@@ -66,6 +66,7 @@ h1, h2, h3 { font-family: var(--body); font-weight: 800; line-height: 1.15; text
 .masthead-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 22px; padding-block: 10px; }
 .brand { font: 700 22px/1 var(--display); letter-spacing: -0.01em; color: var(--board-ink); }
 .brand span { color: var(--board-accent); }
+.brand .logo { display: inline-block; vertical-align: -6px; margin-right: 8px; flex: none; }
 .brand:hover { text-decoration: none; }
 .searchbar { flex: 1 1 260px; min-width: 0; }
 .searchbar input {
