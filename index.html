@@ -5,9 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="claude:viewport-fit-sides" content="cover" />
     <title>%SITE_NAME%</title>
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebSite", "@id": "https://%SITE_DOMAIN%/#website", "name": "%SITE_NAME%", "url": "https://%SITE_DOMAIN%/", "publisher": { "@id": "https://%SITE_DOMAIN%/#organization" } },
+          { "@type": "Organization", "@id": "https://%SITE_DOMAIN%/#organization", "name": "%SITE_NAME%", "url": "https://%SITE_DOMAIN%/", "logo": "https://%SITE_DOMAIN%/logo.png" }
+        ]
+      }
+    </script>
     <meta name="description" content="%SITE_DESCRIPTION%" />
     <meta property="og:site_name" content="%SITE_NAME%" />
     <meta property="og:title" content="%SITE_NAME%" />
