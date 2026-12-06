@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { site } from '../site';
+import { isGuide } from './guideList';
 
 /*
  * Every page has a key made of letters, digits and hyphens (e.g. day-1962-03-02).
@@ -43,7 +44,9 @@ export type Route =
   | { page: 'timeline' }
   | { page: 'moves'; filter?: string }
   | { page: 'move'; id: string }
-  | { page: 'offseason'; year: number };
+  | { page: 'offseason'; year: number }
+  | { page: 'guides' }
+  | { page: 'guide'; id: string };
 
 export function parse(hash: string): Route {
   const h = hash.replace(/^#/, '');
@@ -74,6 +77,8 @@ export function parse(hash: string): Route {
   if ((m = h.match(/^moves-(trade|signing|draft-deal|deadline|blockbuster|misses)$/))) return { page: 'moves', filter: m[1] };
   if ((m = h.match(/^move-([a-z0-9-]+)$/))) return { page: 'move', id: m[1] };
   if ((m = h.match(/^offseason-(\d{4})$/))) return { page: 'offseason', year: Number(m[1]) };
+  if (h === 'nba-questions') return { page: 'guides' };
+  if (isGuide(h)) return { page: 'guide', id: h };
   if (h === 'sources') return { page: 'sources' };
   if (h === 'search') return { page: 'search' };
   if (h === 'players') return { page: 'players' };
@@ -113,6 +118,8 @@ export const href = {
   movesBy: (f: string) => link(`moves-${f}`),
   move: (id: string) => link(`move-${id}`),
   offseason: (year: number) => link(`offseason-${year}`),
+  guides: link('nba-questions'),
+  guide: (id: string) => link(id),
 };
 
 /** Link for a partial ISO date at whatever precision it has. */
