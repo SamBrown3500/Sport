@@ -1,0 +1,172 @@
+import { Crumbs, Empty, PageHead, Section } from './components';
+import { NotionsTable, VerdictTag } from './byYear';
+import { MovesTable } from './moves';
+import { NotFound } from './pages';
+import { allMoves, biggestSwing } from './lib/moves';
+import { GUIDES, biggestUpsets, bustedNotions, draftNotions, finalsRows, getGuide, mvpRows, type GuideId } from './lib/guides';
+import { href } from './lib/router';
+import { seasonLabel } from './lib/seasons';
+
+/* Question pages built for common searches; see src/lib/guides.ts. */
+
+const share = (v: number | null) => (v === null ? '—' : v.toFixed(3).replace(/^0/, ''));
+const pct = (v: number) => v.toFixed(3).replace(/^0/, '');
+
+function FinalsFavorites() {
+  const rows = finalsRows();
+  return (
+    <div className="table-wrap">
+      <table className="stats notions">
+        <thead>
+          <tr><th scope="col">Season</th><th scope="col">Finals</th><th scope="col">Expected at the time</th><th scope="col">Verdict</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.season}>
+              <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
+              <td className="wrap"><strong>{r.winner}</strong> beat {r.loser}, {r.result}</td>
+              <td className="wrap">{r.notion ? <>{r.notion.expected} <a href={href.story(r.notion.story.id)}>Read the narrative</a></> : '—'}</td>
+              <td>{r.notion ? <VerdictTag verdict={r.notion.verdict} /> : null}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function MvpDebates() {
+  const rows = mvpRows();
+  return (
+    <div className="table-wrap">
+      <table className="stats">
+        <thead>
+          <tr><th scope="col">Season</th><th scope="col">MVP</th><th scope="col" className="num">Share</th><th scope="col">Runner-up</th><th scope="col" className="num">Share</th><th scope="col">The debate</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.season}>
+              <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
+              <td><strong>{r.winner[1]}</strong> <span className="note">{r.winner[2]}</span></td>
+              <td className="num">{share(r.winner[4])}</td>
+              <td>{r.runnerUp ? <>{r.runnerUp[1]} <span className="note">{r.runnerUp[2]}</span></> : '—'}</td>
+              <td className="num">{r.runnerUp ? share(r.runnerUp[4]) : '—'}</td>
+              <td className="wrap">{r.story ? <a href={href.story(r.story.id)}>{r.story.title}</a> : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function PlayoffUpsets() {
+  const rows = biggestUpsets();
+  if (!rows.length) return <Empty>No upsets on file.</Empty>;
+  return (
+    <div className="table-wrap">
+      <table className="stats">
+        <thead>
+          <tr><th scope="col">Season</th><th scope="col">Round</th><th scope="col">Winner</th><th scope="col" className="num">W-L</th><th scope="col">Beat</th><th scope="col" className="num">W-L</th><th scope="col" className="num">Series</th><th scope="col" className="num">Pct gap</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r, i) => (
+            <tr key={i}>
+              <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
+              <td>{r.series[0]}</td>
+              <td><strong>{r.winner.team}</strong></td>
+              <td className="num">{r.winner.wins}-{r.winner.losses}</td>
+              <td>{r.loser.team}</td>
+              <td className="num">{r.loser.wins}-{r.loser.losses}</td>
+              <td className="num">{r.series[3]}</td>
+              <td className="num">{pct(r.gap)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Body({ id }: { id: GuideId }) {
+  switch (id) {
+    case 'nba-finals-favorites-every-year':
+      return (
+        <Section title="Every Finals, newest first">
+          <FinalsFavorites />
+        </Section>
+      );
+    case 'nba-mvp-debates':
+      return (
+        <Section title="Every MVP vote, newest first">
+          <MvpDebates />
+        </Section>
+      );
+    case 'nba-draft-busts-and-steals':
+      return (
+        <Section title="Draft night against how it turned out">
+          <NotionsTable list={draftNotions()} />
+        </Section>
+      );
+    case 'nba-playoff-upsets':
+      return (
+        <Section title="The 50 biggest gaps in regular-season record">
+          <p className="note">Series won by the team with the worse regular-season record, ranked by how far apart the two teams' winning percentages were. Records and results from Basketball Reference.</p>
+          <PlayoffUpsets />
+          <p><a className="more" href={href.category('surprises')}>Every surprise season →</a></p>
+        </Section>
+      );
+    case 'wrong-nba-predictions':
+      return (
+        <Section title="Expectations that busted, newest first">
+          <NotionsTable list={bustedNotions()} />
+        </Section>
+      );
+    case 'nba-trades-graded-then-and-now':
+      return (
+        <Section title="Biggest gap between the grade then and now first">
+          <MovesTable list={[...allMoves].sort((a, b) => biggestSwing(b) - biggestSwing(a))} />
+        </Section>
+      );
+  }
+}
+
+export function GuidePage({ id }: { id: string }) {
+  const guide = getGuide(id);
+  if (!guide) return <NotFound what="page" />;
+  return (
+    <>
+      <Crumbs items={[['Calendar', href.home], ['Questions', href.guides], [guide.question]]} />
+      <PageHead eyebrow="NBA question" title={guide.question}>
+        <p className="lede">{guide.description}</p>
+      </PageHead>
+      <Body id={guide.id} />
+      <GuideLinks current={guide.id} />
+    </>
+  );
+}
+
+/** Links to the other question pages. */
+export function GuideLinks({ current }: { current?: GuideId }) {
+  return (
+    <Section title={current ? 'More questions' : 'Questions'}>
+      <ul className="guide-links">
+        {GUIDES.filter((g) => g.id !== current).map((g) => (
+          <li key={g.id}><a href={href.guide(g.id)}>{g.question}</a></li>
+        ))}
+      </ul>
+    </Section>
+  );
+}
+
+export function GuidesPage() {
+  return (
+    <>
+      <Crumbs items={[['Calendar', href.home], ['Questions']]} />
+      <PageHead eyebrow="NBA questions" title="NBA history questions, answered as it looked at the time">
+        <p className="lede">Who was favored, who won, and why: lists built from every season, narrative and trade on the site.</p>
+      </PageHead>
+      <GuideLinks />
+    </>
+  );
+}

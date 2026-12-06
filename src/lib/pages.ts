@@ -3,7 +3,10 @@ import { allSources, allStories, getPlayer, getSource, getStory, getTeam, player
 import { MONTHS } from './dates';
 import { allMoves, getMove, offseasons } from './moves';
 import { href, keyOf, type Route } from './router';
-import { CATEGORIES, FIRST_SEASON, categoryInfo, currentSeason, seasonLabel } from './seasons';
+import { CATEGORIES, FIRST_SEASON, categoryInfo, currentSeason, seasonLabel, seasonOf } from './seasons';
+import { bbSeason } from './bbref';
+import { GUIDES, getGuide } from './guideList';
+import type { Story } from '../data/types';
 
 /*
  * What search engines see for each page: its browser-tab title and one-line
@@ -13,27 +16,80 @@ import { CATEGORIES, FIRST_SEASON, categoryInfo, currentSeason, seasonLabel } fr
 
 const clip = (text: string, max = 160) => (text.length <= max ? text : `${text.slice(0, max - 1).replace(/\s+\S*$/, '')}…`);
 
+const CATEGORY_TITLES: Record<string, [title: string, description?: string]> = {
+  'mvp-race': ['NBA MVP Race History: Who Was Favored vs. Who Won', 'Every MVP debate since 1955: who was supposed to win, who did, and why one player got it over another.'],
+  'draft-drama': ['NBA Draft History: Predicted Busts and Steals vs. Reality'],
+  contenders: ['NBA Title Favorites by Season: Who Was Supposed to Win'],
+  surprises: ['Biggest NBA Upsets and Surprises Nobody Predicted'],
+};
+
+/** "a, b and c" */
+const list = (parts: string[]) => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
+
+/** A season's description, from its Basketball Reference results (champion, MVP, Rookie of the Year). */
+export function seasonDescription(start: number): string {
+  const label = seasonLabel(start);
+  const bb = bbSeason(start);
+  const finals = bb?.playoffs?.find((s) => s[0] === 'Finals');
+  const mvp = bb?.mvp?.[0];
+  const second = bb?.mvp?.[1];
+  const roy = bb?.roy?.[0];
+  const facts = [
+    finals && `the ${finals[1]} beat the ${finals[2]} ${finals[3]} in the Finals`,
+    mvp && (second ? `${mvp[1]} won MVP over ${second[1]}` : `${mvp[1]} won MVP`),
+    roy && `${roy[1]} was Rookie of the Year`,
+  ].filter((f): f is string => !!f);
+  if (!facts.length) return `The ${label} NBA season as it looked at the time: the MVP race, the draft, the contenders and the surprises.`;
+  return `Who was favored in ${label} and how it played out: ${list(facts)}.`;
+}
+
+/** What a narrative's title adds after it: its season and section, so it matches how people search. */
+function storyContext(s: Story): string {
+  if (s.league !== 'NBA') return '';
+  const label = `${seasonLabel(seasonOf(s))} NBA`;
+  switch (s.categories?.[0]) {
+    case 'mvp-race': return `${label} MVP Race`;
+    case 'draft-drama': return `${s.date.slice(0, 4)} NBA Draft`;
+    case 'contenders': return `${label} Title Race`;
+    default: return `${label} Season`;
+  }
+}
+
 /** Title and description for a page; undefined parts fall back to the site's. */
 export function pageMeta(route: Route): { title?: string; description?: string } {
   switch (route.page) {
-    case 'story': { const s = getStory(route.id); return s ? { title: s.title, description: clip(s.summary) } : {}; }
-    case 'player': { const p = getPlayer(route.id); return p ? { title: p.name, description: `${p.name}: what people expected at the time, against what actually happened.` } : {}; }
-    case 'team': { const t = getTeam(route.id); return t ? { title: t.name, description: `${t.name} year by year: what people expected each season, against what actually happened.` } : {}; }
-    case 'season': return { title: `${seasonLabel(route.start)} NBA season`, description: `The ${seasonLabel(route.start)} NBA season as it looked at the time: the MVP race, the draft, the contenders and the surprises.` };
-    case 'seasons': return { title: 'NBA seasons' };
-    case 'category': { const c = categoryInfo(route.id); return c ? { title: c.name, description: clip(c.blurb) } : {}; }
-    case 'move': { const m = getMove(route.id); return m ? { title: m.title, description: clip(m.deal) } : {}; }
-    case 'moves': return { title: 'Trades and free agency' };
-    case 'offseason': return { title: `${route.year} offseason` };
+    case 'home': return { description: 'Who was favored, who was doubted, and what actually happened: every NBA season, draft, MVP race and trade since 1946.' };
+    case 'story': {
+      const s = getStory(route.id);
+      if (!s) return {};
+      const context = storyContext(s);
+      return { title: context ? `${s.title} · ${context}` : s.title, description: clip(s.summary) };
+    }
+    case 'player': { const p = getPlayer(route.id); return p ? { title: `${p.name}: Expectations vs. Reality, Season by Season`, description: `What people predicted for ${p.name} at the time, season by season, against what actually happened.` } : {}; }
+    case 'team': { const t = getTeam(route.id); return t ? { title: `${t.name} History: Preseason Expectations vs. Results`, description: `Every ${t.name} season: what people expected, the record, how the playoffs went, and the narratives at the time.` } : {}; }
+    case 'season': return { title: `${seasonLabel(route.start)} NBA Season: Predictions vs. What Happened`, description: seasonDescription(route.start) };
+    case 'seasons': return { title: `Every NBA Season Since ${FIRST_SEASON}: Predictions vs. What Happened`, description: 'Every NBA season as it looked at the time: the MVP race, the draft, the title favorites and the surprises, against what actually happened.' };
+    case 'category': {
+      const c = categoryInfo(route.id);
+      if (!c) return {};
+      const [title, description] = CATEGORY_TITLES[c.id] ?? [c.name];
+      return { title, description: description ?? clip(c.blurb) };
+    }
+    case 'move': { const m = getMove(route.id); return m ? { title: `${m.title} · Graded Then and Now`, description: clip(m.deal) } : {}; }
+    case 'moves': return { title: 'NBA Trades and Free Agency: Grades Then vs. Hindsight', description: 'What people said and the grades each big NBA trade and signing got the week it happened, against what actually happened.' };
+    case 'offseason': return { title: `${route.year} NBA Offseason: Trades and Free Agency, Graded Then and Now` };
+    case 'guide': { const g = getGuide(route.id); return g ? { title: g.title, description: g.description } : {}; }
+    case 'guides': return { title: 'NBA History Questions: Who Was Favored, Who Won and Why', description: 'Who was favored to win every Finals, every MVP debate, draft busts and steals, the biggest playoff upsets and trades graded then and now.' };
     case 'source': { const s = getSource(route.id); return s ? { title: s.title } : {}; }
     case 'sources': return { title: 'Sources' };
-    case 'players': return { title: 'Players' };
-    case 'teams': return { title: 'Teams' };
-    case 'timeline': return { title: 'Timeline' };
-    case 'notions': return { title: 'Preconceived notions' };
-    case 'decade': return { title: `The ${route.decade}s` };
-    case 'year': return { title: String(route.year) };
-    case 'month': return { title: `${MONTHS[route.month - 1]} ${route.year}` };
+    case 'players': return { title: 'NBA Players', description: 'Every NBA player on the site, with what people expected of them at the time against what actually happened.' };
+    case 'teams': return { title: 'NBA Teams', description: 'Every NBA franchise, season by season: what people expected against what actually happened.' };
+    case 'timeline': return { title: 'NBA History Timeline' };
+    case 'notions': return { title: 'NBA Preconceived Notions: Predictions That Held or Busted', description: 'What people expected at the time, one line each, against what happened: the NBA predictions that held, busted or were partly right.' };
+    case 'decade': return { title: `The ${route.decade}s in the NBA` };
+    case 'year': return { title: `${route.year} in the NBA` };
+    case 'month': return { title: `${MONTHS[route.month - 1]} ${route.year} in the NBA` };
+    case 'day': return { title: `${MONTHS[route.month - 1]} ${route.day}, ${route.year} in the NBA` };
     case 'forum': case 'forumthread': case 'forumnew': return { title: 'Forum' };
     case 'search': return { title: 'Search' };
     default: return {};
@@ -42,7 +98,7 @@ export function pageMeta(route: Route): { title?: string; description?: string }
 
 export const fullTitle = (route: Route) => {
   const t = pageMeta(route).title;
-  return t ? `${t} · ${site.name}` : site.name;
+  return t ? `${t} | ${site.name}` : `${site.name}: NBA History as It Looked at the Time`;
 };
 
 /** Keys of every page worth listing for search engines (forum and search pages left out). */
@@ -52,6 +108,7 @@ export function sitemapKeys(): string[] {
   const seasons: number[] = [];
   for (let y = FIRST_SEASON; y <= currentSeason(); y++) seasons.push(y);
   const links = [
+    href.guides, ...GUIDES.map((g) => href.guide(g.id)),
     href.seasons, href.timeline, href.notions, href.moves, href.players, href.teams, href.sources,
     ...seasons.map(href.season),
     ...CATEGORIES.map((c) => href.category(c.id)),

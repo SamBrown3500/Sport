@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && vite-node scripts/prerender.tsx",
+    "build:preview": "tsc --noEmit && vite build --mode preview",
     "preview": "vite preview",
     "test": "vitest run",
     "transcript": "node scripts/fetch-transcript.mjs",
@@ -22,6 +23,7 @@
     "@vitejs/plugin-react": "^4.3.4",
     "typescript": "^5.6.3",
     "vite": "^5.4.11",
+    "vite-node": "^2.1.8",
     "vite-plugin-singlefile": "^2.0.3",
     "vitest": "^2.1.8"
   }

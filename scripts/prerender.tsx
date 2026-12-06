@@ -1,0 +1,49 @@
+/*
+ * Writes a ready-made HTML page for every address in the sitemap (run by
+ * `npm run build`, after `vite build`). Each page gets its own title,
+ * description, canonical link and share-preview tags, and the page's content
+ * already rendered inside #root, so Google sees the real page on its first
+ * read instead of a blank one. The app's script then loads and takes over, so
+ * visitors see the same site as before.
+ *
+ * dist/story-the-decision.html is served at /story-the-decision by Cloudflare;
+ * addresses with no file (forum threads, search) still get index.html.
+ */
+import { readFileSync, writeFileSync } from 'node:fs';
+import { site } from '../src/site';
+
+// The app reads the address from `location`; give it the live site's.
+const loc = { protocol: 'https:', hostname: site.domain, pathname: '/', hash: '', search: '' };
+(globalThis as { location?: unknown }).location = loc;
+
+const { createElement } = await import('react');
+const { renderToString } = await import('react-dom/server');
+const { default: App } = await import('../src/App');
+const { fullTitle, pageMeta, sitemapKeys } = await import('../src/lib/pages');
+const { parse } = await import('../src/lib/router');
+
+const dist = new URL('../dist/', import.meta.url);
+const template = readFileSync(new URL('index.html', dist), 'utf8');
+if (!template.includes('<div id="root"></div>')) throw new Error('dist/index.html has no empty #root; run vite build first');
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const origin = `https://${site.domain}`;
+
+const keys = sitemapKeys();
+for (const key of keys) {
+  loc.pathname = `/${key}`;
+  const route = parse(key);
+  const title = esc(fullTitle(route));
+  const description = esc(pageMeta(route).description ?? site.description);
+  const url = `${origin}/${key}`;
+  const body = renderToString(createElement(App));
+  const html = template
+    .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+    .replace(/(<meta name="description" content=")[^"]*/, `$1${description}`)
+    .replace(/(<meta property="og:description" content=")[^"]*/, `$1${description}`)
+    .replace(/(<meta property="og:title" content=")[^"]*/, `$1${title}`)
+    .replace('</head>', `  <link rel="canonical" href="${url}" />\n    <meta property="og:url" content="${url}" />\n    <meta property="og:image" content="${origin}/logo.png" />\n  </head>`)
+    .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
+  writeFileSync(new URL(key ? `${key}.html` : 'index.html', dist), html);
+}
+console.log(`prerendered ${keys.length} pages into dist/`);

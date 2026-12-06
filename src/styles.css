@@ -87,6 +87,10 @@ h1, h2, h3 { font-family: var(--body); font-weight: 800; line-height: 1.15; text
 .main { padding-block: 18px 48px; display: flex; flex-direction: column; gap: 24px; }
 .footer { padding-block: 16px 32px; color: var(--muted); font: 12px var(--ui); border-top: 1px solid var(--line); }
 .footer p { margin: 0; }
+.footer-questions { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: 10px; }
+.footer-questions a { color: var(--muted); }
+.footer-questions a:first-child { font-weight: 700; }
+.guide-links { margin: 0; padding-left: 18px; font: 14px var(--ui); line-height: 1.8; }
 .eyebrow { font: 700 12px var(--ui); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 4px; }
 .pagehead h1 { font-size: clamp(26px, 4vw, 32px); }
 .lede { color: var(--muted); max-width: 72ch; margin: 6px 0 0; font-size: 15px; }

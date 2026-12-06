@@ -4,11 +4,15 @@ import { viteSingleFile } from 'vite-plugin-singlefile';
 import { site } from './src/site';
 import { robotsTxt, sitemapXml } from './src/lib/pages';
 
-// Builds one self-contained index.html, so the preview can be hosted anywhere.
-export default defineConfig({
+// `vite build` makes the live site: index.html plus one shared script, then
+// scripts/prerender.tsx writes a ready-made page for every address (npm run build).
+// `vite build --mode preview` makes one self-contained dist-preview/index.html for
+// the hosted preview, which can live anywhere (npm run build:preview).
+export default defineConfig(({ mode }) => ({
+  build: { chunkSizeWarningLimit: 4000, ...(mode === 'preview' ? { outDir: 'dist-preview' } : {}) },
   plugins: [
     react(),
-    viteSingleFile(),
+    ...(mode === 'preview' ? [viteSingleFile()] : []),
     // Fills %SITE_NAME%, %SITE_DESCRIPTION% and %SITE_DOMAIN% in index.html from src/site.ts.
     { name: 'site-name', transformIndexHtml: (html) => html.replaceAll('%SITE_NAME%', site.name).replaceAll('%SITE_DESCRIPTION%', site.description).replaceAll('%SITE_DOMAIN%', site.domain) },
     // Writes dist/sitemap.xml (every season, team, player, narrative and trade page) and dist/robots.txt for search engines.
@@ -21,4 +25,4 @@ export default defineConfig({
       },
     },
   ],
-});
+}));

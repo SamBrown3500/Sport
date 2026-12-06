@@ -10,6 +10,8 @@ import { ForumNewPage, ForumPage, ForumThreadPage } from './forum';
 import { Home, TimelinePage } from './visual';
 import { MovePage, MovesPage, OffseasonPage } from './moves';
 import type { MoveFilter } from './lib/moves';
+import { GuidePage, GuidesPage } from './guides';
+import { GUIDES } from './lib/guideList';
 
 const store = {
   get(key: string) {
@@ -47,6 +49,8 @@ function Page({ route, query }: { route: Route; query: string }) {
     case 'moves': return <MovesPage key={route.filter ?? 'all'} initial={(route.filter ?? 'all') as MoveFilter} />;
     case 'move': return <MovePage id={route.id} />;
     case 'offseason': return <OffseasonPage year={route.year} />;
+    case 'guides': return <GuidesPage />;
+    case 'guide': return <GuidePage id={route.id} />;
     default: return <NotFound />;
   }
 }
@@ -123,6 +127,10 @@ export default function App() {
         <Page route={route} query={query} />
       </main>
       <footer className="footer">
+        <nav className="footer-questions" aria-label="Questions">
+          <a href={href.guides}>Questions:</a>
+          {GUIDES.map((g) => <a key={g.id} href={href.guide(g.id)}>{g.question}</a>)}
+        </nav>
         <p>{site.domain} · early preview. Narratives marked draft are awaiting sources.</p>
       </footer>
     </>
