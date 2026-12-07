@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { searchAnswers } from '../data/searchAnswers';
-import { answerFor, draftYears } from './answers';
+import { answerFor, draftHeadline, draftYears } from './answers';
 import { indexable, pageMeta, sitemapKeys, unlistedKeys } from './pages';
 import { parse } from './router';
 
@@ -24,15 +24,20 @@ describe('search answers', () => {
     for (const [key, a] of Object.entries(searchAnswers)) if (a.title) expect(pageMeta(parse(key)).title, key).toBe(a.title);
   });
 
-  it('answers every draft and every finished season', () => {
-    for (const y of draftYears) expect(answerFor({ page: 'draft', year: y })?.answer, String(y)).toMatch(/first pick/);
-    expect(answerFor({ page: 'season', start: 2022 })?.answer).toContain('Denver Nuggets');
+  it('answers drafts and seasons with their narrative', () => {
+    // Draft answers are the narrative, and always name the No. 1 pick.
+    for (const y of draftYears) {
+      const a = answerFor({ page: 'draft', year: y });
+      const first = draftHeadline(y).first!;
+      if (a) expect(a.answer, String(y)).toContain(first[2].split(' ').slice(-1)[0]);
+    }
+    expect(answerFor({ page: 'season', start: 2022 })?.answer).toMatch(/Denver/);
     expect(pageMeta({ page: 'season', start: 2022 }).title).toContain('Denver Nuggets Won the 2023 Title');
     expect(answerFor({ page: 'draft', year: 1983 })?.answer).toContain('Clyde Drexler');
   });
 
   it('every computed link points to a real page', () => {
-    const keys = [...listed].filter((k) => /^(nba-season|nba-draft|year)-/.test(k));
+    const keys = [...listed].filter((k) => /^(nba-season|nba-draft)-/.test(k));
     for (const key of keys) for (const [, to] of answerFor(parse(key))?.links ?? []) expect(listed.has(to), `${key} -> ${to}`).toBe(true);
   });
 

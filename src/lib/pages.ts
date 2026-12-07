@@ -117,7 +117,12 @@ function baseMeta(route: Route): { title?: string; description?: string } {
     case 'timeline': return { title: 'NBA History Timeline' };
     case 'notions': return { title: 'NBA Preconceived Notions: Predictions That Held or Busted', description: 'What people expected at the time, one line each, against what happened: the NBA predictions that held, busted or were partly right.' };
     case 'decade': return { title: `The ${route.decade}s in the NBA` };
-    case 'year': { const a = answerFor(route); return { title: a ? `${route.year} NBA: Champion, Draft and What People Were Saying` : `${route.year} in the NBA`, description: a ? clip(a.answer) : undefined }; }
+    case 'year': {
+      const { finals } = seasonResult(route.year - 1);
+      return finals
+        ? { title: `${route.year} NBA: Champion, Draft and What People Were Saying`, description: `What people were saying about the NBA in ${route.year}, month by month: the ${finals[1]} title run, the ${route.year} draft and every narrative at the time.` }
+        : { title: `${route.year} in the NBA` };
+    }
     case 'month': return { title: `${MONTHS[route.month - 1]} ${route.year} in the NBA`, description: `What people were saying about the NBA in ${MONTHS[route.month - 1]} ${route.year}: the narratives at the time, against what actually happened.` };
     case 'day': return { title: `${MONTHS[route.month - 1]} ${route.day}, ${route.year} in the NBA` };
     case 'forum': case 'forumthread': case 'forumnew': return { title: 'Forum' };

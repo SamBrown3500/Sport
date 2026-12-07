@@ -4,6 +4,8 @@ import { bbSeason, records } from './bbref';
 import { currentSeason, seasonLabel } from './seasons';
 import type { Route } from './router';
 import { finalsRows } from './guides';
+import { storiesInSeason } from './db';
+import { headline, notionsIn, type StoryNotion } from './notions';
 
 /*
  * The short answer shown at the top of a page, for the question people type
@@ -37,8 +39,6 @@ export function teamName(abbr: string, year: number): string {
   return TEAM[abbr] ?? abbr;
 }
 
-/** "a, b and c" */
-const list = (parts: string[]) => (parts.length < 2 ? parts.join('') : `${parts.slice(0, -1).join(', ')} and ${parts[parts.length - 1]}`);
 
 /** Draft years we have Basketball Reference data for, oldest first. */
 export const draftYears = Object.keys(draftClasses).map(Number).sort((a, b) => a - b);
@@ -60,57 +60,44 @@ export function seasonResult(start: number) {
   return { finals, mvp: bb?.mvp?.[0], second: bb?.mvp?.[1], roy: bb?.roy?.[0], best };
 }
 
-const pick = (p: DraftPick, year: number) => `${p[2]}${p[3] ? ` (${p[3]})` : ''}, taken No. ${p[0]} by the ${teamName(p[1], year)}`;
+
+const lastName = (name: string) => name.split(' ').slice(-1)[0];
+const mentions = (text: string, name: string) => text.includes(lastName(name));
+const notionText = (n: StoryNotion) => `${n.expected} ${n.happened}`;
+
+/*
+ * Season and draft answers are the narrative first (what people expected,
+ * from the season's preconceived notions, then what happened), with the
+ * Basketball Reference result added only when the narrative leaves it out.
+ * Pages with no narrative on file get no answer box.
+ */
 
 function draftAnswer(year: number): SearchAnswer | undefined {
-  const { first, best } = draftHeadline(year);
-  if (!first) return undefined;
-  const roy = bbSeason(year)?.roy?.[0];
-  const parts = [`The ${teamName(first[1], year)} took ${first[2]}${first[3] ? ` out of ${first[3]}` : ''} with the first pick of the ${year} NBA draft.`];
-  if (best && best !== first) parts.push(`The best career in the class, by win shares, belonged to ${best[0] ? pick(best, year) : `${best[2]}, a ${teamName(best[1], year)} pick after the first round`}.`);
-  else if (best === first) parts.push(`${first[2]} also had the best career in the class, by win shares.`);
-  if (roy) parts.push(`${roy[1]} was Rookie of the Year in the ${seasonLabel(year)} season that followed.`);
+  const { first } = draftHeadline(year);
+  const list = notionsIn(storiesInSeason(year).filter((s) => s.categories?.includes('draft-drama') && !/^gm-survey-/.test(s.id)));
+  if (!first || !list.length) return undefined;
+  const n = list.find((x) => mentions(notionText(x), first[2])) ?? list[0];
+  const text = notionText(n);
   return {
-    question: `Who went No. 1 in the ${year} NBA draft?`,
-    answer: parts.join(' '),
-    links: [[`${seasonLabel(year)} NBA season`, `nba-season-${year}`], ['Every NBA draft', 'nba-drafts']],
+    question: `Who went No. 1 in the ${year} NBA draft, and how did it turn out?`,
+    answer: mentions(text, first[2]) ? text : `${text} The ${teamName(first[1], year)} took ${first[2]} with the first pick.`,
+    links: [[headline(n.story), `story-${n.story.id}`], [`${seasonLabel(year)} NBA season`, `nba-season-${year}`], ['Every NBA draft', 'nba-drafts']],
   };
 }
 
 function seasonAnswer(start: number): SearchAnswer | undefined {
-  const { finals, mvp, second, roy, best } = seasonResult(start);
-  if (!finals) return undefined;
-  const [, winner, loser, result] = finals;
-  const label = seasonLabel(start);
-  const sentences = [
-    `The ${winner} won the ${label} title, beating the ${loser} ${result} in the ${start + 1} Finals.`,
-    best && `The ${best.team} had the best regular-season record at ${best.wins}-${best.losses}.`,
-    mvp && `${mvp[1]} was MVP${second ? `, ahead of ${second[1]}` : ''}.`,
-    roy && `${roy[1]} was Rookie of the Year.`,
-  ].filter((f): f is string => !!f);
+  const row = finalsRows().find((r) => r.season === start);
+  if (!row?.notion) return undefined;
+  const text = notionText(row.notion);
+  const named = row.winner.split(' ').some((w) => w.length > 3 && text.includes(w));
+  const champion = named ? '' : ` The ${row.winner} beat the ${row.loser} ${row.result} in the Finals.`;
   return {
-    question: `Who won the ${start + 1} NBA championship?`,
-    answer: sentences.join(' '),
-    links: isDraftYear(start) ? [[`${start} NBA draft`, `nba-draft-${start}`], ['Who was favored every Finals', 'nba-finals-favorites-every-year']] : [['Who was favored every Finals', 'nba-finals-favorites-every-year']],
-  };
-}
-
-function yearAnswer(year: number): SearchAnswer | undefined {
-  const { finals, mvp } = seasonResult(year - 1);
-  const { first } = draftHeadline(year);
-  const facts = [
-    finals && `the ${finals[1]} beat the ${finals[2]} ${finals[3]} in the Finals`,
-    mvp && `${mvp[1]} was MVP of the ${seasonLabel(year - 1)} season`,
-    first && `the ${teamName(first[1], year)} took ${first[2]} first in the draft`,
-  ].filter((f): f is string => !!f);
-  if (!facts.length) return undefined;
-  return {
-    question: `What happened in the NBA in ${year}?`,
-    answer: `In ${year}, ${list(facts)}. Below is everything people were saying at the time, month by month.`,
+    question: `Who was supposed to win the ${start + 1} NBA title, and who did?`,
+    answer: `${text}${champion}`,
     links: [
-      ...(finals ? [[`${seasonLabel(year - 1)} NBA season`, `nba-season-${year - 1}`] as [string, string]] : []),
-      ...(bbSeason(year) || isDraftYear(year) ? [[`${seasonLabel(year)} NBA season`, `nba-season-${year}`] as [string, string]] : []),
-      ...(first ? [[`${year} NBA draft`, `nba-draft-${year}`] as [string, string]] : []),
+      [headline(row.notion.story), `story-${row.notion.story.id}`],
+      ...(isDraftYear(start) ? [[`${start} NBA draft`, `nba-draft-${start}`] as [string, string]] : []),
+      ['Who was favored every Finals', 'nba-finals-favorites-every-year'],
     ],
   };
 }
@@ -123,7 +110,6 @@ export function answerKey(route: Route): string | undefined {
     case 'season': return `nba-season-${route.start}`;
     case 'draft': return `nba-draft-${route.year}`;
     case 'guide': return route.id;
-    case 'year': return `year-${route.year}`;
     default: return undefined;
   }
 }
@@ -131,10 +117,10 @@ export function answerKey(route: Route): string | undefined {
 /** "Who was favored every Finals": the latest champion and how often the favorite held. */
 function finalsFavoritesAnswer(base: SearchAnswer): SearchAnswer {
   const rows = finalsRows();
-  const latest = rows[0];
+  const recent = rows.find((r) => r.notion);
   const parts = [
-    latest && `The latest champions are the ${latest.winner}, who beat the ${latest.loser} ${latest.result} in the ${latest.season + 1} Finals.`,
-    `Below is every season since 1946-47: who was expected to win the title, who actually did, and whether that expectation held or busted.`,
+    recent && `In ${seasonLabel(recent.season)}: ${notionText(recent.notion!)}`,
+    'Below is every season since 1946-47: who was expected to win the title, who actually did, and whether that expectation held or busted.',
   ].filter(Boolean);
   return { ...base, answer: parts.join(' ') };
 }
@@ -147,7 +133,6 @@ export function answerFor(route: Route): SearchAnswer | undefined {
   switch (route.page) {
     case 'season': return seasonAnswer(route.start);
     case 'draft': return draftAnswer(route.year);
-    case 'year': return yearAnswer(route.year);
     default: return undefined;
   }
 }
