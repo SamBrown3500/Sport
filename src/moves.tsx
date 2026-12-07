@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { Crumbs, Empty, PageHead, PrevNext, Section, Timeline } from './components';
+import { AnswerBox, Crumbs, Empty, PageHead, PrevNext, Section, Timeline } from './components';
+import { answerFor } from './lib/answers';
 import type { Grade, Move } from './data/moves';
 import { getPlayer, getSource, getTeam } from './lib/db';
 import {
@@ -140,6 +141,7 @@ export function MovePage({ id }: { id: string }) {
       <PageHead eyebrow={`${MOVE_KINDS[m.kind]} · ${formatDate(m.date)}`} title={m.title}>
         <p className="move-deal"><strong>The deal.</strong> {m.deal}</p>
       </PageHead>
+      <AnswerBox answer={answerFor({ page: 'move', id: m.id })} />
       <dl className="facts">
         {m.players.length > 0 && <div><dt>Players</dt><dd>{m.players.map((p) => <a key={p} className="chip" href={href.player(p)}>{getPlayer(p)?.name ?? p}</a>)}</dd></div>}
         <div><dt>Teams</dt><dd>{m.sides.map((s) => <a key={s.team} className="chip chip-team" href={href.team(s.team)}>{getTeam(s.team)?.name}</a>)}</dd></div>
