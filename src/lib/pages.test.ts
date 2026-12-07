@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pageMeta, robotsTxt, seasonDescription, sitemapKeys, sitemapXml } from './pages';
+import { canonicalUrl, indexable, pageMeta, robotsTxt, seasonDescription, sitemapKeys, sitemapXml, unlistedKeys } from './pages';
 import { GUIDES, biggestUpsets, finalsRows, mvpRows } from './guides';
 import { parse } from './router';
 
@@ -24,6 +24,19 @@ describe('sitemap', () => {
     for (const prefix of ['nba-season-', 'team-', 'player-', 'story-']) {
       expect(keys.some((k) => k.startsWith(prefix)), prefix).toBe(true);
     }
+  });
+
+  it('gives every listed page its own canonical address, and keeps unlisted pages out of Google', () => {
+    for (const key of keys) expect(canonicalUrl(parse(key), key, 'https://example.com'), key).toBe(`https://example.com/${key}`);
+    for (const key of unlistedKeys()) {
+      expect(keys, key).not.toContain(key);
+      expect(indexable(parse(key)), key).toBe(false);
+    }
+  });
+
+  it('points unknown addresses at the home page and leaves missing pages out', () => {
+    expect(canonicalUrl(parse('no-such-page'), 'no-such-page', 'https://example.com')).toBe('https://example.com/');
+    expect(canonicalUrl(parse('story-no-such-story'), 'story-no-such-story')).toBeUndefined();
   });
 
   it('writes valid sitemap and robots files', () => {

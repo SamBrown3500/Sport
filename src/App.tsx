@@ -2,8 +2,8 @@ import { useEffect, useRef, useState } from 'react';
 import {
   CategoryPage, Day, NotionsPage, Decade, Directory, Month, NotFound, OnThisDay, PlayerPage, SearchPage, SeasonPage, SeasonsPage, SourcePage, SourcesPage, StoryPage, TeamPage, Year,
 } from './pages';
-import { href, keyOf, navigate, useRoute, usePaths, type Route } from './lib/router';
-import { fullTitle, pageMeta } from './lib/pages';
+import { href, navigate, useRoute, usePaths, type Route } from './lib/router';
+import { canonicalUrl, fullTitle, pageMeta } from './lib/pages';
 import { site } from './site';
 import { Logo } from './logo';
 import { ForumNewPage, ForumPage, ForumThreadPage } from './forum';
@@ -72,13 +72,27 @@ export default function App() {
     meta('meta[name="description"], meta[property="og:description"]', 'content', description);
     meta('meta[property="og:title"]', 'content', document.title);
     if (usePaths) {
+      // One address per page for search engines; pages left out of Google get noindex instead.
+      const url = canonicalUrl(route, location.pathname);
       let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-      if (!canonical) {
-        canonical = document.createElement('link');
-        canonical.rel = 'canonical';
-        document.head.appendChild(canonical);
+      if (url) {
+        if (!canonical) {
+          canonical = document.createElement('link');
+          canonical.rel = 'canonical';
+          document.head.appendChild(canonical);
+        }
+        canonical.href = url;
+      } else canonical?.remove();
+      let robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+      if (url) robots?.remove();
+      else {
+        if (!robots) {
+          robots = document.createElement('meta');
+          robots.name = 'robots';
+          document.head.appendChild(robots);
+        }
+        robots.content = 'noindex, follow';
       }
-      canonical.href = `https://${site.domain}/${keyOf(location.pathname)}`;
     }
   }, [route]);
 
