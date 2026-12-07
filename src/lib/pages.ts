@@ -88,7 +88,7 @@ export function pageMeta(route: Route): { title?: string; description?: string }
     case 'notions': return { title: 'NBA Preconceived Notions: Predictions That Held or Busted', description: 'What people expected at the time, one line each, against what happened: the NBA predictions that held, busted or were partly right.' };
     case 'decade': return { title: `The ${route.decade}s in the NBA` };
     case 'year': return { title: `${route.year} in the NBA` };
-    case 'month': return { title: `${MONTHS[route.month - 1]} ${route.year} in the NBA` };
+    case 'month': return { title: `${MONTHS[route.month - 1]} ${route.year} in the NBA`, description: `What people were saying about the NBA in ${MONTHS[route.month - 1]} ${route.year}: the narratives at the time, against what actually happened.` };
     case 'day': return { title: `${MONTHS[route.month - 1]} ${route.day}, ${route.year} in the NBA` };
     case 'forum': case 'forumthread': case 'forumnew': return { title: 'Forum' };
     case 'search': return { title: 'Search' };
@@ -100,6 +100,51 @@ export const fullTitle = (route: Route) => {
   const t = pageMeta(route).title;
   return t ? `${t} | ${site.name}` : `${site.name}: NBA History as It Looked at the Time`;
 };
+
+const p2 = (n: number) => String(n).padStart(2, '0');
+/** "2010-07" for every month that has at least one narrative. */
+const storyMonths = () => new Set(allStories.filter((s) => s.date.length >= 7).map((s) => s.date.slice(0, 7)));
+
+/**
+ * Whether search engines should index a page. Day, on-this-day, filtered,
+ * forum and search pages repeat what other pages already show (or are
+ * personal to each visitor), and an address that opens nothing gets no entry.
+ */
+export function indexable(route: Route): boolean {
+  switch (route.page) {
+    case 'home': return true;
+    case 'day': case 'onthisday': case 'search': case 'forum': case 'forumthread': case 'forumnew': return false;
+    case 'notions': return !route.verdict;
+    case 'moves': return !route.filter;
+    case 'month': return storyMonths().has(`${route.year}-${p2(route.month)}`);
+    default: return Boolean(pageMeta(route).title);
+  }
+}
+
+/**
+ * The one address Google should use for a page: https, no www, no trailing
+ * slash, no query. An address that opens the home page (an unknown or old
+ * link) points at the home page. Pages that shouldn't be indexed get none.
+ */
+export function canonicalUrl(route: Route, key: string, origin = `https://${site.domain}`): string | undefined {
+  if (!indexable(route)) return undefined;
+  return route.page === 'home' ? `${origin}/` : `${origin}/${keyOf(key)}`;
+}
+
+/**
+ * Pages that get a ready-made HTML file but stay out of the sitemap (marked
+ * noindex), so Google sees the right page instead of the home page.
+ */
+export function unlistedKeys(): string[] {
+  const days = new Set(allStories.filter((s) => s.date.length >= 10).map((s) => s.date.slice(0, 10)));
+  const links = [
+    ...[...days].sort().map((d) => { const [y, m, n] = d.split('-').map(Number); return href.day(y, m, n); }),
+    href.onThisDay(), href.search, href.forum, href.forumTab('debates'), href.forumTab('suggestions'),
+    ...(['busted', 'held', 'mixed', 'open'] as const).map(href.notionsBy),
+    ...['trade', 'signing', 'draft-deal', 'deadline', 'blockbuster', 'misses'].map(href.movesBy),
+  ];
+  return [...new Set(links.map(keyOf))];
+}
 
 /** Keys of every page worth listing for search engines (forum and search pages left out). */
 export function sitemapKeys(): string[] {
@@ -114,6 +159,7 @@ export function sitemapKeys(): string[] {
     ...CATEGORIES.map((c) => href.category(c.id)),
     ...[...decades].sort().map(href.decade),
     ...[...years].sort().map(href.year),
+    ...[...storyMonths()].sort().map((ym) => href.month(Number(ym.slice(0, 4)), Number(ym.slice(5, 7)))),
     ...teams.map((t) => href.team(t.id)),
     ...players.map((p) => href.player(p.id)),
     ...allStories.map((s) => href.story(s.id)),
