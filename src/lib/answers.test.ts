@@ -36,6 +36,12 @@ describe('search answers', () => {
     expect(answerFor({ page: 'draft', year: 1983 })?.answer).toContain('Clyde Drexler');
   });
 
+  it('answers a player page with its narrative', () => {
+    expect(answerFor({ page: 'player', id: 'tyrese-haliburton' })?.answer).toMatch(/overrated/);
+    expect(pageMeta({ page: 'player', id: 'tyrese-haliburton' }).title).toMatch(/^Is Tyrese Haliburton Overrated/);
+    expect(answerFor({ page: 'player', id: 'ja-morant' })).toBeUndefined();
+  });
+
   it('every computed link points to a real page', () => {
     const keys = [...listed].filter((k) => /^(nba-season|nba-draft)-/.test(k));
     for (const key of keys) for (const [, to] of answerFor(parse(key))?.links ?? []) expect(listed.has(to), `${key} -> ${to}`).toBe(true);

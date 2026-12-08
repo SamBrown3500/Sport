@@ -1,7 +1,8 @@
 import { MovesSection } from './moves';
 import { movesForPlayer, movesForTeam } from './lib/moves';
 import { useMemo, useState, type ReactNode } from 'react';
-import { Crumbs, Empty, PageHead, Section, Timeline } from './components';
+import { AnswerBox, Crumbs, Empty, PageHead, Section, Timeline } from './components';
+import { answerFor } from './lib/answers';
 import type { Category, Story } from './data/types';
 import { DIVISIONS, franchises } from './data/franchises';
 import { NOTION_VERDICTS, notions, type NotionVerdict } from './data/notions';
@@ -253,6 +254,7 @@ export function PlayerPage({ id }: { id: string }) {
         {highlights.length > 0 && <ul className="tl-awards">{highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
       </PageHead>
       </div>
+      <AnswerBox answer={answerFor({ page: 'player', id })} />
       <Section title="Career at a glance" count={groups.length}>
         <p className="section-lede">One column per season and one block per narrative about {p.name}, coloured by how its preconceived notion turned out. Click a season to see that year's stats, playoff finish and awards, and its narratives.</p>
         {groups.length || stats.length ? <CareerChart id={id} name={p.name} stories={list} /> : <Empty>No narratives on file yet.</Empty>}
