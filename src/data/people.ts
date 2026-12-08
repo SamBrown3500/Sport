@@ -586,6 +586,23 @@ export const players: Player[] = [
   { id: 'zaccharie-risacher', name: "Zaccharie Risacher", league: 'NBA' },
   { id: 'zach-edey', name: "Zach Edey", league: 'NBA' },
   { id: 'cooper-flagg', name: "Cooper Flagg", league: 'NBA' },
+  { id: 'greg-kelser', name: 'Greg Kelser', league: 'NBA' },
+  { id: 'bill-cartwright', name: 'Bill Cartwright', league: 'NBA' },
+  { id: 'david-greenwood', name: 'David Greenwood', league: 'NBA' },
+  { id: 'billy-paultz', name: 'Billy Paultz', league: 'NBA' },
+  { id: 'reggie-theus', name: 'Reggie Theus', league: 'NBA' },
+  { id: 'ernie-grunfeld', name: 'Ernie Grunfeld', league: 'NBA' },
+  { id: 'reggie-king', name: 'Reggie King', league: 'NBA' },
+  { id: 'sam-bowie', name: 'Sam Bowie', league: 'NBA' },
+  { id: 'rik-smits', name: 'Rik Smits', league: 'NBA' },
+  { id: 'christian-laettner', name: 'Christian Laettner', league: 'NBA' },
+  { id: 'harold-miner', name: 'Harold Miner', league: 'NBA' },
+  { id: 'clarence-weatherspoon', name: 'Clarence Weatherspoon', league: 'NBA' },
+  { id: 'p-j-brown', name: 'P.J. Brown', league: 'NBA' },
+  { id: 'michael-olowokandi', name: 'Michael Olowokandi', league: 'NBA' },
+  { id: 'paul-millsap', name: 'Paul Millsap', league: 'NBA' },
+  { id: 'brandon-jennings', name: 'Brandon Jennings', league: 'NBA' },
+  { id: 'darius-miles', name: 'Darius Miles', league: 'NBA' },
 ];
 
 export const teams: Team[] = [
