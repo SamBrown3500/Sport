@@ -5,11 +5,22 @@ import { sources } from './sources';
 import { players, teams } from './people';
 import { stories } from './stories';
 import { scoreboard } from './scoreboard';
+import { favoredGame } from './favoredGame';
+import { notions } from './notions';
 import { span } from '../lib/dates';
 
 describe('starter data', () => {
   const pIds = new Set(players.map((p) => p.id));
   const tIds = new Set(teams.map((t) => t.id));
+
+  it('links each "Who was favored?" question to a story with a notion', () => {
+    const ids = new Set(stories.map((s) => s.id));
+    for (const q of favoredGame) {
+      expect(ids, q.story).toContain(q.story);
+      expect(notions[q.story], q.story).toBeDefined();
+      expect(q.options[q.favorite], q.story).toBeDefined();
+    }
+  });
 
   it('links each scoreboard upset to a story, with the winner at 4', () => {
     const ids = new Set(stories.map((s) => s.id));

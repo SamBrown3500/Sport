@@ -12,6 +12,8 @@ import { MovePage, MovesPage, OffseasonPage } from './moves';
 import type { MoveFilter } from './lib/moves';
 import { GuidePage, GuidesPage } from './guides';
 import { GUIDES } from './lib/guideList';
+import { SearchContext } from './lib/searchBox';
+import { currentSeason, seasonLabel } from './lib/seasons';
 
 const store = {
   get(key: string) {
@@ -112,44 +114,82 @@ export default function App() {
     setQuery(value);
     if (route.page !== 'search' && value.trim()) navigate(href.search);
   };
+  const run = (value: string) => { setQuery(value); navigate(href.search); };
+
+  // Today's date for the top line, set after load so the ready-made pages never show a stale day.
+  const [today, setToday] = useState('');
+  useEffect(() => {
+    setToday(new Date().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }));
+  }, []);
 
   return (
-    <>
-      <header className="masthead">
-        <div className="masthead-inner">
-          <a className="brand" href={href.home}>
-            <Logo />
-            {site.brand[0]} <span>{site.brand[1]}</span>
-          </a>
-          <form className="searchbar" role="search" onSubmit={(e) => { e.preventDefault(); navigate(href.search); }}>
-            <label htmlFor="q" className="visually-hidden">Search dates, players, teams and stories</label>
-            <input id="q" ref={input} type="search" autoComplete="off" value={query}
-              placeholder="Search a date, player, team or story"
-              onChange={(e) => onType(e.target.value)} />
-          </form>
-          <nav className="mainnav" aria-label="Main">
-            <a href={href.seasons}>NBA seasons</a>
-            <a href={href.timeline}>Timeline</a>
-            <a href={href.notions}>Notions</a>
-            <a href={href.moves}>Trades</a>
-            <a href={href.players}>Players</a>
-            <a href={href.teams}>Teams</a>
+    <SearchContext.Provider value={{ query, type: onType, run }}>
+      <div className="topbar">
+        <div className="topbar-inner">
+          <span>{today && <>{today} · </>}{seasonLabel(currentSeason())} season</span>
+          <nav aria-label="Utility">
+            <a href={href.onThisDay()}>On this date</a>
+            <a href={href.guides}>Questions</a>
             <a href={href.sources}>Sources</a>
             <a href={href.forum}>Forum</a>
           </nav>
         </div>
+      </div>
+      <header className="masthead">
+        <a className="brand" href={href.home}>
+          <Logo size={44} />
+          <span className="brand-name">{site.name}</span>
+        </a>
+        <p className="brand-tagline">The NBA as it looked at the time, and what happened next.</p>
       </header>
+      <nav className="mainnav" aria-label="Main">
+        <div className="mainnav-inner">
+          <a href={href.seasons} aria-current={route.page === 'seasons' || route.page === 'season' ? 'page' : undefined}>Seasons</a>
+          <a href={href.teams} aria-current={route.page === 'teams' || route.page === 'team' ? 'page' : undefined}>Teams</a>
+          <a href={href.players} aria-current={route.page === 'players' || route.page === 'player' ? 'page' : undefined}>Players</a>
+          <a href={href.drafts} aria-current={route.page === 'drafts' || route.page === 'draft' ? 'page' : undefined}>Drafts</a>
+          <a href={href.moves} aria-current={route.page === 'moves' || route.page === 'move' || route.page === 'offseason' ? 'page' : undefined}>Trades</a>
+          <a href={href.notions} aria-current={route.page === 'notions' ? 'page' : undefined}>Notions</a>
+          <a href={href.timeline} aria-current={route.page === 'timeline' ? 'page' : undefined}>Timeline</a>
+          <form className="searchbar" role="search" onSubmit={(e) => { e.preventDefault(); navigate(href.search); }}>
+            <label htmlFor="q" className="visually-hidden">Search dates, players, teams and stories</label>
+            <input id="q" ref={input} type="search" autoComplete="off" value={query}
+              placeholder="Search"
+              onChange={(e) => onType(e.target.value)} />
+          </form>
+        </div>
+      </nav>
       <main className="main">
         <Page route={route} query={query} />
       </main>
       <footer className="footer">
-        <nav className="footer-questions" aria-label="Questions">
-          <a href={href.guides}>Questions:</a>
-          {GUIDES.map((g) => <a key={g.id} href={href.guide(g.id)}>{g.question}</a>)}
-          <a href={href.drafts}>Every NBA draft</a>
-        </nav>
-        <p>{site.domain} · early preview. Narratives marked draft are awaiting sources.</p>
+        <div className="footer-inner">
+          <div className="footer-brand">
+            <a className="footer-name" href={href.home}>{site.name}</a>
+            <p>{site.description} Facts from Basketball Reference; every narrative lists its sources.</p>
+          </div>
+          <nav aria-label="Browse">
+            <b>Browse</b>
+            <a href={href.seasons}>Seasons</a>
+            <a href={href.teams}>Teams</a>
+            <a href={href.players}>Players</a>
+            <a href={href.drafts}>Every NBA draft</a>
+            <a href={href.moves}>Trades and free agency</a>
+            <a href={href.timeline}>Timeline</a>
+          </nav>
+          <nav aria-label="Questions">
+            <b><a href={href.guides}>Questions</a></b>
+            {GUIDES.map((g) => <a key={g.id} href={href.guide(g.id)}>{g.question}</a>)}
+          </nav>
+          <nav aria-label="About">
+            <b>About</b>
+            <a href={href.notions}>Preconceived notions</a>
+            <a href={href.sources}>Sources</a>
+            <a href={href.forum}>Forum</a>
+          </nav>
+        </div>
+        <p className="footer-fine">{site.domain} · Narratives marked draft are awaiting sources.</p>
       </footer>
-    </>
+    </SearchContext.Provider>
   );
 }
