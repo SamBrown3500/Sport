@@ -20,7 +20,7 @@ export const moves: Move[] = [
       { team: 'heat', got: 'Shaquille O\'Neal', hindsight: 'A', why: 'A 59-win season right away and the 2006 title with Dwyane Wade.' },
       { team: 'lakers', got: 'Lamar Odom, Caron Butler, Brian Grant and a first-round pick', hindsight: 'C', why: 'Missed the playoffs at 34-48 the next year. Odom stayed to play a part in later title teams.' },
     ],
-    then: 'Miami was sure it had traded for the best player in the league without giving up an All-Star, and the move was seen as changing the balance of power in an East short on dominant centers. The doubts were about age and wear: O\'Neal was 32 and coming off a career-low 21.5 points, and some thought Miami was no closer to a title, unable to picture Wade and a 33- or 34-year-old O\'Neal winning one. In Los Angeles the feeling was that you can\'t replace O\'Neal at all.',
+    then: 'Miami was sure it had traded for the best player in the league without giving up an All-Star, and the move was seen as changing the balance of power in an East short on dominant centers. The doubts were about age and wear: O\'Neal was 32 and coming off a career-low 21.5 points, and some thought Miami was no closer to a title, unable to picture Wade and a 33- or 34-year-old O\'Neal winning one. In Los Angeles the feeling was that you can\'t replace O\'Neal at all, and the return was doubted: Lamar Odom was the prize but "not a star of O\'Neal\'s stature," Caron Butler "took a big step backward in his sophomore season," and the new roster "does not fit together well" under Rudy Tomjanovich.',
     happened: 'Miami went 59-23 and lost the East finals to Detroit in seven. A year later the Heat beat the Pistons and then Dallas for the 2006 championship. The Lakers, now Kobe Bryant\'s team, went 34-48 and missed the playoffs.',
     ripples: [
       ['2004-05', 'Heat 59-23, lose the East finals 4-3 to Detroit. Lakers 34-48, out of the playoffs.'],
@@ -34,6 +34,9 @@ export const moves: Move[] = [
       { source: 'salon-shaq-heat-2004', quote: 'I don’t see Dwyane Wade and a 33- or 34-year-old Shaq doing it.' },
       { source: 'ap-shaq-traded-heat-2004', quote: "he changes the balance of power in the Eastern Conference, where there's a dearth of dominating centers." },
       { source: 'ap-shaq-traded-heat-2004', quote: "At 32, O'Neal is coming off a season when he averaged a career-low 21.5 points" },
+      { source: 'nyt-2004-07-12-oneal-trade-obstacles', quote: "Odom is the prize of the deal for the Lakers, but he is not a star of O'Neal's stature." },
+      { source: 'nyt-2004-07-12-oneal-trade-obstacles', quote: 'And Butler took a big step backward in his sophomore season.' },
+      { source: 'nyt-2004-07-12-oneal-trade-obstacles', quote: 'The deal, if it goes through, will leave the Lakers with a revamped roster that does not fit together well under their new coach, Rudy Tomjanovich.' },
     ],
   },
   {
