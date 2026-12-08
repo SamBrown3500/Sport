@@ -683,4 +683,13 @@ export const takes: Record<string, string> = {
   "warriors-trade-for-sampson-1987": "Golden State traded its leading scorer for Ralph Sampson in 1987 and finished 20-62.",
   "summer-of-big-trades-1986": "Red Auerbach doubted the 76ers' 1986 trades of Moses Malone and the No. 1 pick, and Philadelphia fell from 54 wins to 45.",
   "whatley-best-guard-1983": "The 1983 draft's \"best\" point guard, Ennis Whatley, finished 24th in his class, while Dallas's surprise pick Dale Ellis was third.",
+  "knicks-shop-ewing-1991": "In 1991 the Knicks openly shopped Patrick Ewing, then kept him for nine more seasons.",
+  "knicks-scare-bulls-1992": "The 1992 Knicks gave the 67-win Bulls their first real scare, but Chicago won Game 7 and the title.",
+  "bulls-nearly-trade-pippen-1994": "Chicago nearly traded Scottie Pippen for Shawn Kemp in 1994, kept him, and beat Kemp in the 1996 Finals.",
+  "nets-lottery-misses-dare-obannon": "The Nets spent lottery picks on Yinka Dare and Ed O'Bannon in 1994 and 1995, and neither became a real NBA player.",
+  "miller-steals-game-1-1995": "Up 6 with 18.7 seconds left in Game 1 in 1995, the Knicks lost to Reggie Miller, and then lost the series in seven.",
+  "calipari-nine-player-trade-1997": "The 15-36 Nets made a nine-player trade with Dallas in 1997 for cap room, and made the playoffs the next season.",
+  "raptors-trade-stoudamire-1998": "Toronto traded Damon Stoudamire to Portland in 1998 after a six-team bidding war, and the Blazers reached two conference finals.",
+  "malone-good-riddance-mvp-1999": "Karl Malone demanded a trade from Utah during the 1998 lockout, then stayed and won his second MVP.",
+  "shaq-near-unanimous-mvp-2000": "Shaquille O'Neal answered years of doubts in 2000, one vote short of a unanimous MVP, then won the title.",
 };
