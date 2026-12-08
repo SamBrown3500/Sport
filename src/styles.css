@@ -33,15 +33,8 @@
   --gutter-l: max(16px, env(safe-area-inset-left, 0px));
   --gutter-r: max(16px, env(safe-area-inset-right, 0px));
 }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #111418; --surface: #171b20; --shade: #1e242b; --stripe: #14181d; --ink: #e6e9ed; --muted: #9aa3ad;
-    --line: #2c333b; --line-strong: #46505b; --link: #7fb2f0; --hl: #3a3415; --hl-line: #6b5d1f;
-    --board: #0a0c0f; --board-ink: #e6e9ed; --board-muted: #8b95a1; --board-accent: #ffcc33;
-    --sourced: #6cc070; --basketball: #f08b4a; --basketball-soft: #38231a; --doubt: #ff8a80; --warn: #e0b050;
-    --focus: #7fb2f0; --accent: #f08b4a; color-scheme: dark;
-  }
-}
+/* Always the white page, even when the device is in dark mode (gam, 2026-12-08). */
+:root { color-scheme: light; }
 :root[data-theme='dark'] {
   --bg: #111418; --surface: #171b20; --shade: #1e242b; --stripe: #14181d; --ink: #e6e9ed; --muted: #9aa3ad;
   --line: #2c333b; --line-strong: #46505b; --link: #7fb2f0; --hl: #3a3415; --hl-line: #6b5d1f;
