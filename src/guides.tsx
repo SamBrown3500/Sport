@@ -1,10 +1,13 @@
-import { Crumbs, Empty, PageHead, Section } from './components';
+import { AnswerBox, Crumbs, Empty, PageHead, Section } from './components';
+import { answerFor } from './lib/answers';
 import { NotionsTable, VerdictTag } from './byYear';
 import { MovesTable } from './moves';
 import { NotFound } from './pages';
 import { allMoves, biggestSwing } from './lib/moves';
 import { GUIDES, biggestUpsets, bustedNotions, draftNotions, finalsRows, getGuide, mvpRows, type GuideId } from './lib/guides';
-import { href } from './lib/router';
+import { href, linkTo } from './lib/router';
+import { searchAnswers } from './data/searchAnswers';
+import { isGuide } from './lib/guideList';
 import { seasonLabel } from './lib/seasons';
 
 /* Question pages built for common searches; see src/lib/guides.ts. */
@@ -140,6 +143,7 @@ export function GuidePage({ id }: { id: string }) {
       <PageHead eyebrow="NBA question" title={guide.question}>
         <p className="lede">{guide.description}</p>
       </PageHead>
+      <AnswerBox answer={answerFor({ page: 'guide', id: guide.id })} />
       <Body id={guide.id} />
       <GuideLinks current={guide.id} />
     </>
@@ -167,6 +171,15 @@ export function GuidesPage() {
         <p className="lede">Who was favored, who won, and why: lists built from every season, narrative and trade on the site.</p>
       </PageHead>
       <GuideLinks />
+      <Section title="Quick answers" count={QUICK.length}>
+        <ul className="quick-answers">
+          {QUICK.map(([key, a]) => <li key={key}><a href={linkTo(key)}>{a.question}</a></li>)}
+        </ul>
+        <p className="note"><a href={href.drafts}>Every NBA draft</a>: who went first, and how each class turned out.</p>
+      </Section>
     </>
   );
 }
+
+/** Every hand-written answer, so each one is a click from this page. */
+const QUICK = Object.entries(searchAnswers).filter(([key]) => !isGuide(key));

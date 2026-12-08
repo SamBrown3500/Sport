@@ -19,6 +19,8 @@ export const usePaths: boolean = (() => {
 })();
 
 const link = (key: string) => (usePaths ? `/${key}` : `#${key}`);
+/** A link to any page by its key (e.g. 'story-wilt-100'). */
+export const linkTo = link;
 export type Route =
   | { page: 'home' }
   | { page: 'search' }
@@ -36,6 +38,8 @@ export type Route =
   | { page: 'source'; id: string }
   | { page: 'seasons' }
   | { page: 'season'; start: number }
+  | { page: 'draft'; year: number }
+  | { page: 'drafts' }
   | { page: 'category'; id: string }
   | { page: 'notions'; verdict?: 'busted' | 'held' | 'mixed' | 'open' }
   | { page: 'forum'; tab?: 'debates' | 'suggestions' }
@@ -62,6 +66,8 @@ export function parse(hash: string): Route {
   if ((m = h.match(/^team-([a-z0-9-]+)$/))) return { page: 'team', id: m[1] };
   if ((m = h.match(/^source-([a-z0-9-]+)$/))) return { page: 'source', id: m[1] };
   if ((m = h.match(/^nba-season-(\d{4})$/))) return { page: 'season', start: +m[1] };
+  if ((m = h.match(/^nba-draft-(\d{4})$/))) return { page: 'draft', year: +m[1] };
+  if (h === 'nba-drafts') return { page: 'drafts' };
   if ((m = h.match(/^category-([a-z0-9-]+)$/))) return { page: 'category', id: m[1] };
   if (h === 'nba-seasons') return { page: 'seasons' };
   if (h === 'notions') return { page: 'notions' };
@@ -105,6 +111,8 @@ export const href = {
   source: (id: string) => link(`source-${id}`),
   seasons: link('nba-seasons'),
   season: (start: number) => link(`nba-season-${start}`),
+  draft: (year: number) => link(`nba-draft-${year}`),
+  drafts: link('nba-drafts'),
   category: (id: string) => link(`category-${id}`),
   notions: link('notions'),
   notionsBy: (v: 'busted' | 'held' | 'mixed' | 'open') => link(`notions-${v}`),

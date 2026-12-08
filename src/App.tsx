@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  CategoryPage, Day, NotionsPage, Decade, Directory, Month, NotFound, OnThisDay, PlayerPage, SearchPage, SeasonPage, SeasonsPage, SourcePage, SourcesPage, StoryPage, TeamPage, Year,
+  CategoryPage, Day, DraftPage, DraftsPage, NotionsPage, Decade, Directory, Month, NotFound, OnThisDay, PlayerPage, SearchPage, SeasonPage, SeasonsPage, SourcePage, SourcesPage, StoryPage, TeamPage, Year,
 } from './pages';
 import { href, navigate, useRoute, usePaths, type Route } from './lib/router';
 import { canonicalUrl, fullTitle, pageMeta } from './lib/pages';
@@ -40,6 +40,8 @@ function Page({ route, query }: { route: Route; query: string }) {
     case 'source': return <SourcePage id={route.id} />;
     case 'seasons': return <SeasonsPage />;
     case 'season': return <SeasonPage start={route.start} />;
+    case 'draft': return <DraftPage year={route.year} />;
+    case 'drafts': return <DraftsPage />;
     case 'category': return <CategoryPage id={route.id} />;
     case 'notions': return <NotionsPage key={route.verdict ?? 'all'} initialVerdict={route.verdict} />;
     case 'forum': return <ForumPage tab={route.tab} />;
@@ -144,6 +146,7 @@ export default function App() {
         <nav className="footer-questions" aria-label="Questions">
           <a href={href.guides}>Questions:</a>
           {GUIDES.map((g) => <a key={g.id} href={href.guide(g.id)}>{g.question}</a>)}
+          <a href={href.drafts}>Every NBA draft</a>
         </nav>
         <p>{site.domain} · early preview. Narratives marked draft are awaiting sources.</p>
       </footer>
