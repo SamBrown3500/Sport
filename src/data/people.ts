@@ -603,6 +603,20 @@ export const players: Player[] = [
   { id: 'paul-millsap', name: 'Paul Millsap', league: 'NBA' },
   { id: 'brandon-jennings', name: 'Brandon Jennings', league: 'NBA' },
   { id: 'darius-miles', name: 'Darius Miles', league: 'NBA' },
+  { id: 'norm-nixon', name: 'Norm Nixon', league: 'NBA' },
+  { id: 'swen-nater', name: 'Swen Nater', league: 'NBA' },
+  { id: 'darryl-dawkins', name: 'Darryl Dawkins', league: 'NBA' },
+  { id: 'harold-katz', name: 'Harold Katz', league: 'NBA' },
+  { id: 'wayne-cooper', name: 'Wayne Cooper', league: 'NBA' },
+  { id: 'sleepy-floyd', name: 'Sleepy Floyd', league: 'NBA' },
+  { id: 'jeff-ruland', name: 'Jeff Ruland', league: 'NBA' },
+  { id: 'brad-daugherty', name: 'Brad Daugherty', league: 'NBA' },
+  { id: 'bob-ferry', name: 'Bob Ferry', league: 'NBA' },
+  { id: 'ennis-whatley', name: 'Ennis Whatley', league: 'NBA' },
+  { id: 'dale-ellis', name: 'Dale Ellis', league: 'NBA' },
+  { id: 'derek-harper', name: 'Derek Harper', league: 'NBA' },
+  { id: 'rodney-mccray', name: 'Rodney McCray', league: 'NBA' },
+  { id: 'stacey-king', name: 'Stacey King', league: 'NBA' },
 ];
 
 export const teams: Team[] = [

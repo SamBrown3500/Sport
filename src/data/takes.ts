@@ -677,4 +677,10 @@ export const takes: Record<string, string> = {
   "knicks-get-marbury-2004": "The Knicks got their star point guard in Stephon Marbury, and Phoenix used the cap room to sign Steve Nash.",
   "pistons-get-rasheed-2004": "Detroit got Rasheed Wallace in February 2004 without losing a starter, and four months later won the title.",
   "mavericks-get-kidd-back-2008": "Dallas gave up Devin Harris for an aging Jason Kidd in 2008, lost in the first round, and won the title with him three years later.",
+  "warriors-take-chance-on-king-1980": "Golden State gambled on Bernard King in 1980 while he faced a cocaine charge, and he became an All-Star.",
+  "sixers-give-up-on-dawkins-1982": "Philadelphia gave up on Darryl Dawkins in 1982 and won the title the next season with Moses Malone at center.",
+  "riley-defends-nixon-trade-1983": "Lakers fans blamed the 1983 Norm Nixon trade, but Byron Scott was part of three titles and Riley was proved right.",
+  "warriors-trade-for-sampson-1987": "Golden State traded its leading scorer for Ralph Sampson in 1987 and finished 20-62.",
+  "summer-of-big-trades-1986": "Red Auerbach doubted the 76ers' 1986 trades of Moses Malone and the No. 1 pick, and Philadelphia fell from 54 wins to 45.",
+  "whatley-best-guard-1983": "The 1983 draft's \"best\" point guard, Ennis Whatley, finished 24th in his class, while Dallas's surprise pick Dale Ellis was third.",
 };
