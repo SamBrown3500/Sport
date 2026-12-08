@@ -107,6 +107,7 @@ export function answerKey(route: Route): string | undefined {
   switch (route.page) {
     case 'story': return `story-${route.id}`;
     case 'move': return `move-${route.id}`;
+    case 'player': return `player-${route.id}`;
     case 'season': return `nba-season-${route.start}`;
     case 'draft': return `nba-draft-${route.year}`;
     case 'guide': return route.id;

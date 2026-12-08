@@ -2,7 +2,7 @@
  * Short answers to the questions people type into Google, shown in a box at
  * the top of the page Google sends them to, plus a title and description
  * written the way they search. Keyed by page address (story-…, move-…,
- * nba-season-…, nba-draft-…, or a question page's id).
+ * nba-season-…, nba-draft-…, player-…, or a question page's id).
  *
  * Every fact here is already in the page's narrative or in the Basketball
  * Reference snapshot (src/data/bbref.ts, draftClasses.ts), checked on
@@ -198,6 +198,94 @@ export const searchAnswers: Record<string, SearchAnswer> = {
     question: 'When did Allen Iverson win MVP?',
     answer: 'Tim Duncan and Shaquille O\'Neal were the league\'s established stars, but in 2000-01 Allen Iverson led the league at 31.1 points, the 76ers went 56-26 for the East\'s best record, and he won MVP over both of them, the shortest and lightest player ever to win it. Then he took Philadelphia to the Finals.',
     links: [['Iverson\'s Sixers reach the 2001 Finals', 'story-sixers-2001-finals'], ['2000-01 NBA season', 'nba-season-2000']],
+  },
+  /* ── From the Dec. 8 Search Console export: pages Google already shows, for the question people asked ── */
+  'story-thunder-win-2025-title': {
+    question: 'Who won the 2025 NBA championship?',
+    answer: 'After 68 wins, the Thunder were supposed to steamroll the 2025 playoffs, and in the Finals Indiana was seen as a feel-good story with no chance. It was closer than that: Denver took OKC to seven games, and the Pacers stole Game 1 and forced a Game 7, where Tyrese Haliburton tore his Achilles early. Oklahoma City won the series 4-3 for the title, and Shai Gilgeous-Alexander swept MVP, Finals MVP and the scoring title.',
+    title: 'Who Won the 2025 NBA Championship? Thunder Beat the Pacers in 7',
+    description: 'The Oklahoma City Thunder won the 2025 NBA title, 4-3 over Indiana. They were heavy favorites after 68 wins; how Denver and the Pacers nearly upset them.',
+    links: [['2024-25 NBA season', 'nba-season-2024'], ['Shai Gilgeous-Alexander, season by season', 'player-shai-gilgeous-alexander'], ['Who was favored every Finals', 'nba-finals-favorites-every-year']],
+  },
+  'story-celtics-beat-lakers-1984': {
+    question: 'Who won the 1984 NBA Finals?',
+    answer: 'The Magic Johnson and Larry Bird rivalry had started in the 1979 NCAA final, and in 1984 it finally reached the NBA Finals: Boston (62-20) against Los Angeles (54-28), the league\'s two best records. The teams traded wins all series, and the Celtics won Game 7, 111-102, with Bird as Finals MVP. It is often called one of the greatest Finals ever.',
+    title: '1984 NBA Finals: Celtics Beat the Lakers in Game 7, Bird vs. Magic',
+    links: [['1983-84 NBA season', 'nba-season-1983'], ['Larry Bird, season by season', 'player-larry-bird'], ['Who was favored every Finals', 'nba-finals-favorites-every-year']],
+  },
+  'story-royals-draft-oscar-robertson': {
+    question: 'When was Oscar Robertson drafted?',
+    answer: 'After back-to-back 19-win seasons, the Cincinnati Royals used their territorial pick in 1960 on the University of Cincinnati\'s Oscar Robertson, who was also the first overall pick; Jerry West went second. Robertson delivered at once, averaging 30.5 points, 10.1 rebounds and 9.7 assists to win Rookie of the Year, though the team still went 33-46.',
+    title: 'Oscar Robertson Draft (1960): Cincinnati\'s Territorial Pick and No. 1 Overall',
+    links: [['1960 NBA draft', 'nba-draft-1960'], ['Oscar Robertson, season by season', 'player-oscar-robertson']],
+  },
+  'story-jordan-first-mvp-1988': {
+    question: 'When did Michael Jordan win his first MVP?',
+    answer: 'Larry Bird and Magic Johnson had won the previous four MVP awards between them. In 1987-88 Michael Jordan led the league at 35.0 points on 53.5 percent shooting, was named Defensive Player of the Year, and won his first MVP clearly ahead of both, with Bird and Magic nearly tied for second. He was only the fourth guard to win it.',
+    title: "Michael Jordan's First MVP (1988): Ahead of Bird and Magic · 1987-88 MVP Race",
+    links: [['1987-88 NBA season', 'nba-season-1987'], ['Michael Jordan, season by season', 'player-michael-jordan'], ['Every MVP debate', 'nba-mvp-debates']],
+  },
+  'story-lebron-drafted': {
+    question: 'Which team drafted LeBron James?',
+    answer: 'The top three of the 2003 draft were settled before draft night, and LeBron James, the most hyped high school player ever, went first to his home-state Cleveland Cavaliers on June 26, 2003. The worry was whether fans could handle a rookie who struggled, and some scouts thought second pick Darko Milicic had more potential. James scored 20.9 a game and was Rookie of the Year; Milicic scored 1.4 a game as a rookie.',
+    title: 'LeBron James Draft (2003): No. 1 Pick to Cleveland Out of High School',
+    description: 'LeBron James went first to the Cleveland Cavaliers on June 26, 2003. What was expected of him and of No. 2 pick Darko Milicic, and how it turned out.',
+    links: [['2003 NBA draft', 'nba-draft-2003'], ['"More potential than James": Darko goes second', 'story-darko-more-potential-than-lebron-2003'], ['LeBron James, season by season', 'player-lebron-james']],
+  },
+  'story-bucks-draft-giannis': {
+    question: 'When was Giannis Antetokounmpo drafted?',
+    answer: 'On June 27, 2013, the Bucks used the 15th pick on Giannis Antetokounmpo, an 18-year-old from Greece who was raw and unproven, in a draft where Anthony Bennett surprised everyone by going first. He averaged 6.8 points as a rookie on a 15-67 team, but within a few years he was an All-Star, then MVP in 2019 and 2020, and the best player in the class.',
+    title: 'When Was Giannis Drafted? No. 15 in 2013, the Raw 18-Year-Old From Greece',
+    links: [['2013 NBA draft', 'nba-draft-2013'], ['Nobody saw Bennett going first', 'story-cavs-shock-with-bennett-2013'], ['Giannis Antetokounmpo, season by season', 'player-giannis-antetokounmpo']],
+  },
+  'story-cavs-shock-with-bennett-2013': {
+    question: 'Who was supposed to go first in the 2013 NBA draft?',
+    answer: 'Most mock drafts had Kentucky\'s Nerlens Noel going first, with Alex Len gaining ground in the final days. Cleveland took UNLV\'s Anthony Bennett instead, called a reach, and Bennett said he was "just as surprised as everybody else." He lasted four NBA seasons, while No. 2 pick Victor Oladipo was Rookie of the Year runner-up and No. 15 pick Giannis Antetokounmpo became the best of the class.',
+    title: 'Anthony Bennett, No. 1 Pick (2013): The Draft Shock Nobody Saw Coming',
+    links: [['2013 NBA draft', 'nba-draft-2013'], ['Giannis goes 15th', 'story-bucks-draft-giannis'], ['Draft busts and steals', 'nba-draft-busts-and-steals']],
+  },
+  'story-pistons-win-2004-title': {
+    question: 'How did the Pistons win the 2004 championship?',
+    answer: 'Detroit went into the 2004 Finals as heavy underdogs: the best of a feeble East was supposed to come up short against the Lakers\' attempted superteam. Instead the Pistons, with Ben Wallace their only All-Star, won in five, called possibly one of basketball\'s greatest upsets. "Nobody gave us a chance," Chauncey Billups said.',
+    title: '2004 Detroit Pistons Championship: The Upset of the Lakers\' Superteam',
+    links: [['2003-04 NBA season', 'nba-season-2003'], ['Ben Wallace, season by season', 'player-ben-wallace'], ['Who was favored every Finals', 'nba-finals-favorites-every-year']],
+  },
+  'story-draymond-punches-poole': {
+    question: 'When did Draymond Green punch Jordan Poole?',
+    answer: 'The Warriors opened 2022-23 as defending champions, but days before the season, on October 5, 2022, Draymond Green punched teammate Jordan Poole in practice. He got a one-game suspension, and the incident fractured the team\'s chemistry: Golden State finished 44-38 as the sixth seed, beat Sacramento in the first round, then lost to the Lakers 4-2.',
+    title: 'When Did Draymond Punch Jordan Poole? October 5, 2022',
+    links: [['2022-23 NBA season', 'nba-season-2022'], ['Draymond Green, season by season', 'player-draymond-green']],
+  },
+  'story-durant-mvp-2014': {
+    question: 'Who won the 2014 NBA MVP?',
+    answer: 'Kevin Durant had finished second to LeBron James in MVP voting three times, and in April 2013 he said he was "done with being second." In 2013-14, with Russell Westbrook hurt for half the year, he averaged 32 a game and scored 25 or more in 41 straight games, and he finally won MVP, with James second. His speech calling his mother "the real MVP" became a cultural moment.',
+    title: 'Kevin Durant Wins the 2014 NBA MVP Over LeBron · 2013-14 MVP Race',
+    links: [['2013-14 NBA season', 'nba-season-2013'], ['Kevin Durant, season by season', 'player-kevin-durant'], ['Every MVP debate', 'nba-mvp-debates']],
+  },
+  'story-lebron-first-mvp-2009': {
+    question: 'Who won the 2009 NBA MVP?',
+    answer: 'Adding Mo Williams turned Cleveland into a 66-16 team in 2008-09, a franchise record and the league\'s best, and LeBron James won his first MVP with 109 first-place votes, well ahead of Kobe Bryant and Dwyane Wade. He was the first Cavalier to win it.',
+    title: 'LeBron James Wins the 2009 NBA MVP, His First · 2008-09 MVP Race',
+    links: [['2008-09 NBA season', 'nba-season-2008'], ['LeBron James, season by season', 'player-lebron-james'], ['Every MVP debate', 'nba-mvp-debates']],
+  },
+  'story-duncan-repeats-over-garnett-2003': {
+    question: 'Who won the 2003 NBA MVP?',
+    answer: 'Kevin Garnett put up 23.0 points, 13.4 rebounds and 6.0 assists for Minnesota in 2002-03, but Tim Duncan\'s 23.3 points, career-high 12.9 rebounds and 2.9 blocks for the 60-22 Spurs won him a second straight MVP. Duncan finished the season with the title and Finals MVP, and Garnett won the award the next year.',
+    title: '2003 NBA MVP: Tim Duncan Repeats Over Kevin Garnett · 2002-03 MVP Race',
+    links: [['2002-03 NBA season', 'nba-season-2002'], ['Tim Duncan, season by season', 'player-tim-duncan'], ['Every MVP debate', 'nba-mvp-debates']],
+  },
+  'nba-season-2026': {
+    question: 'What were the predictions for the 2026-27 NBA season?',
+    answer: 'In the preseason, the 76ers with LeBron at point guard were the team to watch if they stayed healthy, Indiana was expected back near the top of the East, and Miami with Giannis looked like a fringe contender. In the West, San Antonio was seen as the team in the way of OKC and Minnesota. The season is still being played, and this page tracks each prediction against what happens.',
+    title: '2026-27 NBA Season Preview: Predictions and Contenders vs. What\'s Happened',
+    description: 'Before the 2026-27 NBA season: the title contenders, the doubts and the predictions for every team, tracked against what is actually happening.',
+    links: [['2025-26 NBA season', 'nba-season-2025'], ['Who was favored every Finals', 'nba-finals-favorites-every-year']],
+  },
+  'player-tyrese-haliburton': {
+    question: 'Is Tyrese Haliburton good?',
+    answer: 'When Indiana traded All-Star Domantas Sabonis for Tyrese Haliburton in February 2022, many said his jumper wouldn\'t translate. In December 2022 Wally Szczerbiak called him a "fake wannabe All-Star" on live TV, and he answered with a 22-point, 23-assist game. In 2025 his peers voted him the most overrated player in the league, right before a playoff run of game winners that took Indiana to Game 7 of the Finals, where he tore his Achilles early.',
+    title: 'Is Tyrese Haliburton Overrated? The Doubts vs. What Happened',
+    links: [['Is Haliburton overrated?', 'story-haliburton-overrated-debate'], ['The Sabonis trade', 'story-pacers-trade-sabonis-for-haliburton'], ['The Thunder win the 2025 title', 'story-thunder-win-2025-title']],
   },
   'nba-season-1946': {
     question: 'What was the first NBA season?',
