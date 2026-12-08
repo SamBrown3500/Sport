@@ -7,6 +7,7 @@ import { stories } from './stories';
 import { scoreboard } from './scoreboard';
 import { favoredGame } from './favoredGame';
 import { notions } from './notions';
+import { unsourcedNotions } from './unsourcedNotions';
 import { span } from '../lib/dates';
 
 describe('starter data', () => {
@@ -20,6 +21,10 @@ describe('starter data', () => {
       expect(notions[q.story], q.story).toBeDefined();
       expect(q.options[q.favorite], q.story).toBeDefined();
     }
+  });
+
+  it('lists only real notions as unsourced', () => {
+    for (const id of unsourcedNotions) expect(notions[id], id).toBeDefined();
   });
 
   it('links each scoreboard upset to a story, with the winner at 4', () => {
