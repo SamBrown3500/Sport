@@ -641,3 +641,9 @@ h1, h2, h3 { font-family: var(--body); font-weight: 800; line-height: 1.15; text
 .answerbox .answer-links span { color: var(--muted); }
 .quick-answers { columns: 2 320px; margin: 0; padding-left: 18px; line-height: 1.6; }
 @media (max-width: 640px) { .answerbox { padding: 10px 12px; } .answerbox p { font-size: 15px; } }
+
+/* Home page: the decade strip sits first and runs shorter than elsewhere. */
+.home-decades .section { margin-top: 4px; }
+.home-decades .decade-photo { aspect-ratio: 4 / 3; }
+.home-decades .decades a { gap: 4px; padding-bottom: 5px; }
+.home-decades .decade-label { font-size: clamp(12px, 1.4vw, 15px); }

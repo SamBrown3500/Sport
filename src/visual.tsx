@@ -200,6 +200,14 @@ export function Home() {
   const current = storiesInSeason(season).sort((a, b) => b.date.localeCompare(a.date));
   return (
     <>
+      {/* gam (2026-12-08): decades first, a bit smaller, above today's narrative. */}
+      <div className="home-decades">
+        <Section title="Browse by decade">
+          <DecadeStrip />
+          <PhotoCredits />
+        </Section>
+      </div>
+
       <section className="hero2">
         <div className="hero2-text">
           <p className="eyebrow">NBA history, 1946 to today</p>
@@ -209,11 +217,6 @@ export function Home() {
         </div>
         <FeaturedCard />
       </section>
-
-      <Section title="Browse by decade">
-        <DecadeStrip />
-        <PhotoCredits />
-      </Section>
 
       <Section title="Every champion" aside={<a className="more" href={href.timeline}>Timeline →</a>}>
         <p className="section-lede">One stripe per season in the champion's colors, from Basketball Reference. Tap one for that season.</p>
