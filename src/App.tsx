@@ -144,13 +144,15 @@ export default function App() {
       </header>
       <nav className="mainnav" aria-label="Main">
         <div className="mainnav-inner">
-          <a href={href.seasons} aria-current={route.page === 'seasons' || route.page === 'season' ? 'page' : undefined}>Seasons</a>
-          <a href={href.teams} aria-current={route.page === 'teams' || route.page === 'team' ? 'page' : undefined}>Teams</a>
-          <a href={href.players} aria-current={route.page === 'players' || route.page === 'player' ? 'page' : undefined}>Players</a>
-          <a href={href.drafts} aria-current={route.page === 'drafts' || route.page === 'draft' ? 'page' : undefined}>Drafts</a>
-          <a href={href.moves} aria-current={route.page === 'moves' || route.page === 'move' || route.page === 'offseason' ? 'page' : undefined}>Trades</a>
-          <a href={href.notions} aria-current={route.page === 'notions' ? 'page' : undefined}>Notions</a>
-          <a href={href.timeline} aria-current={route.page === 'timeline' ? 'page' : undefined}>Timeline</a>
+          <div className="mainnav-links">
+            <a href={href.seasons} aria-current={route.page === 'seasons' || route.page === 'season' ? 'page' : undefined}>Seasons</a>
+            <a href={href.teams} aria-current={route.page === 'teams' || route.page === 'team' ? 'page' : undefined}>Teams</a>
+            <a href={href.players} aria-current={route.page === 'players' || route.page === 'player' ? 'page' : undefined}>Players</a>
+            <a href={href.drafts} aria-current={route.page === 'drafts' || route.page === 'draft' ? 'page' : undefined}>Drafts</a>
+            <a href={href.moves} aria-current={route.page === 'moves' || route.page === 'move' || route.page === 'offseason' ? 'page' : undefined}>Trades</a>
+            <a href={href.notions} aria-current={route.page === 'notions' ? 'page' : undefined}>Notions</a>
+            <a href={href.timeline} aria-current={route.page === 'timeline' ? 'page' : undefined}>Timeline</a>
+          </div>
           <form className="searchbar" role="search" onSubmit={(e) => { e.preventDefault(); navigate(href.search); }}>
             <label htmlFor="q" className="visually-hidden">Search dates, players, teams and stories</label>
             <input id="q" ref={input} type="search" autoComplete="off" value={query}
