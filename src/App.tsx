@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  CategoryPage, Day, NotionsPage, Decade, Directory, Month, NotFound, OnThisDay, PlayerPage, SearchPage, SeasonPage, SeasonsPage, SourcePage, SourcesPage, StoryPage, TeamPage, Year,
+  CategoryPage, Day, DraftPage, DraftsPage, NotionsPage, Decade, Directory, Month, NotFound, OnThisDay, PlayerPage, SearchPage, SeasonPage, SeasonsPage, SourcePage, SourcesPage, StoryPage, TeamPage, Year,
 } from './pages';
 import { href, navigate, useRoute, usePaths, type Route } from './lib/router';
 import { canonicalUrl, fullTitle, pageMeta } from './lib/pages';
@@ -42,6 +42,8 @@ function Page({ route, query }: { route: Route; query: string }) {
     case 'source': return <SourcePage id={route.id} />;
     case 'seasons': return <SeasonsPage />;
     case 'season': return <SeasonPage start={route.start} />;
+    case 'draft': return <DraftPage year={route.year} />;
+    case 'drafts': return <DraftsPage />;
     case 'category': return <CategoryPage id={route.id} />;
     case 'notions': return <NotionsPage key={route.verdict ?? 'all'} initialVerdict={route.verdict} />;
     case 'forum': return <ForumPage tab={route.tab} />;
@@ -145,7 +147,7 @@ export default function App() {
           <a href={href.seasons} aria-current={route.page === 'seasons' || route.page === 'season' ? 'page' : undefined}>Seasons</a>
           <a href={href.teams} aria-current={route.page === 'teams' || route.page === 'team' ? 'page' : undefined}>Teams</a>
           <a href={href.players} aria-current={route.page === 'players' || route.page === 'player' ? 'page' : undefined}>Players</a>
-          <a href={href.category('draft-drama')} aria-current={route.page === 'category' ? 'page' : undefined}>Drafts</a>
+          <a href={href.drafts} aria-current={route.page === 'drafts' || route.page === 'draft' ? 'page' : undefined}>Drafts</a>
           <a href={href.moves} aria-current={route.page === 'moves' || route.page === 'move' || route.page === 'offseason' ? 'page' : undefined}>Trades</a>
           <a href={href.notions} aria-current={route.page === 'notions' ? 'page' : undefined}>Notions</a>
           <a href={href.timeline} aria-current={route.page === 'timeline' ? 'page' : undefined}>Timeline</a>
@@ -171,6 +173,7 @@ export default function App() {
             <a href={href.seasons}>Seasons</a>
             <a href={href.teams}>Teams</a>
             <a href={href.players}>Players</a>
+            <a href={href.drafts}>Every NBA draft</a>
             <a href={href.moves}>Trades and free agency</a>
             <a href={href.timeline}>Timeline</a>
           </nav>

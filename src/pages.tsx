@@ -2,8 +2,9 @@ import { MovesSection } from './moves';
 import { movesFromSource, movesInSeason } from './lib/moves';
 import { useMemo, useState } from 'react';
 import {
-  Crumbs, Empty, LeagueTag, PageHead, PrevNext, Section, Timeline,
+  AnswerBox, Crumbs, Empty, LeagueTag, PageHead, PrevNext, Section, Timeline,
 } from './components';
+import { answerFor, draftHeadline, draftYears, isDraftYear, teamName as draftTeam } from './lib/answers';
 import type { Category, Citation, Source, Story } from './data/types';
 import {
   allSources, allStories, getPlayer, getSource, getStory, getTeam, isSourced, momentsOn, onThisDay, players, related,
@@ -188,6 +189,7 @@ export function Year({ year }: { year: number }) {
         </p>
         <SeasonLinks seasons={seasonsInYear(year).filter((s) => s <= currentSeason())} />
       </PageHead>
+      <AnswerBox answer={answerFor({ page: 'year', year })} />
       <YearFacts season={year - 1} />
       <MonthBar year={year} counts={MONTHS.map((_, i) => byMonth.find((m) => m.month === i + 1)?.stories.length ?? 0)} />
       {list.length > 0 && (
@@ -371,6 +373,7 @@ export function StoryPage({ id }: { id: string }) {
         </p>
         {takeFor(story) && <p className="story-take">{takeFor(story)}</p>}
       </PageHead>
+      <AnswerBox answer={answerFor({ page: 'story', id })} />
       <NotionBox story={story} />
       <p className="story-body">{story.summary}</p>
       <dl className="facts">
@@ -383,6 +386,7 @@ export function StoryPage({ id }: { id: string }) {
         {story.categories?.length ? (
           <div><dt>Season page</dt><dd>
             {story.league === 'NBA' && <a className="chip chip-team" href={href.season(seasonOf(story))}>{seasonLabel(seasonOf(story))} NBA season</a>}
+            {story.categories.includes('draft-drama') && isDraftYear(seasonOf(story)) && <a className="chip chip-team" href={href.draft(seasonOf(story))}>{seasonOf(story)} NBA draft</a>}
             {story.categories.map((c) => <a key={c} className="chip chip-cat" href={href.category(c)}>{categoryInfo(c)?.name}</a>)}
           </dd></div>
         ) : null}
@@ -739,12 +743,15 @@ export function SeasonPage({ start }: { start: number }) {
           {start + 1 <= new Date().getFullYear() && <a href={href.year(start + 1)}>{start + 1}</a>}
         </p>
       </PageHead>
+      <AnswerBox answer={answerFor({ page: 'season', start })} />
       <SeasonNotions stories={list} />
       {CATEGORIES.map((c) => {
         const rows = inCategory(list, c.id);
         return (
           <Section key={c.id} title={c.name} count={rows.length}
-            aside={<a className="more" href={href.category(c.id)}>Every season →</a>}>
+            aside={c.id === 'draft-drama' && isDraftYear(start)
+              ? <a className="more" href={href.draft(start)}>The {start} draft page →</a>
+              : <a className="more" href={href.category(c.id)}>Every season →</a>}>
             {rows.length
               ? <SeasonOverview season={start} category={c.id} stories={rows} />
               : c.id === 'mvp-race' && start < FIRST_MVP_SEASON
@@ -805,6 +812,73 @@ export function CategoryPage({ id }: { id: string }) {
           <SeasonOverview season={s} category={id} stories={bySeason.get(s)!} />
         </Section>
       )) : <Empty>No {info.name} narratives yet.</Empty>}
+    </>
+  );
+}
+
+/* ── Draft pages: one per draft year, plus the list of every draft ──── */
+
+export function DraftPage({ year }: { year: number }) {
+  if (!isDraftYear(year)) return <NotFound what="draft" />;
+  const stories = inCategory(storiesInSeason(year), 'draft-drama');
+  const i = draftYears.indexOf(year);
+  const prev = draftYears[i - 1];
+  const next = draftYears[i + 1];
+  return (
+    <>
+      <Crumbs items={[['Calendar', href.home], ['NBA drafts', href.drafts], [`${year} draft`]]} />
+      <PageHead eyebrow="NBA draft" title={`${year} NBA draft`}>
+        <p className="lede">Who went where, how the picks were seen on draft night, and how their careers turned out.</p>
+        <p className="seasonlinks">
+          <span>Season:</span>
+          <a href={href.season(year)}>{seasonLabel(year)}</a>
+          <a href={href.category('draft-drama')}>Draft Drama, every season</a>
+        </p>
+      </PageHead>
+      <AnswerBox answer={answerFor({ page: 'draft', year })} />
+      <Section title="Draft Drama" count={stories.length}>
+        {stories.length
+          ? <SeasonOverview season={year} category="draft-drama" stories={stories} />
+          : <Empty>No narratives on file yet for how the {year} draft was seen at the time.</Empty>}
+      </Section>
+      <SeasonFacts season={year} category="draft-drama" />
+      <PrevNext
+        prev={prev ? [`${prev} draft`, href.draft(prev)] : undefined}
+        next={next ? [`${next} draft`, href.draft(next)] : undefined}
+      />
+    </>
+  );
+}
+
+export function DraftsPage() {
+  const years = [...draftYears].reverse();
+  return (
+    <>
+      <Crumbs items={[['Calendar', href.home], ['NBA drafts']]} />
+      <PageHead eyebrow="NBA" title="Every NBA draft">
+        <p className="lede">Each draft since {draftYears[0]}: the No. 1 pick, the best career in the class by win shares, and the narratives about how the picks were seen at the time.</p>
+      </PageHead>
+      <div className="table-wrap">
+        <table className="stats">
+          <thead>
+            <tr><th scope="col">Draft</th><th scope="col">No. 1 pick</th><th scope="col">Best career (pick)</th><th scope="col" className="num">Stories</th></tr>
+          </thead>
+          <tbody>
+            {years.map((y) => {
+              const { first, best } = draftHeadline(y);
+              const n = inCategory(storiesInSeason(y), 'draft-drama').length;
+              return (
+                <tr key={y}>
+                  <th scope="row"><a href={href.draft(y)}>{y} NBA draft</a></th>
+                  <td>{first ? `${first[2]} (${draftTeam(first[1], y)})` : '—'}</td>
+                  <td>{best ? `${best[2]} (${best[0] ? `No. ${best[0]}` : 'later round'})` : '—'}</td>
+                  <td className="num">{n || '—'}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }

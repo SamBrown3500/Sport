@@ -2,7 +2,8 @@ import type { ReactNode } from 'react';
 import type { Story } from './data/types';
 import { getPlayer, getTeam } from './lib/db';
 import { formatSpan } from './lib/dates';
-import { href, hrefForDate } from './lib/router';
+import { href, hrefForDate, linkTo } from './lib/router';
+import type { SearchAnswer } from './data/searchAnswers';
 import { headline, takeFor } from './lib/notions';
 import { categoryInfo } from './lib/seasons';
 
@@ -107,6 +108,24 @@ export function Section({ title, count, children, aside }: { title: string; coun
         {aside}
       </div>
       {children}
+    </section>
+  );
+}
+
+/* ── Answer box: the searched question, answered at the top of the page ── */
+
+export function AnswerBox({ answer }: { answer?: SearchAnswer }) {
+  if (!answer) return null;
+  return (
+    <section className="answerbox" aria-label="Quick answer">
+      <h2>{answer.question}</h2>
+      <p>{answer.answer}</p>
+      {answer.links?.length ? (
+        <p className="answer-links">
+          <span>See also:</span>
+          {answer.links.map(([label, key]) => <a key={key} href={linkTo(key)}>{label}</a>)}
+        </p>
+      ) : null}
     </section>
   );
 }

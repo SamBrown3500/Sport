@@ -215,7 +215,11 @@ h1, h2, h3 { font-family: var(--body); font-weight: 800; line-height: 1.15; text
   .monthgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .yeargrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .row { grid-template-columns: minmax(0, 1fr); gap: 4px; }
-  .mainnav { width: 100%; }
+  /* One swipeable line of links on phones, so the page starts higher up. */
+  .mainnav { width: 100%; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+  .mainnav a { white-space: nowrap; }
+  /* The header scrolls away on phones instead of covering a quarter of the screen while reading. */
+  .masthead { position: static; }
   .facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
@@ -703,3 +707,12 @@ h1, h2, h3 { font-family: var(--body); font-weight: 800; line-height: 1.15; text
   .upsets td:nth-child(2) { display: none; }
   .champ-track { height: 64px; }
 }
+
+/* Quick answer at the top of a page: the question people search, answered outright. */
+.answerbox { border: 1px solid var(--line-strong); border-left: 3px solid var(--link); background: var(--shade); padding: 10px 14px; margin: 0 0 16px; max-width: 80ch; }
+.answerbox h2 { margin: 0 0 4px; font: 700 16px/1.3 var(--display); }
+.answerbox p { margin: 0; font-size: 16px; line-height: 1.5; }
+.answerbox .answer-links { margin-top: 8px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 4px 12px; }
+.answerbox .answer-links span { color: var(--muted); }
+.quick-answers { columns: 2 320px; margin: 0; padding-left: 18px; line-height: 1.6; }
+@media (max-width: 640px) { .answerbox { padding: 10px 12px; } .answerbox p { font-size: 15px; } }
