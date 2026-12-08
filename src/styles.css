@@ -70,6 +70,7 @@ h1, h2, h3 { font-family: var(--body); font-weight: 800; line-height: 1.15; text
 .brand-name { font: 800 clamp(32px, 5.5vw, 52px)/1 var(--serif); letter-spacing: -0.02em; }
 .brand-tagline { margin: 0; font: italic 16px var(--serif); color: var(--muted); }
 .mainnav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg); border-top: 1px solid var(--ink); border-bottom: 3px solid var(--ink); }
+.mainnav-links { display: contents; }
 .mainnav-inner { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 4px 26px; padding-block: 9px; font: 600 13px var(--ui); letter-spacing: 0.06em; text-transform: uppercase; }
 .mainnav a { color: var(--ink); }
 .mainnav a:hover, .mainnav a[aria-current='page'] { color: var(--accent); text-decoration: none; box-shadow: inset 0 -2px 0 var(--accent); }
@@ -709,3 +710,82 @@ h1, h2, h3 { font-family: var(--body); font-weight: 800; line-height: 1.15; text
 .answerbox .answer-links span { color: var(--muted); }
 .quick-answers { columns: 2 320px; margin: 0; padding-left: 18px; line-height: 1.6; }
 @media (max-width: 640px) { .answerbox { padding: 10px 12px; } .answerbox p { font-size: 15px; } }
+
+/* ── Phone layout (gam, 2026-12-08): computers keep the layout above; phones
+   get a compact header, swipeable rows and tables that read as cards. ── */
+@media (max-width: 640px) {
+  /* Header: one slim name plate, a swipeable section bar, full-width search. */
+  .topbar { display: none; }
+  .masthead { flex-direction: row; justify-content: center; padding: 12px var(--gutter-r) 10px var(--gutter-l); }
+  .brand { gap: 8px; }
+  .brand .logo { width: 30px; height: 30px; }
+  .brand-name { font-size: 28px; }
+  .brand-tagline { display: none; }
+  .mainnav-inner { flex-direction: column; align-items: stretch; gap: 0; padding-block: 0; }
+  .mainnav-links { display: flex; gap: 22px; overflow-x: auto; scrollbar-width: none; padding: 10px var(--gutter-r) 10px var(--gutter-l); margin: 0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter-l)); white-space: nowrap; -webkit-mask-image: linear-gradient(90deg, #000 85%, transparent); mask-image: linear-gradient(90deg, #000 85%, transparent); }
+  .mainnav-links::-webkit-scrollbar { display: none; }
+  .mainnav-links a { padding: 4px 0; }
+  .searchbar { flex: none; min-width: 0; padding: 0 0 8px; }
+  .searchbar input { font-size: 16px; padding: 7px 2px; }
+  .main { padding-block: 14px 32px; gap: 20px; }
+
+  /* Footer: stacked, with the long question list last. */
+  .footer-inner { grid-template-columns: 1fr 1fr; gap: 18px 16px; padding-block: 20px 12px; }
+  .footer-brand { grid-column: 1 / -1; }
+  .footer-brand p { max-width: none; }
+  .footer-inner nav[aria-label='Questions'] { grid-column: 1 / -1; order: 3; }
+
+  /* Home */
+  .almanac { gap: 26px; padding-top: 4px; }
+  .intro { gap: 18px; padding-bottom: 20px; }
+  .intro h1 { font-size: 36px; margin: 8px 0 10px; }
+  .intro-dek { font-size: 17px; }
+  .hero-search input { font-size: 16px; padding: 11px 12px; }
+  .hero-search button { padding: 0 16px; }
+  .intro-stats div { padding: 8px 0; }
+  .intro-stats dd { font-size: 26px; }
+  .home-decade-row { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter-l); gap: 8px; margin: 0 calc(-1 * var(--gutter-r)) 0 calc(-1 * var(--gutter-l)); padding: 0 var(--gutter-r) 4px var(--gutter-l); scrollbar-width: none; }
+  .home-decade-row::-webkit-scrollbar { display: none; }
+  .home-decade-row a { flex: 0 0 104px; scroll-snap-align: start; }
+  .home-decade-row img { height: 92px; }
+  .lead h2 { font-size: 30px; }
+  .lead-dek { font-size: 17px; }
+  .lead-notion p { font-size: 16px; }
+  .upsets tr { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 8px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+  .upsets td { border: 0; padding: 0; }
+  .upsets td:nth-child(2) { display: block; grid-column: 2; font-size: 12px; }
+  .upsets td:nth-child(1) { grid-row: span 3; }
+  .upsets td:nth-child(3), .upsets td:nth-child(4) { grid-column: 2; }
+  .almanac-subhead a { white-space: nowrap; }
+  .game-side { padding: 18px; }
+  .game-side h2 { font-size: 28px; }
+  .game-main { padding: 18px; }
+  .game-q { font-size: 21px; }
+  .game-reveal { flex-direction: column; }
+  .game-next { width: 100%; }
+  .almanac-head.is-big h2 { font-size: 24px; }
+
+  /* Preconceived notions tables read as cards. */
+  .table-wrap:has(.notions) { border: 0; overflow: visible; }
+  .stats.notions, .stats.notions tbody { display: block; background: none; }
+  .stats.notions thead { display: none; }
+  .stats.notions tr { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); background: none !important; }
+  .stats.notions td { display: block; border: 0; padding: 0; white-space: normal; }
+  .stats.notions .nt-season { font-size: 12px; }
+  .stats.notions .nt-verdict { grid-column: 2; grid-row: 1; justify-self: end; }
+  .stats.notions .nt-story { grid-column: 1 / -1; font: 700 16px/1.25 var(--serif); margin: 2px 0 4px; }
+  .stats.notions .nt-expected, .stats.notions .nt-happened { grid-column: 1 / -1; font-size: 14px; line-height: 1.4; }
+  .stats.notions .nt-expected::before, .stats.notions .nt-happened::before { content: attr(data-label) ' · '; font: 700 10px var(--ui); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .stats.notions .nt-happened { margin-top: 3px; }
+
+  /* Team year-by-year: season, record and finish on one line, the stories under it. */
+  .table-wrap:has(.yby) { border: 0; overflow: visible; }
+  .stats.yby, .stats.yby tbody { display: block; background: none; }
+  .stats.yby thead { display: none; }
+  .stats.yby tr { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; padding: 10px 0; border-bottom: 1px solid var(--line); background: none !important; }
+  .stats.yby th, .stats.yby td { border: 0; padding: 0; }
+  .stats.yby th { font-size: 15px; }
+  .stats.yby .yby-finish { color: var(--muted); }
+  .stats.yby .yby-story { flex-basis: 100%; white-space: normal; margin-top: 4px; }
+  .stats.yby .col-name { color: var(--muted); }
+}

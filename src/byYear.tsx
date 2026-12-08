@@ -73,11 +73,11 @@ export function NotionsTable({ list, showSeason = true, showStory = true }: { li
         <tbody>
           {list.map((n) => (
             <tr key={n.story.id}>
-              {showSeason && <td><a href={href.season(seasonOf(n.story))}>{seasonLabel(seasonOf(n.story))}</a></td>}
-              {showStory && <td className="wrap"><a href={href.story(n.story.id)}>{n.story.title}</a></td>}
-              <td className="wrap">{n.expected}</td>
-              <td className="wrap">{n.happened}</td>
-              <td><VerdictTag verdict={n.verdict} /></td>
+              {showSeason && <td className="nt-season"><a href={href.season(seasonOf(n.story))}>{seasonLabel(seasonOf(n.story))}</a></td>}
+              {showStory && <td className="wrap nt-story"><a href={href.story(n.story.id)}>{n.story.title}</a></td>}
+              <td className="wrap nt-expected" data-label="Expected">{n.expected}</td>
+              <td className="wrap nt-happened" data-label="Happened">{n.happened}</td>
+              <td className="nt-verdict"><VerdictTag verdict={n.verdict} /></td>
             </tr>
           ))}
         </tbody>
@@ -169,8 +169,8 @@ function YearByYear({ rows }: { rows: TeamSeason[] }) {
                 <th scope="row"><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></th>
                 {showName && <td className="col-name">{r.name ?? ''}</td>}
                 <td className="num">{r.wins !== undefined ? `${r.wins}-${r.losses}` : '—'}</td>
-                <td>{r.finish ?? (r.season > LAST_BBREF_SEASON ? 'Season in progress' : 'Not in the league')}</td>
-                <td className="wrap"><Headlines stories={r.stories} /></td>
+                <td className="yby-finish">{r.finish ?? (r.season > LAST_BBREF_SEASON ? 'Season in progress' : 'Not in the league')}</td>
+                <td className="wrap yby-story"><Headlines stories={r.stories} /></td>
               </tr>
             ))}
           </tbody>
