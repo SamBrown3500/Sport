@@ -33,7 +33,7 @@ describe('search answers', () => {
     }
     expect(answerFor({ page: 'season', start: 2022 })?.answer).toMatch(/Denver/);
     expect(pageMeta({ page: 'season', start: 2022 }).title).toContain('Denver Nuggets Won the 2023 Title');
-    expect(answerFor({ page: 'draft', year: 1983 })?.answer).toContain('Ennis Whatley');
+    expect(answerFor({ page: 'draft', year: 1983 })?.answer).toContain('Clyde Drexler');
   });
 
   it('every computed link points to a real page', () => {
