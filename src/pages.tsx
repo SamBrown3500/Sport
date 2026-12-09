@@ -25,6 +25,7 @@ import { headline, takeFor } from './lib/notions';
 import { byImportance, importance } from './lib/importance';
 import { decadePhotos } from './data/decadePhotos';
 import { seasonOverview } from './lib/db';
+import { BILLING, contenderRows } from './lib/contenders';
 import { CATEGORIES, FIRST_SEASON, FIRST_MVP_SEASON, categoryInfo, currentSeason, isCategory, seasonLabel, seasonOf, seasonsInYear } from './lib/seasons';
 
 const THIS_YEAR = new Date().getFullYear();
@@ -642,9 +643,41 @@ function CategoryTabs({ current }: { current?: string }) {
  * and story pages keep showing the individual narratives in full.
  */
 function SeasonOverview({ season, category, stories }: { season: number; category: Category; stories: Story[] }) {
+  const teams = category === 'contenders' ? contenderRows(season) : [];
+  if (teams.length) {
+    return (
+      <div className="overview contenders">
+        <ul className="contender-list">
+          {teams.map((t) => (
+            <li key={t.team}>
+              <div className="contender-head">
+                {t.teamId ? <a className="contender-team" href={href.team(t.teamId)}>{t.team}</a> : <span className="contender-team">{t.team}</span>}
+                {t.wins !== undefined && <span className="contender-rec">{t.wins}-{t.losses}</span>}
+                <span className={`billed billed-${t.billed}`}>{BILLING[t.billed]}</span>
+              </div>
+              <p className="contender-why">{t.why}</p>
+              {t.ended && (
+                <p className={`contender-ended ${t.champion ? 'is-champ' : ''}`}>
+                  <span>What happened</span> {t.ended}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+        <details className="morestories">
+          <summary>Read the full story{stories.length ? ` and the ${stories.length === 1 ? 'narrative' : `${stories.length} narratives`} behind it` : ''}</summary>
+          <OverviewBody season={season} category={category} stories={stories} />
+        </details>
+      </div>
+    );
+  }
+  return <div className="overview"><OverviewBody season={season} category={category} stories={stories} /></div>;
+}
+
+function OverviewBody({ season, category, stories }: { season: number; category: Category; stories: Story[] }) {
   const text = seasonOverview(season, category);
   return (
-    <div className="overview">
+    <>
       {text
         ? <p className="overview-text">{text}</p>
         : <p className="empty">No season overview written yet. The stories are below.</p>}
@@ -659,7 +692,7 @@ function SeasonOverview({ season, category, stories }: { season: number; categor
           ))}
         </ul>
       </div>
-    </div>
+    </>
   );
 }
 
