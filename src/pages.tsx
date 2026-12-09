@@ -26,6 +26,7 @@ import { byImportance, importance } from './lib/importance';
 import { decadePhotos } from './data/decadePhotos';
 import { seasonOverview } from './lib/db';
 import { BILLING, contenderRows } from './lib/contenders';
+import { surprises, type SurpriseKind } from './data/surprises';
 import { CATEGORIES, FIRST_SEASON, FIRST_MVP_SEASON, categoryInfo, currentSeason, isCategory, seasonLabel, seasonOf, seasonsInYear } from './lib/seasons';
 
 const THIS_YEAR = new Date().getFullYear();
@@ -664,14 +665,42 @@ function SeasonOverview({ season, category, stories }: { season: number; categor
             </li>
           ))}
         </ul>
-        <details className="morestories">
-          <summary>Read the full story{stories.length ? ` and the ${stories.length === 1 ? 'narrative' : `${stories.length} narratives`} behind it` : ''}</summary>
-          <OverviewBody season={season} category={category} stories={stories} />
-        </details>
+        <MoreStories season={season} category={category} stories={stories} />
+      </div>
+    );
+  }
+  const items = category === 'surprises' ? surprises[season] ?? [] : [];
+  if (items.length) {
+    return (
+      <div className="overview contenders">
+        <ul className="contender-list">
+          {items.map((it) => (
+            <li key={it.title}>
+              <div className="contender-head">
+                {it.story ? <a className="contender-team" href={href.story(it.story)}>{it.title}</a> : <span className="contender-team">{it.title}</span>}
+                <span className={`billed surprise-${it.kind}`}>{SURPRISE_KIND[it.kind]}</span>
+              </div>
+              <p className="contender-ended"><span>Expected</span> {it.expected}</p>
+              <p className="contender-ended"><span>What happened</span> {it.happened}</p>
+            </li>
+          ))}
+        </ul>
+        <MoreStories season={season} category={category} stories={stories} />
       </div>
     );
   }
   return <div className="overview"><OverviewBody season={season} category={category} stories={stories} /></div>;
+}
+
+const SURPRISE_KIND: Record<SurpriseKind, string> = { upset: 'Upset', collapse: 'Collapse', breakout: 'Breakout', shock: 'Shock' };
+
+function MoreStories({ season, category, stories }: { season: number; category: Category; stories: Story[] }) {
+  return (
+    <details className="morestories">
+      <summary>Read the full story{stories.length ? ` and the ${stories.length === 1 ? 'narrative' : `${stories.length} narratives`} behind it` : ''}</summary>
+      <OverviewBody season={season} category={category} stories={stories} />
+    </details>
+  );
 }
 
 function OverviewBody({ season, category, stories }: { season: number; category: Category; stories: Story[] }) {

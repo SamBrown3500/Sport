@@ -279,6 +279,11 @@ a.contender-team:hover { color: var(--link); }
 .contender-ended { margin: 3px 0 0; font: 13px var(--ui); color: var(--ink); }
 .contender-ended > span { font: 700 10.5px var(--ui); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-right: 4px; }
 .contender-ended.is-champ { color: var(--sourced); font-weight: 700; }
+.contender-ended + .contender-ended { margin-top: 1px; }
+.surprise-upset { color: var(--sourced); border-color: var(--sourced); background: transparent; }
+.surprise-collapse { color: var(--doubt); border-color: var(--doubt); background: transparent; }
+.surprise-breakout { color: var(--basketball); border-color: var(--basketball); background: var(--basketball-soft); }
+.surprise-shock { color: var(--warn); border-color: var(--warn); background: transparent; }
 .morestories { margin-top: 4px; }
 .morestories > summary { display: inline-block; cursor: pointer; list-style: none; font: 600 13px var(--ui); color: var(--link); border: 1px solid var(--line-strong); background: var(--shade); padding: 4px 10px; border-radius: 2px; }
 .morestories > summary::-webkit-details-marker { display: none; }
