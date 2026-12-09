@@ -92,6 +92,12 @@ export const draftTakes: Record<number, DraftTake[]> = {
     ["Marvin Bagley III", "favored", "The safe pick; SI warned Sacramento might rue passing on Doncic.", "bagley-over-doncic-2018"],
     ["Jaren Jackson Jr.", "favored", "Many thought he might be one of the three best players in the class.", "bagley-over-doncic-2018"],
   ],
+  2019: [
+    ["Zion Williamson", "consensus", "The sure thing at No. 1, one of the only certainties of the night.", "draft-curveballs-2019"],
+    ["Ja Morant", "consensus", "Went second, as expected.", "draft-curveballs-2019"],
+    ["RJ Barrett", "consensus", "Went third, as expected.", "draft-curveballs-2019"],
+    ["Cameron Johnson", "doubted", "The first big curveball: Phoenix traded down from No. 6 and took him at 11.", "draft-curveballs-2019"],
+  ],
   2020: [
     ["Anthony Edwards", "doubted", "His commitment was questioned after he said he'd give up basketball for the NFL; people called him another dud.", "wolves-draft-anthony-edwards"],
   ],
