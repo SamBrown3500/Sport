@@ -284,6 +284,15 @@ a.contender-team:hover { color: var(--link); }
 .surprise-collapse { color: var(--doubt); border-color: var(--doubt); background: transparent; }
 .surprise-breakout { color: var(--basketball); border-color: var(--basketball); background: var(--basketball-soft); }
 .surprise-shock { color: var(--warn); border-color: var(--warn); background: transparent; }
+.draft-consensus, .draft-favored { color: var(--basketball); border-color: var(--basketball); background: var(--basketball-soft); }
+.draft-doubted { color: var(--doubt); border-color: var(--doubt); background: transparent; }
+.draft-slid { color: var(--warn); border-color: var(--warn); background: transparent; }
+.contender-ended b.billed { margin-right: 4px; font-weight: 700; }
+.turned-steal { color: var(--sourced); border-color: var(--sourced); background: transparent; }
+.turned-bust { color: var(--doubt); border-color: var(--doubt); background: transparent; }
+.turned-lived-up { color: var(--ink); }
+.turned-fell-short { color: var(--warn); border-color: var(--warn); background: transparent; }
+.draft-career { color: var(--muted); }
 .morestories { margin-top: 4px; }
 .morestories > summary { display: inline-block; cursor: pointer; list-style: none; font: 600 13px var(--ui); color: var(--link); border: 1px solid var(--line-strong); background: var(--shade); padding: 4px 10px; border-radius: 2px; }
 .morestories > summary::-webkit-details-marker { display: none; }
@@ -821,3 +830,5 @@ a.contender-team:hover { color: var(--link); }
   .stats.yby .yby-story { flex-basis: 100%; white-space: normal; margin-top: 4px; }
   .stats.yby .col-name { color: var(--muted); }
 }
+.draft-went { font: 13px var(--ui); color: var(--muted); }
+.turned-too-soon { color: var(--muted); }

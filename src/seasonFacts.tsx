@@ -30,6 +30,11 @@ function Facts({ title, source, children }: { title: string; source: string; chi
   );
 }
 
+/** A table hidden behind a show button (gam, 2026-12-09). */
+function Hidden({ label, children }: { label: string; children: ReactNode }) {
+  return <details className="morestories bbtoggle"><summary>{label}</summary>{children}</details>;
+}
+
 function VoteTable({ rows }: { rows: Vote[] }) {
   return (
     <table className="stats">
@@ -180,7 +185,7 @@ function DraftTable({ season, source }: { season: number; source: string }) {
 
 export function SeasonFacts({ season, category }: { season: number; category: Category }) {
   const bb = bbSeason(season);
-  if (!bb) return category === 'draft-drama' ? <DraftTable season={season} source={bbLinks(season).draft} /> : null;
+  if (!bb) return category === 'draft-drama' ? (draftClasses[season]?.picks.length ? <Hidden label="Show the draft order"><DraftTable season={season} source={bbLinks(season).draft} /></Hidden> : null) : null;
   const links = bbLinks(season);
   const done = !!bb.standings?.length;
 
@@ -189,7 +194,7 @@ export function SeasonFacts({ season, category }: { season: number; category: Ca
     return (
       <>
         <MvpCards season={season} source={links.awards} />
-        <details className="morestories bbtoggle"><summary>Show the full MVP vote breakdown</summary><Facts title="MVP voting" source={links.awards}><VoteTable rows={bb.mvp} /></Facts></details>
+        <Hidden label="Show the full MVP vote breakdown"><Facts title="MVP voting" source={links.awards}><VoteTable rows={bb.mvp} /></Facts></Hidden>
       </>
     );
   }
@@ -197,8 +202,8 @@ export function SeasonFacts({ season, category }: { season: number; category: Ca
   if (category === 'draft-drama') {
     return (
       <>
-        <DraftTable season={season} source={links.draft} />
-        {bb.roy?.length ? <Facts title="Rookie of the Year voting" source={links.awards}><VoteTable rows={bb.roy} /></Facts> : null}
+        {draftClasses[season]?.picks.length ? <Hidden label="Show the draft order"><DraftTable season={season} source={links.draft} /></Hidden> : null}
+        {bb.roy?.length ? <Hidden label="Show the Rookie of the Year voting"><Facts title="Rookie of the Year voting" source={links.awards}><VoteTable rows={bb.roy} /></Facts></Hidden> : null}
       </>
     );
   }
@@ -208,9 +213,9 @@ export function SeasonFacts({ season, category }: { season: number; category: Ca
   if (category === 'contenders') {
     return (
       <>
-        <Facts title="Standings" source={links.league}><Standings groups={bb.standings!} /></Facts>
+        <Hidden label="Show the season standings"><Facts title="Standings" source={links.league}><Standings groups={bb.standings!} /></Facts></Hidden>
         {bb.playoffs?.length ? (
-          <Facts title="Playoff series" source={links.league}>
+          <Hidden label="Show the playoff series"><Facts title="Playoff series" source={links.league}>
             <table className="stats">
               <thead><tr><th scope="col">Round</th><th scope="col">Winner</th><th scope="col">Loser</th><th scope="col" className="num">Series</th></tr></thead>
               <tbody>
@@ -221,7 +226,7 @@ export function SeasonFacts({ season, category }: { season: number; category: Ca
                 ))}
               </tbody>
             </table>
-          </Facts>
+          </Facts></Hidden>
         ) : null}
       </>
     );
