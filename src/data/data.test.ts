@@ -226,3 +226,23 @@ describe('draft drama lists', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('Finals picks', () => {
+  it('names real teams, stories and sources', async () => {
+    const { finalsCalls } = await import('./finalsCalls');
+    const { records } = await import('../lib/bbref');
+    const { currentSeason } = await import('../lib/seasons');
+    const storyIds = new Set(stories.map((s) => s.id));
+    const srcIds = new Set(sources.map((s) => s.id));
+    for (const [key, call] of Object.entries(finalsCalls)) {
+      const season = Number(key);
+      const teams = records(season);
+      for (const p of [...call!.preseason, ...(call!.beforeFinals ? [call!.beforeFinals] : [])]) {
+        if (season < currentSeason()) expect(teams.has(p.team), `${season} ${p.team}`).toBe(true);
+        if (p.story) expect(storyIds, `${season} ${p.story}`).toContain(p.story);
+        if (p.source) expect(srcIds, `${season} ${p.source}`).toContain(p.source);
+        expect(p.story || p.source, `${season} ${p.team} needs a story or source`).toBeTruthy();
+      }
+    }
+  });
+});

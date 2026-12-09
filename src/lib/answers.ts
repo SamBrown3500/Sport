@@ -4,6 +4,7 @@ import { bbSeason, records } from './bbref';
 import { currentSeason, seasonLabel } from './seasons';
 import type { Route } from './router';
 import { finalsRows } from './guides';
+import { finalsCallRecord } from './finalsCalls';
 import { storiesInSeason } from './db';
 import { headline, notionsIn, type StoryNotion } from './notions';
 
@@ -121,7 +122,11 @@ function finalsFavoritesAnswer(base: SearchAnswer): SearchAnswer {
   const recent = rows.find((r) => r.notion);
   const parts = [
     recent && `In ${seasonLabel(recent.season)}: ${notionText(recent.notion!)}`,
-    'Below is every season since 1946-47: who was expected to win the title, who actually did, and whether that expectation held or busted.',
+    (() => {
+      const r = finalsCallRecord();
+      return `The preseason favorite won the title in ${r.preHeld} of ${r.pre} seasons with a pick on record, and the team favored right before the Finals won ${r.finHeld} of ${r.fin}.`;
+    })(),
+    'Below is every season since 1946-47: who was expected to win the title before the season and right before the Finals, who actually won, and whether the pick held or busted.',
   ].filter(Boolean);
   return { ...base, answer: parts.join(' ') };
 }
