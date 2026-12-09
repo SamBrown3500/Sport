@@ -41,6 +41,7 @@ export function endedFor(start: number, team: string): { ended?: string; champio
   const series = (bbref[start]?.playoffs ?? []).filter((s: Series) => s[1] === team || s[2] === team)
     .sort((a, b) => rank(b[0]) - rank(a[0]));
   const top = series[0];
+  if (!bbref[start]) return { ended: 'The season is still being played', champion: false };
   if (!top) {
     const played = bbref[start]?.standings?.some((g) => g.some((r) => typeof r !== 'string' && r[0] === team));
     return { ended: played ? 'Missed the playoffs' : undefined, champion: false };
@@ -54,8 +55,11 @@ export function endedFor(start: number, team: string): { ended?: string; champio
   return { ended: `Lost in ${round} to ${short(top[1])}, ${top[3]}`, champion: false };
 }
 
+const ORDER: Billing[] = ['favorite', 'contender', 'dark-horse', 'long-shot'];
+
+/** The season's contenders, favorites first (the order within each billing is kept). */
 export function contenderRows(start: number): ContenderRow[] {
-  const notes = contenders[start] ?? [];
+  const notes = [...(contenders[start] ?? [])].sort((a, b) => ORDER.indexOf(a.billed) - ORDER.indexOf(b.billed));
   return notes.map((n) => {
     let wins: number | undefined;
     let losses: number | undefined;

@@ -148,3 +148,18 @@ describe('preconceived notions and franchises', () => {
     }
   });
 });
+
+describe('contenders lists', () => {
+  it('name each team as Basketball Reference spells it that season', async () => {
+    const { contenders } = await import('./contenders');
+    const { bbref } = await import('./bbref');
+    const bad: string[] = [];
+    for (const [season, list] of Object.entries(contenders)) {
+      const bb = bbref[Number(season)];
+      if (!bb) continue; // the season being played now
+      const names = new Set(bb.standings!.flat().filter((r) => typeof r !== 'string').map((r) => (typeof r === "string" ? r : r[0])));
+      for (const c of list!) if (!names.has(c.team)) bad.push(`${season}: ${c.team}`);
+    }
+    expect(bad).toEqual([]);
+  });
+});
