@@ -326,13 +326,13 @@ function Ledger() {
 }
 
 function GradedTwice() {
-  const list = [...allMoves].sort((a, b) => biggestSwing(b) - biggestSwing(a)).slice(0, 3);
+  const list = allMoves.filter((m) => m.sides.some((s) => s.hindsight)).sort((a, b) => biggestSwing(b) - biggestSwing(a)).slice(0, 3);
   return (
     <section>
       <div className="almanac-head"><h2>Trades, graded twice</h2><a href={href.moves}>All {allMoves.length} →</a></div>
       <ul className="col-list">
         {list.map((m) => {
-          const side = [...m.sides].sort((a, b) => Math.abs(swing(b) ?? 0) - Math.abs(swing(a) ?? 0))[0];
+          const side = m.sides.filter((s) => s.hindsight).sort((a, b) => Math.abs(swing(b) ?? 0) - Math.abs(swing(a) ?? 0))[0];
           return (
             <li key={m.id} className="graded">
               <div><a href={href.move(m.id)}>{m.title}</a><span className="muted">{m.date.slice(0, 4)} · {getTeam(side.team)?.name ?? side.team}{side.graded?.length ? `, graded ${side.graded.join(', ')} then` : ''}</span></div>

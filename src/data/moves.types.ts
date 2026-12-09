@@ -11,10 +11,10 @@ export interface MoveSide {
   got: string;
   /** Letter grades the move got at the time, one per grader. Empty when nobody graded it. */
   graded?: Grade[];
-  /** The site's grade with hindsight, from what actually happened (records and results from Basketball Reference). */
-  hindsight: Grade;
-  /** One line on why, in hindsight. */
-  why: string;
+  /** The site's grade with hindsight, from what actually happened (records and results from Basketball Reference). Left out until gam grades it. */
+  hindsight?: Grade;
+  /** One line on why, in hindsight. Required once there is a hindsight grade. */
+  why?: string;
 }
 
 /**

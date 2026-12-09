@@ -18,7 +18,8 @@ import { seasonLabel } from './lib/seasons';
 
 const teamShort = (id: string) => getTeam(id)?.name.split(' ').slice(-1)[0] ?? id;
 
-function GradeTag({ g }: { g: Grade }) {
+function GradeTag({ g }: { g?: Grade }) {
+  if (!g) return <span className="grade muted" title="Hindsight grade coming">—</span>;
   const p = gradePoints(g);
   const tone = p >= 9 ? 'g-good' : p >= 5 ? 'g-mid' : 'g-bad';
   return <span className={`grade ${tone}`}>{g}</span>;
@@ -168,13 +169,13 @@ export function MovePage({ id }: { id: string }) {
                   <td className="wrap">{s.got}</td>
                   <td><Then grades={s.graded} /></td>
                   <td><GradeTag g={s.hindsight} /> <Swing side={s} /></td>
-                  <td className="wrap">{s.why}</td>
+                  <td className="wrap">{s.why ?? <span className="muted">Not graded yet</span>}</td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="muted small">Graded then: grades from analysts the week of the move{m.sides.every((s) => !s.graded?.length) ? ' (this one was not graded)' : ''}. Hindsight: our grade from what happened next.</p>
+        <p className="muted small">Graded then: grades from analysts the week of the move{m.sides.every((s) => !s.graded?.length) ? ' (this one was not graded)' : ''}. Hindsight: our grade from what happened next{m.sides.some((s) => !s.hindsight) ? ' (coming soon for this one)' : ''}.</p>
       </Section>
       <Section title="Ripple effects" count={m.ripples.length}>
         <div className="table-wrap">
