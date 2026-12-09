@@ -292,6 +292,8 @@ a.contender-team:hover { color: var(--link); }
 .morestories > summary:hover { background: var(--hl); border-color: var(--hl-line); }
 .morestories[open] > summary { margin-bottom: 8px; }
 .morestories .overview-text { margin-bottom: 8px; }
+.bbtoggle, .notion-more { margin-top: 12px; }
+.bbtoggle .bbfacts { margin-top: 0; }
 
 /* Basketball Reference tables under season sections */
 .bbfacts { margin-top: 12px; }

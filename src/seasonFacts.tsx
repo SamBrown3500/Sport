@@ -189,7 +189,7 @@ export function SeasonFacts({ season, category }: { season: number; category: Ca
     return (
       <>
         <MvpCards season={season} source={links.awards} />
-        <Facts title="MVP voting" source={links.awards}><VoteTable rows={bb.mvp} /></Facts>
+        <details className="morestories bbtoggle"><summary>Show the full MVP vote breakdown</summary><Facts title="MVP voting" source={links.awards}><VoteTable rows={bb.mvp} /></Facts></details>
       </>
     );
   }

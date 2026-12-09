@@ -183,3 +183,25 @@ describe('surprises lists', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('MVP race lists', () => {
+  it('name real players, include the winner, and cover every season with MVP Race stories', async () => {
+    const { mvpCandidates } = await import('./mvpCandidates');
+    const { bbref } = await import('./bbref');
+    const { storiesInSeason, players } = await import('../lib/db');
+    const { plainName } = await import('../lib/mvpList');
+    const known = new Set(players.map((p) => plainName(p.name)));
+    const bad: string[] = [];
+    for (const [season, list] of Object.entries(mvpCandidates)) {
+      const votes = bbref[Number(season)]?.mvp ?? [];
+      const voted = new Set(votes.map((v) => v[1]));
+      for (const m of list!) if (!voted.has(m.player) && !known.has(plainName(m.player))) bad.push(`${season}: unknown ${m.player}`);
+      const winner = votes.find((v) => parseInt(v[0], 10) === 1)?.[1];
+      if (winner && !list!.some((m) => m.player === winner)) bad.push(`${season}: winner ${winner} missing`);
+    }
+    for (let s = 1946; s <= 2026; s++) {
+      if (storiesInSeason(s).some((x) => x.categories?.includes('mvp-race')) && !mvpCandidates[s]?.length) bad.push(`${s}: no MVP list`);
+    }
+    expect(bad).toEqual([]);
+  });
+});

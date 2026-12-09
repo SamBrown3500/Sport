@@ -16,6 +16,7 @@ import { normalize } from './lib/search';
 import { FilterBox, SourcePicker } from './filterBar';
 import { Headshot, TeamBadge, TeamBanner, TeamTheme } from './teamLook';
 import { CareerChart } from './timelineLook';
+import { byImportance } from './lib/importance';
 import { careerHighlights, statsFor } from './lib/playerStats';
 
 /*
@@ -426,18 +427,20 @@ function textMatches(q: string, n: StoryNotion): boolean {
 export function SeasonNotions({ stories }: { stories: Story[] }) {
   const list = notionsIn(stories);
   if (!list.length) return null;
+  // One notion stays in view (the biggest story of the season); the rest sit behind a button.
+  const top = [...list].sort((a, b) => byImportance()(a.story, b.story))[0];
+  const rest = list.filter((n) => n !== top);
   return (
-    <section className="section">
-      <details className="dropdown">
-        <summary className="section-head">
-          <h2>Preconceived notions <span className="count">{list.length}</span></h2>
-          <Tally list={list} />
-          <span className="dropdown-hint" aria-hidden="true" />
-        </summary>
-        <p className="section-lede">What everyone expected this season, and what happened instead.</p>
-        <NotionsTable list={list} showSeason={false} />
-      </details>
-    </section>
+    <Section title="Preconceived notions" count={list.length} aside={<Tally list={list} />}>
+      <p className="section-lede">What everyone expected this season, and what happened instead.</p>
+      <NotionsTable list={[top]} showSeason={false} />
+      {rest.length > 0 && (
+        <details className="morestories notion-more">
+          <summary>Show the other {rest.length === 1 ? 'notion' : `${rest.length} notions`}</summary>
+          <NotionsTable list={rest} showSeason={false} />
+        </details>
+      )}
+    </Section>
   );
 }
 
