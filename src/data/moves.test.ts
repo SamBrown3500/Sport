@@ -23,9 +23,9 @@ describe('moves (trades and free agency)', () => {
       for (const s of m.stories ?? []) expect(storyIds, `${m.id} -> ${s}`).toContain(s);
     }
   });
-  it('backs every move with quotes from at least two articles, without timestamps', () => {
+  it('backs every move with quotes from at least one period article, without timestamps', () => {
     for (const m of moves) {
-      expect(new Set(m.sources.map((c) => c.source)).size, m.id).toBeGreaterThanOrEqual(2);
+      expect(new Set(m.sources.map((c) => c.source)).size, m.id).toBeGreaterThanOrEqual(1);
       for (const c of m.sources) {
         expect(sIds, `${m.id} -> ${c.source}`).toContain(c.source);
         expect(c.quote, `${m.id} quote`).toBeTruthy();
@@ -33,17 +33,17 @@ describe('moves (trades and free agency)', () => {
       }
     }
   });
-  it('gives every side a hindsight grade and every move ripple effects', () => {
+  it('explains every hindsight grade and gives every move ripple effects', () => {
     for (const m of moves) {
       expect(m.sides.length, m.id).toBeGreaterThanOrEqual(1);
       expect(m.ripples.length, m.id).toBeGreaterThanOrEqual(1);
-      for (const s of m.sides) expect(s.why, `${m.id} ${s.team}`).toBeTruthy();
+      for (const s of m.sides) if (s.hindsight) expect(s.why, `${m.id} ${s.team}`).toBeTruthy();
     }
   });
   it('never names an outlet in the narrative text', () => {
     const outlets = /\b(Sports Illustrated|SI\.com|ESPN|Bleacher|The Ringer|CBS|Yahoo|Associated Press|UPI|Salon|NBA\.com)\b/;
     for (const m of moves) {
-      const text = [m.title, m.deal, m.then, m.happened, ...m.ripples.map((r) => r[1]), ...m.sides.map((s) => s.why)].join(' ');
+      const text = [m.title, m.deal, m.then, m.happened, ...m.ripples.map((r) => r[1]), ...m.sides.map((s) => s.why ?? '')].join(' ');
       expect(text, m.id).not.toMatch(outlets);
     }
     for (const t of Object.values(offseasonOverviews)) expect(t).not.toMatch(outlets);

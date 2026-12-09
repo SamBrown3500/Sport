@@ -21,7 +21,7 @@ export function gradedThen(grades: Grade[] | undefined): number | undefined {
 /** How far hindsight moved a side's grade: positive = aged better than graded. */
 export function swing(side: Move['sides'][number]): number | undefined {
   const then = gradedThen(side.graded);
-  return then === undefined ? undefined : GRADE_POINTS[side.hindsight] - then;
+  return then === undefined || !side.hindsight ? undefined : GRADE_POINTS[side.hindsight] - then;
 }
 
 /** The biggest gap between a grade at the time and the hindsight grade, on any side of the move. */
