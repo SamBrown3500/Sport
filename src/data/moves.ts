@@ -384,6 +384,9 @@ export const moves: Move[] = [
       { source: 'br-lebron-upside-down-2018', quote: 'was the quietest bombshell in NBA free-agent history.' },
       { source: 'br-lebron-upside-down-2018', quote: 'The Cavs should probably look to move Kevin Love, Tristan Thompson, JR Smith and anything not nailed down.' },
       { source: 'br-lebron-upside-down-2018', quote: "You can't get complacent when the only guy to beat you in the Finals just joined your conference." },
+      { source: 'wapo-2018-07-02-lebron-lakers-playoff-team', quote: 'James, however, is good enough to return the Lakers to the playoffs even without further improvements to the Lakers\' roster.' },
+      { source: 'wapo-2018-07-02-lebron-lakers-playoff-team', quote: 'he immediately improved the franchise\'s title odds to the third-best in the league' },
+      { source: 'wapo-2018-07-02-lebron-lakers-playoff-team', quote: 'a playoff berth is, on paper, the best-case scenario' },
     ],
   },
   {
@@ -486,6 +489,9 @@ export const moves: Move[] = [
       { source: 'br-harden-experts-grade-2021', quote: 'This seems like an A or F trade for the Nets.' },
       { source: 'br-harden-experts-grade-2021', quote: "owning half the league's draft picks over the next decade" },
       { source: 'br-harden-experts-grade-2021', quote: 'this is the rare four-team deal that makes sense for everyone involved' },
+      { source: 'wsj-2021-01-15-nets-all-about-now', quote: 'there isn\'t a team in the NBA with a trio comparable to Durant, Irving and Harden' },
+      { source: 'wsj-2021-01-15-nets-all-about-now', quote: 'the counterspin is that this is how NBA clubs make a championship leap' },
+      { source: 'wsj-2021-01-15-nets-all-about-now', quote: 'The dumping of draft picks has drawn comparisons to a disastrous unloading of picks Brooklyn made in 2013 to land the creaky Celtics superstars Paul Pierce and Kevin Garnett.' },
     ],
   },
   {
@@ -513,6 +519,31 @@ export const moves: Move[] = [
       { source: 'yahoo-luka-ad-grades-2025', quote: 'This is obviously a major slam dunk for the Lakers' },
       { source: 'yahoo-luka-ad-grades-2025', quote: 'The Mavs have to win the whole damn thing for this to not blow up in their face.' },
       { source: 'yahoo-luka-ad-grades-2025', quote: 'This is the most fluid B- in the history of grades.' },
+    ],
+  },
+  {
+    id: 'trae-to-wizards-2026', kind: 'trade', date: '2026-01-07', precision: 'day', tags: ['blockbuster'],
+    title: 'Atlanta trades Trae Young to Washington',
+    deal: 'Hawks send Trae Young to the Wizards for CJ McCollum and Corey Kispert, with no draft picks in the deal.',
+    players: ['trae-young', 'cj-mccollum', 'corey-kispert', 'jalen-johnson'],
+    sides: [
+      { team: 'wizards', got: 'Trae Young', graded: ['B'], hindsight: 'D', why: 'Went 7-39 after the trade and finished 17-65.' },
+      { team: 'hawks', got: 'CJ McCollum and Corey Kispert', graded: ['B'], hindsight: 'A-', why: 'Went 28-15 after the trade and made the playoffs.' },
+    ],
+    then: 'Neither team was expected to change its fate right away: Washington was second-to-last in the East and Atlanta ninth. Both sides got a B. Washington got the offensive spark it had lacked since Bradley Beal left, along with a player seen as a defensive liability who could leave after the season. Atlanta had gone 2-8 in Young\'s 10 games, and the deal signaled it was handing the team to Jalen Johnson. Getting no draft pick at all showed how poor the market for Young was.',
+    happened: 'Atlanta was 18-21 at the trade and went 28-15 the rest of the way, finishing 46-36 and sixth in the East before losing to the Knicks 4-2 in the first round. Washington went 7-39 after the deal and finished 17-65.',
+    ripples: [
+      ['2025-26', 'Hawks 46-36, lose 4-2 to New York in the first round. Wizards 17-65.'],
+    ],
+    stories: ['hawks-trade-trae-young'],
+    sources: [
+      { source: 'usat-2026-01-08-trae-young-trade-grades', quote: 'Grade: B' },
+      { source: 'usat-2026-01-08-trae-young-trade-grades', quote: 'Young helps provide an offensive spark to a team that’s struggled in recent seasons' },
+      { source: 'usat-2026-01-08-trae-young-trade-grades', quote: 'Young is not known for his defensive ability and could be seen as a liability on that end of the floor.' },
+      { source: 'usat-2026-01-08-trae-young-winners-losers', quote: 'this trade might not initially appear to alter the fates of either franchise' },
+      { source: 'usat-2026-01-08-trae-young-winners-losers', quote: 'in the 10 games that Trae Young has played this season, the Hawks were 2-8; in the 28 games without him, they went 16-12' },
+      { source: 'usat-2026-01-08-trae-young-winners-losers', quote: 'This signals that the Hawks are fully investing in Johnson as the face of the franchise.' },
+      { source: 'usat-2026-01-08-trae-young-winners-losers', quote: 'indicates how poor the trade market was for Young' },
     ],
   },
 ];
