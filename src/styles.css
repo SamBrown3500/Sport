@@ -831,3 +831,4 @@ a.contender-team:hover { color: var(--link); }
   .stats.yby .col-name { color: var(--muted); }
 }
 .draft-went { font: 13px var(--ui); color: var(--muted); }
+.turned-too-soon { color: var(--muted); }

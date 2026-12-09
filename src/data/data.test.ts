@@ -205,3 +205,24 @@ describe('MVP race lists', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('draft drama lists', () => {
+  it('name picks from that draft class, link real stories, and cover every season with Draft Drama stories', async () => {
+    const { draftNotes } = await import('./draftNotes');
+    const { draftClasses } = await import('./draftClasses');
+    const { getStory, storiesInSeason } = await import('../lib/db');
+    const plain = (n: string) => n.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+    const bad: string[] = [];
+    for (const [year, list] of Object.entries(draftNotes)) {
+      const names = new Set((draftClasses[Number(year)]?.picks ?? []).map((p) => plain(p[2])));
+      for (const d of list!) {
+        if (!names.has(plain(d.player))) bad.push(`${year}: ${d.player} not in the draft class`);
+        if (d.story && !getStory(d.story)) bad.push(`${year}: no story ${d.story}`);
+      }
+    }
+    for (let s = 1946; s <= 2026; s++) {
+      if (storiesInSeason(s).some((x) => x.categories?.includes('draft-drama')) && !draftNotes[s]?.length) bad.push(`${s}: no draft list`);
+    }
+    expect(bad).toEqual([]);
+  });
+});

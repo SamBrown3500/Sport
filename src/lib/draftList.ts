@@ -13,6 +13,7 @@ export const OUTCOME: Record<DraftOutcome, string> = {
   bust: 'Bust',
   'lived-up': 'Lived up to it',
   'fell-short': 'Fell short',
+  'too-soon': 'Too soon to tell',
 };
 
 export interface DraftRow extends DraftNote {
