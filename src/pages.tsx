@@ -680,7 +680,7 @@ function SeasonOverview({ season, category, stories }: { season: number; categor
                 {it.story ? <a className="contender-team" href={href.story(it.story)}>{it.title}</a> : <span className="contender-team">{it.title}</span>}
                 <span className={`billed surprise-${it.kind}`}>{SURPRISE_KIND[it.kind]}</span>
               </div>
-              <p className="contender-ended"><span>Expected</span> {it.expected}</p>
+              {it.expected && <p className="contender-ended"><span>Expected</span> {it.expected}</p>}
               <p className="contender-ended"><span>What happened</span> {it.happened}</p>
             </li>
           ))}

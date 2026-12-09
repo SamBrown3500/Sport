@@ -163,3 +163,23 @@ describe('contenders lists', () => {
     expect(bad).toEqual([]);
   });
 });
+
+describe('surprises lists', () => {
+  it('link to real stories from that season, and cover every season with Surprises stories', async () => {
+    const { surprises } = await import('./surprises');
+    const { getStory, storiesInSeason } = await import('../lib/db');
+    const { seasonOf } = await import('../lib/seasons');
+    const bad: string[] = [];
+    for (const [season, list] of Object.entries(surprises)) {
+      for (const it of list!) {
+        const st = it.story ? getStory(it.story) : undefined;
+        if (it.story && !st) bad.push(`${season}: no story ${it.story}`);
+        else if (st && seasonOf(st) !== Number(season)) bad.push(`${season}: ${it.story} is in ${seasonOf(st)}`);
+      }
+    }
+    for (let s = 1946; s <= 2026; s++) {
+      if (storiesInSeason(s).some((x) => x.categories?.includes('surprises')) && !surprises[s]?.length) bad.push(`${s}: no surprises list`);
+    }
+    expect(bad).toEqual([]);
+  });
+});
