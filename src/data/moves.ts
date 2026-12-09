@@ -91,6 +91,8 @@ export const moves: Move[] = [
       { source: 'si-gasol-trade-war-of-words-2008', quote: 'There should be a trade committee that can scratch all trades that make no sense.' },
       { source: 'si-gasol-trade-war-of-words-2008', quote: 'but little in the way of established NBA talent.' },
       { source: 'upi-lakers-acquire-gasol-2008', quote: 'we feel this move strengthens our team in the short term as well as the long term.' },
+      { source: 'lat-2008-02-03-kupchak-gasol', quote: 'concerned we gave up future talent, but we want to win today.' },
+      { source: 'lat-2008-02-03-kupchak-gasol', quote: 'Assuming the Lakers continue an upward trajectory over the next few seasons, the draft picks they traded will be toward the end of the first round, making the loss of Crittenton the foremost thing on their minds.' },
     ],
   },
   {
