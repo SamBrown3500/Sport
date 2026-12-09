@@ -26,6 +26,7 @@ import { byImportance, importance } from './lib/importance';
 import { decadePhotos } from './data/decadePhotos';
 import { seasonOverview } from './lib/db';
 import { BILLING, contenderRows } from './lib/contenders';
+import { mvpRows } from './lib/mvpList';
 import { surprises, type SurpriseKind } from './data/surprises';
 import { CATEGORIES, FIRST_SEASON, FIRST_MVP_SEASON, categoryInfo, currentSeason, isCategory, seasonLabel, seasonOf, seasonsInYear } from './lib/seasons';
 
@@ -660,6 +661,31 @@ function SeasonOverview({ season, category, stories }: { season: number; categor
               {t.ended && (
                 <p className={`contender-ended ${t.champion ? 'is-champ' : ''}`}>
                   <span>What happened</span> {t.ended}
+                </p>
+              )}
+            </li>
+          ))}
+        </ul>
+        <MoreStories season={season} category={category} stories={stories} />
+      </div>
+    );
+  }
+  const mvps = category === 'mvp-race' ? mvpRows(season) : [];
+  if (mvps.length) {
+    return (
+      <div className="overview contenders">
+        <ul className="contender-list">
+          {mvps.map((m) => (
+            <li key={m.player}>
+              <div className="contender-head">
+                {m.playerId ? <a className="contender-team" href={href.player(m.playerId)}>{m.player}</a> : <span className="contender-team">{m.player}</span>}
+                <span className={`billed billed-${m.billed}`}>{BILLING[m.billed]}</span>
+              </div>
+              <p className="contender-ended"><span>At the time</span> {m.why}</p>
+              {m.turn && <p className="contender-ended"><span>{m.winner ? 'Why he won' : 'What changed'}</span> {m.turn}</p>}
+              {m.ended && (
+                <p className={`contender-ended ${m.winner ? 'is-champ' : ''}`}>
+                  <span>MVP vote</span> {m.ended}
                 </p>
               )}
             </li>
