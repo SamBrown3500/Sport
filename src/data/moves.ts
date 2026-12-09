@@ -117,6 +117,8 @@ export const moves: Move[] = [
       { source: 'br-melo-grading-pieces-2011', quote: "While he doesn't elevate the team to title contenders in a crowded Eastern Conference," },
       { source: 'br-melo-nuggets-do-well-2011', quote: 'Ujiri and Kroenke have worked the most value humanly possible for a superstar' },
       { source: 'br-melo-nuggets-do-well-2011', quote: 'Picks are good but young players are better' },
+      { source: 'lat-2011-02-22-anthony-to-knicks', quote: 'Insiders are skeptical, knowing Anthony is used to dominating the ball and could clash with Stoudemire' },
+      { source: 'lat-2011-02-22-anthony-to-knicks', quote: 'It\'s very bold and/or dumb, putting Dolan\'s stamp on this team' },
     ],
   },
   {
@@ -283,6 +285,9 @@ export const moves: Move[] = [
       { source: 'ringer-warriors-big-four-2016', quote: 'who now have to contemplate trading Russell Westbrook and starting over' },
       { source: 'si-golden-decision-2016', quote: "The Warriors had the most to offer Kevin Durant, but it's still absolutely, positively shocking he joined them." },
       { source: 'si-golden-decision-2016', quote: 'The Thunder will enter the 2016–17 season as non-contenders for the first time in a half-decade.' },
+      { source: 'inyt-2016-07-06-durant-cant-beat-em', quote: 'The league\'s collective head exploded on Monday' },
+      { source: 'inyt-2016-07-06-durant-cant-beat-em', quote: 'The Warriors obviously become heavy 2016-17 favorites' },
+      { source: 'inyt-2016-07-06-durant-cant-beat-em', quote: 'with an all-or-nothing mandate, ridicule to follow should they fail' },
     ],
   },
   {
