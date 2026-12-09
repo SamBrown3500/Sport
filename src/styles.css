@@ -263,6 +263,36 @@ h1, h2, h3 { font-family: var(--body); font-weight: 800; line-height: 1.15; text
 .overview-sources small { color: var(--muted); font-variant-numeric: tabular-nums; }
 .overview-plain { border-top: 0; padding-top: 0; }
 
+/* Contenders: one row per team, billed then vs. what happened, stories behind a button */
+.contender-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.contender-list > li { padding: 8px 0; border-bottom: 1px solid var(--line); }
+.contender-list > li:first-child { padding-top: 2px; }
+.contender-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.contender-team { font: 700 17px/1.25 var(--serif); color: var(--ink); }
+a.contender-team:hover { color: var(--link); }
+.contender-rec { font: 600 13px var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.billed { font: 700 10.5px var(--ui); text-transform: uppercase; letter-spacing: 0.05em; padding: 1px 6px; border-radius: 2px; border: 1px solid var(--line); background: var(--shade); color: var(--muted); }
+.billed-favorite { color: var(--basketball); border-color: var(--basketball); background: var(--basketball-soft); }
+.billed-contender { color: var(--ink); }
+.billed-long-shot { color: var(--doubt); border-color: var(--doubt); background: transparent; }
+.contender-why { margin: 3px 0 0; font-size: 15px; line-height: 1.5; max-width: 80ch; }
+.contender-ended { margin: 3px 0 0; font: 13px var(--ui); color: var(--ink); }
+.contender-ended > span { font: 700 10.5px var(--ui); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-right: 4px; }
+.contender-ended.is-champ { color: var(--sourced); font-weight: 700; }
+.contender-ended + .contender-ended { margin-top: 1px; }
+.surprise-upset { color: var(--sourced); border-color: var(--sourced); background: transparent; }
+.surprise-collapse { color: var(--doubt); border-color: var(--doubt); background: transparent; }
+.surprise-breakout { color: var(--basketball); border-color: var(--basketball); background: var(--basketball-soft); }
+.surprise-shock { color: var(--warn); border-color: var(--warn); background: transparent; }
+.morestories { margin-top: 4px; }
+.morestories > summary { display: inline-block; cursor: pointer; list-style: none; font: 600 13px var(--ui); color: var(--link); border: 1px solid var(--line-strong); background: var(--shade); padding: 4px 10px; border-radius: 2px; }
+.morestories > summary::-webkit-details-marker { display: none; }
+.morestories > summary::before { content: '\25B8  '; }
+.morestories[open] > summary::before { content: '\25BE  '; }
+.morestories > summary:hover { background: var(--hl); border-color: var(--hl-line); }
+.morestories[open] > summary { margin-bottom: 8px; }
+.morestories .overview-text { margin-bottom: 8px; }
+
 /* Basketball Reference tables under season sections */
 .bbfacts { margin-top: 12px; }
 .bbhead { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 4px; }

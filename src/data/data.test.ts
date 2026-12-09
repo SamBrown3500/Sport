@@ -148,3 +148,38 @@ describe('preconceived notions and franchises', () => {
     }
   });
 });
+
+describe('contenders lists', () => {
+  it('name each team as Basketball Reference spells it that season', async () => {
+    const { contenders } = await import('./contenders');
+    const { bbref } = await import('./bbref');
+    const bad: string[] = [];
+    for (const [season, list] of Object.entries(contenders)) {
+      const bb = bbref[Number(season)];
+      if (!bb) continue; // the season being played now
+      const names = new Set(bb.standings!.flat().filter((r) => typeof r !== 'string').map((r) => (typeof r === "string" ? r : r[0])));
+      for (const c of list!) if (!names.has(c.team)) bad.push(`${season}: ${c.team}`);
+    }
+    expect(bad).toEqual([]);
+  });
+});
+
+describe('surprises lists', () => {
+  it('link to real stories from that season, and cover every season with Surprises stories', async () => {
+    const { surprises } = await import('./surprises');
+    const { getStory, storiesInSeason } = await import('../lib/db');
+    const { seasonOf } = await import('../lib/seasons');
+    const bad: string[] = [];
+    for (const [season, list] of Object.entries(surprises)) {
+      for (const it of list!) {
+        const st = it.story ? getStory(it.story) : undefined;
+        if (it.story && !st) bad.push(`${season}: no story ${it.story}`);
+        else if (st && seasonOf(st) !== Number(season)) bad.push(`${season}: ${it.story} is in ${seasonOf(st)}`);
+      }
+    }
+    for (let s = 1946; s <= 2026; s++) {
+      if (storiesInSeason(s).some((x) => x.categories?.includes('surprises')) && !surprises[s]?.length) bad.push(`${s}: no surprises list`);
+    }
+    expect(bad).toEqual([]);
+  });
+});
