@@ -645,6 +645,10 @@ export const players: Player[] = [
   { id: 'immanuel-quickley', name: 'Immanuel Quickley', league: 'NBA' },
   { id: 'jalen-johnson', name: 'Jalen Johnson', league: 'NBA' },
   { id: 'bojan-bogdanovic', name: 'Bojan Bogdanovic', league: 'NBA' },
+  { id: 'michael-kidd-gilchrist', name: 'Michael Kidd-Gilchrist', league: 'NBA' },
+  { id: 'andre-drummond', name: 'Andre Drummond', league: 'NBA' },
+  { id: 'rich-cho', name: 'Rich Cho', league: 'NBA' },
+  { id: 'john-hammond', name: 'John Hammond', league: 'NBA' },
 ];
 
 export const teams: Team[] = [

@@ -64,6 +64,10 @@ export const draftTakes: Record<number, DraftTake[]> = {
     ["Derrick Williams", "consensus", "Half of the consensus top two; taking him second was what any team would do.", "wolves-draft-johnson-williams"],
     ["Kawhi Leonard", "modest", "Framed as a fix for the Spurs' wing rotation, not a future star.", "spurs-trade-for-kawhi"],
   ],
+  2012: [
+    ["Anthony Davis", "consensus", "The prize of the draft; the lottery winner was assumed to take him.", "bobcats-miss-davis-2012"],
+    ["Andre Drummond", "favored", "Named with Davis as the top target for a team with a top-four pick.", "bobcats-miss-davis-2012"],
+  ],
   2013: [
     ["Trey Burke", "favored", "Utah's big move: it traded up from 14 to 9 to get him.", "jazz-draft-burke-and-gobert"],
     ["Kelly Olynyk", "favored", "Boston traded up for him, and a Celtics blog asked why he couldn't be the next Dirk.", "celtics-2014-rebuild"],
