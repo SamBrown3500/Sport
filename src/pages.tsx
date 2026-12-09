@@ -27,6 +27,8 @@ import { decadePhotos } from './data/decadePhotos';
 import { seasonOverview } from './lib/db';
 import { BILLING, contenderRows } from './lib/contenders';
 import { mvpRows } from './lib/mvpList';
+import { OUTCOME, draftRows } from './lib/draftList';
+import { VERDICTS as DRAFT_BILLED } from './data/draftTakes';
 import { surprises, type SurpriseKind } from './data/surprises';
 import { CATEGORIES, FIRST_SEASON, FIRST_MVP_SEASON, categoryInfo, currentSeason, isCategory, seasonLabel, seasonOf, seasonsInYear } from './lib/seasons';
 
@@ -663,6 +665,28 @@ function SeasonOverview({ season, category, stories }: { season: number; categor
                   <span>What happened</span> {t.ended}
                 </p>
               )}
+            </li>
+          ))}
+        </ul>
+        <MoreStories season={season} category={category} stories={stories} />
+      </div>
+    );
+  }
+  const picks = category === 'draft-drama' ? draftRows(season) : [];
+  if (picks.length) {
+    return (
+      <div className="overview contenders">
+        <ul className="contender-list">
+          {picks.map((d) => (
+            <li key={d.player}>
+              <div className="contender-head">
+                {d.story ? <a className="contender-team" href={href.story(d.story)}>{d.player}</a> : <span className="contender-team">{d.player}</span>}
+                {d.went && <span className="draft-went">{d.went}</span>}
+                <span className={`billed draft-${d.billed}`}>{DRAFT_BILLED[d.billed]}</span>
+              </div>
+              <p className="contender-ended"><span>At the time</span> {d.expected}</p>
+              <p className="contender-ended"><span>How it turned out</span> <b className={`billed turned-${d.turned}`}>{OUTCOME[d.turned]}</b> {d.happened}</p>
+              {d.career && <p className="contender-ended draft-career"><span>Career</span> {d.career}</p>}
             </li>
           ))}
         </ul>
