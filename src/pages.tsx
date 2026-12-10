@@ -15,6 +15,7 @@ import { FIRST_YEAR, MONTHS, daysInMonth, formatDate, formatSpan, iso, span } fr
 import { href, hrefForDate } from './lib/router';
 import { search } from './lib/search';
 import { SeasonFacts } from './seasonFacts';
+import { FinalsCall } from './finalsCall';
 import { MonthBar, TimelineCard, VerdictLegend, YearFacts, YearTimeline } from './timelineLook';
 export { NotionsPage } from './byYear';
 import { matchesSource, matchesVerdict, outletId, outletOf, outlets, sourceMatches, verdictOf, type SourceFilter, type VerdictFilter } from './lib/filters';
@@ -864,6 +865,7 @@ export function SeasonPage({ start }: { start: number }) {
             aside={c.id === 'draft-drama' && isDraftYear(start)
               ? <a className="more" href={href.draft(start)}>The {start} draft page →</a>
               : <a className="more" href={href.category(c.id)}>Every season →</a>}>
+            {c.id === 'contenders' && <FinalsCall season={start} />}
             {rows.length
               ? <SeasonOverview season={start} category={c.id} stories={rows} />
               : c.id === 'mvp-race' && start < FIRST_MVP_SEASON

@@ -1,6 +1,6 @@
 import { AnswerBox, Crumbs, Empty, PageHead, Section } from './components';
 import { answerFor } from './lib/answers';
-import { NotionsTable, VerdictTag } from './byYear';
+import { NotionsTable } from './byYear';
 import { MovesTable } from './moves';
 import { NotFound } from './pages';
 import { allMoves, biggestSwing } from './lib/moves';
@@ -8,6 +8,7 @@ import { GUIDES, biggestUpsets, bustedNotions, draftNotions, finalsRows, getGuid
 import { href, linkTo } from './lib/router';
 import { searchAnswers } from './data/searchAnswers';
 import { isGuide } from './lib/guideList';
+import { finalsBlock, finalsCallRecord, type CallTeam } from './lib/finalsCalls';
 import { seasonLabel } from './lib/seasons';
 
 /* Question pages built for common searches; see src/lib/guides.ts. */
@@ -15,26 +16,43 @@ import { seasonLabel } from './lib/seasons';
 const share = (v: number | null) => (v === null ? '—' : v.toFixed(3).replace(/^0/, ''));
 const pct = (v: number) => v.toFixed(3).replace(/^0/, '');
 
+function CallCell({ t, proxy }: { t?: CallTeam; proxy?: boolean }) {
+  if (!t) return <span className="note">No pick on record yet</span>;
+  return (
+    <>
+      <strong>{t.team}</strong> <span className={`nv nv-${t.verdict}`}>{t.verdict === 'held' ? 'Held' : t.verdict === 'busted' ? 'Busted' : 'Open'}</span>
+      <br /><span className="note">{proxy ? `No pick on record; better record (${t.picks[0].detail.replace(/^Better record, /, '')})` : t.picks.map((p) => p.detail).join('; ')}</span>
+    </>
+  );
+}
+
 function FinalsFavorites() {
   const rows = finalsRows();
+  const rec = finalsCallRecord();
   return (
-    <div className="table-wrap">
-      <table className="stats notions">
-        <thead>
-          <tr><th scope="col">Season</th><th scope="col">Finals</th><th scope="col">Expected at the time</th><th scope="col">Verdict</th></tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.season}>
-              <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
-              <td className="wrap"><strong>{r.winner}</strong> beat {r.loser}, {r.result}</td>
-              <td className="wrap">{r.notion ? <>{r.notion.expected} <a href={href.story(r.notion.story.id)}>Read the narrative</a></> : '—'}</td>
-              <td>{r.notion ? <VerdictTag verdict={r.notion.verdict} /> : null}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <>
+      <p className="note">The preseason pick won the title {rec.preHeld} times in {rec.pre} seasons with a pick on record. The team favored right before the Finals won {rec.finHeld} of {rec.fin}.</p>
+      <div className="table-wrap">
+        <table className="stats notions">
+          <thead>
+            <tr><th scope="col">Season</th><th scope="col">Expected before the season</th><th scope="col">Expected before the Finals</th><th scope="col">What happened</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => {
+              const b = finalsBlock(r.season);
+              return (
+                <tr key={r.season}>
+                  <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
+                  <td className="wrap">{b?.preseason.length ? b.preseason.map((t) => <div key={t.team}><CallCell t={t} /></div>) : <CallCell />}</td>
+                  <td className="wrap"><CallCell t={b?.beforeFinals} proxy={b?.proxy} /></td>
+                  <td className="wrap"><strong>{r.winner}</strong> beat {r.loser}, {r.result}{r.notion ? <> · <a href={href.story(r.notion.story.id)}>Read the narrative</a></> : null}</td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    </>
   );
 }
 
