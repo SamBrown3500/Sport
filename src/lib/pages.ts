@@ -8,6 +8,7 @@ import { bbSeason } from './bbref';
 import { GUIDES, getGuide } from './guideList';
 import type { Story } from '../data/types';
 import { searchAnswers } from '../data/searchAnswers';
+import { playerSummary } from './summaries';
 import { answerFor, answerKey, draftHeadline, draftYears, isDraftYear, seasonResult } from './answers';
 
 /*
@@ -85,7 +86,15 @@ function baseMeta(route: Route): { title?: string; description?: string } {
       const context = storyContext(s);
       return { title: context ? `${s.title} · ${context}` : s.title, description: clip(s.summary) };
     }
-    case 'player': { const p = getPlayer(route.id); return p ? { title: `${p.name}: Expectations vs. Reality, Season by Season`, description: `What people predicted for ${p.name} at the time, season by season, against what actually happened.` } : {}; }
+    case 'player': {
+      const p = getPlayer(route.id);
+      if (!p) return {};
+      const sum = playerSummary(route.id);
+      return {
+        title: `${p.name}: Expectations vs. Reality, Season by Season`,
+        description: sum ? clip(sum.short) : `What people predicted for ${p.name} at the time, season by season, against what actually happened.`,
+      };
+    }
     case 'team': { const t = getTeam(route.id); return t ? { title: `${t.name} History: Preseason Expectations vs. Results`, description: `Every ${t.name} season: what people expected, the record, how the playoffs went, and the narratives at the time.` } : {}; }
     case 'season': return route.start >= FIRST_SEASON && route.start <= currentSeason() ? { title: seasonTitle(route.start), description: seasonDescription(route.start) } : {};
     case 'draft': {

@@ -1,4 +1,5 @@
 import { MovesSection } from './moves';
+import { draftSummary, playersFromDraft } from './lib/summaries';
 import { movesFromSource, movesInSeason } from './lib/moves';
 import { useMemo, useState } from 'react';
 import {
@@ -935,6 +936,7 @@ export function CategoryPage({ id }: { id: string }) {
 export function DraftPage({ year }: { year: number }) {
   if (!isDraftYear(year)) return <NotFound what="draft" />;
   const stories = inCategory(storiesInSeason(year), 'draft-drama');
+  const drafted = playersFromDraft(year);
   const i = draftYears.indexOf(year);
   const prev = draftYears[i - 1];
   const next = draftYears[i + 1];
@@ -942,7 +944,7 @@ export function DraftPage({ year }: { year: number }) {
     <>
       <Crumbs items={[['Calendar', href.home], ['NBA drafts', href.drafts], [`${year} draft`]]} />
       <PageHead eyebrow="NBA draft" title={`${year} NBA draft`}>
-        <p className="lede">Who went where, how the picks were seen on draft night, and how their careers turned out.</p>
+        <p className="lede">{draftSummary(year) ?? 'Who went where, how the picks were seen on draft night, and how their careers turned out.'}</p>
         <p className="seasonlinks">
           <span>Season:</span>
           <a href={href.season(year)}>{seasonLabel(year)}</a>
@@ -956,6 +958,19 @@ export function DraftPage({ year }: { year: number }) {
           : <Empty>No narratives on file yet for how the {year} draft was seen at the time.</Empty>}
       </Section>
       <SeasonFacts season={year} category="draft-drama" />
+      {drafted.length > 0 && (
+        <Section title={`${year} draftees with their own page`} count={drafted.length}>
+          <p className="section-lede">What people expected of each of them at the time, season by season, against what happened.</p>
+          <ul className="directory">
+            {drafted.map((d) => (
+              <li key={d.id}>
+                <a href={href.player(d.id)}>{d.name}</a>
+                <span>{d.spot.pick ? `No. ${d.spot.pick}` : 'Later round'} · {draftTeam(d.spot.team, year)}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
       <PrevNext
         prev={prev ? [`${prev} draft`, href.draft(prev)] : undefined}
         next={next ? [`${next} draft`, href.draft(next)] : undefined}
