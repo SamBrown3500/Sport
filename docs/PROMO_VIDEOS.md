@@ -38,6 +38,14 @@ Nothing here posts anywhere.
    | `clip` | optional: `file` (a video file), `start` and `end` (like "1:02") |
    | `payoff` | optional: one line that answers the take, e.g. "LeBron scored 20.9 a game as a rookie." |
    | `headline` | optional: replaces "Consensus busted" on the verdict card |
+   | `takes` | optional, instead of `take`/`clip`: a list of `{ take, clip, hook }` played in order ("Take 1 of 3") |
+   | `grade` | optional: `busted`, `held` or `mixed` to grade the take itself; the verdict card then shows the quote as "What they said" |
+   | `highlight` | optional: `title` to highlight the page title instead of the notion box (when the box is about something else) |
+
+   A take's `source` is a site source id. For clips that aren't site sources
+   (a compilation gam sends), use `transcript` instead: a file in
+   `promo/transcripts/` holding the words, which the quote must match. Put the
+   video itself in `promo/clips/` (not committed).
 
 3. **Build the site, then make the video:**
 

@@ -43,7 +43,12 @@ interface Take {
   /** YYYY-MM-DD */
   date: string;
   /** Source id in src/data/sources.ts; its transcript must contain the quote. */
-    source: string;
+  source?: string;
+  /**
+   * Or, for a clip that isn't a site source (e.g. a compilation gam sent),
+   * a transcript file under promo/transcripts/ that must contain the quote.
+   */
+  transcript?: string;
 }
 interface Clip { file: string; start: string; end: string }
 
@@ -67,6 +72,14 @@ interface Spec {
    * snapshot, so the payoff can't drift from the record.
    */
   payoff?: string;
+  /**
+   * Grade the take itself rather than the story's consensus: the verdict card
+   * shows the quote as "What they said" and this stamp instead of the notion's
+   * verdict. Use when the take and the story's notion point different ways.
+   */
+  grade?: 'busted' | 'held' | 'mixed';
+  /** What to highlight on the story page: its notion box (default) or its title. */
+  highlight?: 'notion' | 'title';
 }
 
 const specPath = process.argv[2];
@@ -84,10 +97,14 @@ const items = spec.takes ?? (spec.take ? [{ take: spec.take, clip: spec.clip, ho
 if (!items.length) throw new Error('The spec needs "take" or "takes"');
 const norm = (s: string) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 for (const { take } of items) {
-  const source = getSource(take.source);
-  if (!source) throw new Error(`No source "${take.source}"`);
-  const transcriptPath = source.transcript ? join(ROOT, source.transcript) : join(ROOT, 'sources/transcripts', `${source.id}.md`);
-  if (!existsSync(transcriptPath)) throw new Error(`No transcript for ${source.id} at ${transcriptPath}`);
+  let transcriptPath: string;
+  if (take.transcript) transcriptPath = join(ROOT, take.transcript);
+  else {
+    const source = take.source ? getSource(take.source) : undefined;
+    if (!source) throw new Error(`No source "${take.source}" (give "source" or "transcript")`);
+    transcriptPath = source.transcript ? join(ROOT, source.transcript) : join(ROOT, 'sources/transcripts', `${source.id}.md`);
+  }
+  if (!existsSync(transcriptPath)) throw new Error(`No transcript at ${transcriptPath}`);
   if (!norm(readFileSync(transcriptPath, 'utf8')).includes(norm(take.quote))) {
     throw new Error(`"${take.quote.slice(0, 50)}…" is not word for word in ${transcriptPath}. Fix the spec; never paraphrase a take.`);
   }
@@ -108,12 +125,14 @@ mkdirSync(work, { recursive: true });
 const ff = (args: string[]) => execFileSync('ffmpeg', ['-hide_banner', '-loglevel', 'error', '-y', ...args], { stdio: 'inherit' });
 const logo = `data:image/png;base64,${readFileSync(join(ROOT, 'public/logo.png')).toString('base64')}`;
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-const longDate = (d: string) => new Date(d.padEnd(10, '-01').slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', ...(d.length >= 10 ? { day: 'numeric' } : {}), year: 'numeric', timeZone: 'UTC' } as Intl.DateTimeFormatOptions);
+const longDate = (d: string) => d.length === 4 ? d : new Date(d.padEnd(10, '-01').slice(0, 10) + 'T12:00:00Z').toLocaleDateString('en-US', { month: 'long', ...(d.length >= 10 ? { day: 'numeric' } : {}), year: 'numeric', timeZone: 'UTC' } as Intl.DateTimeFormatOptions);
 /** Quotes that start mid-sentence get a leading ellipsis. */
 const shownQuote = (q: string) => (/^[a-z]/.test(q) ? '…' : '') + q;
 const hasAudio = (f: string) => execFileSync('ffprobe', ['-v', 'error', '-select_streams', 'a', '-show_entries', 'stream=index', '-of', 'csv=p=0', f]).toString().trim() !== '';
-const label = spec.headline ?? NOTION_VERDICTS[verdict];
-const stampColor = verdict === 'busted' ? '#d93a2b' : verdict === 'held' ? '#2e7d32' : '#b7791f';
+const grade = spec.grade ?? verdict;
+const label = spec.headline ?? (spec.grade ? { busted: 'Take busted', held: 'Take held', mixed: 'Partly right' }[spec.grade] : NOTION_VERDICTS[verdict]);
+const stampColor = grade === 'busted' ? '#d93a2b' : grade === 'held' ? '#2e7d32' : '#b7791f';
+const lastTake = items[items.length - 1].take;
 
 const CSS = `
   * { box-sizing: border-box; margin: 0; }
@@ -220,9 +239,10 @@ async function main() {
   const server = await serve();
   const mobile = await browser.newPage({ viewport: { width: 432, height: 768 }, deviceScaleFactor: 2.5 });
   await mobile.goto(`${server.url}/story-${spec.story}`, { waitUntil: 'networkidle' });
-  await mobile.addStyleTag({ content: `.notionbox{outline:4px solid #ffcc33;outline-offset:3px;box-shadow:0 0 0 12px rgba(255,204,51,.25)}` });
-  const box = await mobile.locator('.notionbox').first().boundingBox();
-  if (!box) throw new Error('No preconceived-notion box on the story page');
+  const target = spec.highlight === 'title' ? 'h1' : '.notionbox';
+  await mobile.addStyleTag({ content: `${target}{outline:4px solid #ffcc33;outline-offset:3px;box-shadow:0 0 0 12px rgba(255,204,51,.25);background:#fff8d6}` });
+  const box = await mobile.locator(target).first().boundingBox();
+  if (!box) throw new Error(`No ${target} on the story page`);
   await mobile.screenshot({ path: join(work, 'page.png'), clip: { x: 0, y: 0, width: 432, height: 768 } });
   server.stop();
 
@@ -233,8 +253,8 @@ async function main() {
                   font:900 76px Inter,Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;white-space:nowrap">${esc(label)}</div>
     </div>
     <div style="position:absolute;top:560px;left:90px;right:90px">
-      <div class="kicker" style="font-size:30px;color:#9aa3ad">Expected at the time</div>
-      <div class="serif" style="margin-top:14px;font-size:54px;line-height:1.25;font-weight:600">${esc(expected)}</div>
+      <div class="kicker" style="font-size:30px;color:#9aa3ad">${spec.grade ? 'What they said' : 'Expected at the time'}</div>
+      <div class="serif" style="margin-top:14px;font-size:${spec.grade && lastTake.quote.length > 90 ? 44 : 54}px;line-height:1.25;font-weight:600">${esc(spec.grade ? `“${shownQuote(lastTake.quote)}”` : expected)}</div>
       <div class="kicker" style="margin-top:70px;font-size:30px;color:#ffcc33">What happened</div>
       <div class="serif" style="margin-top:14px;font-size:${spec.payoff ? 68 : 54}px;line-height:1.2;font-weight:800">${esc(spec.payoff ?? happened)}</div>
     </div>

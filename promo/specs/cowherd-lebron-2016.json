@@ -1,0 +1,11 @@
+{
+  "story": "cavs-comeback",
+  "hook": "June 2016 · The Herd, with Golden State up 2-0 in the Finals",
+  "take": {
+    "quote": "I think he's the most valuable player in the league. He's the most valuable asset in the league because he just changes everything. But when I'm watching that finals last night, because of the explosion of the three-point shot, he is not as impactful.",
+    "speaker": "Colin Cowherd", "outlet": "The Herd (FS1)", "date": "2016-06", "transcript": "promo/transcripts/craziest-nba-takes-compilation.md"
+  },
+  "clip": { "file": "promo/clips/craziest-nba-takes-compilation.mp4", "start": "0:35.9", "end": "0:49.2" },
+  "grade": "busted",
+  "payoff": "LeBron's Cavs came back from 3-1 down against the 73-win Warriors and won the title."
+}
