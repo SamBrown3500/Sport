@@ -30,6 +30,8 @@ export interface FinalsBlock {
   /** The Finals as played: [winner, loser, result], if they have been. */
   finals?: [string, string, string];
   preseason: CallTeam[];
+  /** "No clear favorite" from a period source, when there is no preseason pick. */
+  preseasonNote?: { text: string; story?: string; source?: string };
   beforeFinals?: CallTeam;
   /** True when the before-the-Finals pick is the better record, not a source. */
   proxy: boolean;
@@ -94,10 +96,11 @@ export function finalsBlock(season: number): FinalsBlock | undefined {
       };
     }
   }
-  const all = [...(call?.preseason ?? []), ...(call?.beforeFinals ? [call.beforeFinals] : [])];
+  const preseasonNote = call?.preseasonNote;
+  const all: { story?: string; source?: string }[] = [...(call?.preseason ?? []), ...(preseasonNote ? [preseasonNote] : []), ...(call?.beforeFinals ? [call.beforeFinals] : [])];
   const ids = [...new Set(all.map((p) => p.source).filter((s): s is string => !!s))];
   return {
-    season, finals, preseason, beforeFinals, proxy,
+    season, finals, preseason, preseasonNote, beforeFinals, proxy,
     sources: ids.map((id) => sources.find((s) => s.id === id)).filter((s): s is Source => !!s),
     stories: [...new Set(all.map((p) => p.story).filter((s): s is string => !!s))],
   };

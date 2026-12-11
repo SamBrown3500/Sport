@@ -43,7 +43,7 @@ function FinalsFavorites() {
               return (
                 <tr key={r.season}>
                   <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
-                  <td className="wrap">{b?.preseason.length ? b.preseason.map((t) => <div key={t.team}><CallCell t={t} /></div>) : <CallCell />}</td>
+                  <td className="wrap">{b?.preseason.length ? b.preseason.map((t) => <div key={t.team}><CallCell t={t} /></div>) : b?.preseasonNote ? <span className="note">{b.preseasonNote.text}</span> : <CallCell />}</td>
                   <td className="wrap"><CallCell t={b?.beforeFinals} proxy={b?.proxy} /></td>
                   <td className="wrap"><strong>{r.winner}</strong> beat {r.loser}, {r.result}{r.notion ? <> · <a href={href.story(r.notion.story.id)}>Read the narrative</a></> : null}</td>
                 </tr>

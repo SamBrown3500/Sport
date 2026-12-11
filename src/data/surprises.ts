@@ -173,6 +173,9 @@ export const surprises: Partial<Record<number, SurpriseNote[]>> = {
     { title: 'A 42-40 Phoenix team reaches the Finals', kind: 'upset', story: 'suns-42-win-finals-run-1976',
       expected: `Eight years after expansion, John MacLeod's Suns were a .500 team, and the defending champion Warriors had won 59.`,
       happened: `Phoenix beat Seattle and then Golden State to reach its first Finals, where Boston won in six.` },
+    { title: 'The preseason title pick loses its first series', kind: 'collapse', story: 'bullets-preseason-favorites-1976',
+      expected: `Washington was the preseason favorite, predicted to beat the Lakers in the Finals.`,
+      happened: `The Lakers missed the playoffs, and the Bullets lost to Cleveland in seven in their first series.` },
   ],
   1976: [
     { title: 'The Nets sell Julius Erving', kind: 'shock', story: 'nets-sell-dr-j',
@@ -186,6 +189,9 @@ export const surprises: Partial<Record<number, SurpriseNote[]>> = {
     { title: 'A 44-38 Bullets team wins the title', kind: 'upset', story: 'bullets-win-1978-title',
       expected: `Washington was only the East's third seed and 0-8 in past Finals games.`,
       happened: `The Bullets beat Atlanta, San Antonio and Philadelphia and won Game 7 in Seattle for the franchise's only title.` },
+    { title: 'The Lakers, picked to win the Pacific, finish fourth', kind: 'collapse', story: 'lakers-picked-sonics-doubted-1978',
+      expected: `The rebuilt Lakers were picked to win the Pacific and perhaps the title; Seattle was a big question mark.`,
+      happened: `The Lakers went 45-37, and Seattle beat them in the first round on the way to the Finals.` },
   ],
   1978: [
     { title: 'Cotton Fitzsimmons turns the Kings around', kind: 'breakout', story: 'kings-turnaround-1979',
