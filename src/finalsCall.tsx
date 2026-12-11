@@ -41,7 +41,9 @@ export function FinalsCallView({ b, compact }: { b: FinalsBlock; compact?: boole
         <div className="fc-picks">
           {b.preseason.length
             ? b.preseason.map((t) => <Team key={t.team} t={t} season={b.season} />)
-            : <p className="fc-none">No preseason pick on record yet.</p>}
+            : b.preseasonNote
+              ? <p className="fc-none">{b.preseasonNote.text}{b.preseasonNote.story && <> · <a href={href.story(b.preseasonNote.story)}>The story</a></>}</p>
+              : <p className="fc-none">No preseason pick on record yet.</p>}
         </div>
       </div>
       {b.finals && (
