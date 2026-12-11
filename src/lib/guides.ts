@@ -4,6 +4,11 @@ import { bbSeason, upsets, type Upset } from './bbref';
 import { nbaStories, storiesInCategory, storiesInSeason } from './db';
 import { notionsIn, type StoryNotion } from './notions';
 import { FIRST_MVP_SEASON, FIRST_SEASON, currentSeason, seasonOf } from './seasons';
+import { mvpRows as candidateRows, type MvpRow as CandidateRow } from './mvpList';
+import { draftRows, type DraftRow } from './draftList';
+import { draftClasses, type DraftPick } from '../data/draftClasses';
+import { finalsBlock, type CallTeam } from './finalsCalls';
+
 
 /*
  * Question pages (SEO pass, gam 2026-12-06): one page per common search, such
@@ -89,4 +94,111 @@ export function biggestUpsets(limit = 50): UpsetRow[] {
     for (const u of upsets(season)) rows.push({ ...u, season, gap: u.loser.pct - u.winner.pct });
   }
   return rows.sort((a, b) => b.gap - a.gap || b.season - a.season).slice(0, limit);
+}
+
+/* ── MVP favorites ────────────────────────────────────────────────── */
+
+export interface MvpFavoriteRow {
+  season: number;
+  /** Players billed as the MVP favorite at the time (src/data/mvpCandidates.ts), with where they finished. */
+  favorites: CandidateRow[];
+  winner: Vote;
+  /** The winner's own note: how he was seen and why he won. */
+  winnerNote?: CandidateRow;
+  verdict?: 'held' | 'busted';
+}
+
+/** One row per MVP vote, newest first: the favorite on record (if any) against the winner. */
+export function mvpFavoriteRows(): MvpFavoriteRow[] {
+  const rows: MvpFavoriteRow[] = [];
+  for (const season of seasonsNewestFirst()) {
+    if (season < FIRST_MVP_SEASON) continue;
+    const winner = bbSeason(season)?.mvp?.[0];
+    if (!winner) continue;
+    const notes = candidateRows(season);
+    const favorites = notes.filter((n) => n.billed === 'favorite');
+    rows.push({
+      season, favorites, winner,
+      winnerNote: notes.find((n) => n.winner),
+      verdict: favorites.length ? (favorites.some((f) => f.winner) ? 'held' : 'busted') : undefined,
+    });
+  }
+  return rows;
+}
+
+export function mvpFavoriteRecord() {
+  const rows = mvpFavoriteRows().filter((r) => r.verdict);
+  return { seasons: rows.length, held: rows.filter((r) => r.verdict === 'held').length };
+}
+
+/* ── No. 1 picks ──────────────────────────────────────────────────── */
+
+export interface NumberOneRow {
+  year: number;
+  pick: DraftPick;
+  /** How the pick was seen on draft night and how it turned out (src/data/draftNotes.ts). */
+  note?: DraftRow;
+  /** Best career in the class by win shares, once the class has played a few seasons. */
+  best?: DraftPick;
+}
+
+/** Every first overall pick, newest draft first. */
+export function numberOneRows(): NumberOneRow[] {
+  const settledBy = currentSeason() - 4;
+  return Object.keys(draftClasses).map(Number).sort((a, b) => b - a).flatMap((year) => {
+    const picks = draftClasses[year].picks;
+    const pick = picks.find((p) => p[0] === 1);
+    if (!pick) return [];
+    const best = year <= settledBy ? picks.find((p) => p[6] === 1 && (p[5] ?? 0) > 0) : undefined;
+    return [{ year, pick, note: draftRows(year).find((r) => r.pick === 1), best }];
+  });
+}
+
+/** How many settled No. 1 picks had the best career in their class. */
+export function numberOneRecord() {
+  const settled = numberOneRows().filter((r) => r.best);
+  return { drafts: settled.length, best: settled.filter((r) => r.best![2] === r.pick[2]).length };
+}
+
+/* ── Champions nobody picked, favorites who failed ────────────────── */
+
+export interface TitleMissRow {
+  season: number;
+  champion: string;
+  loser: string;
+  result: string;
+  /** The preseason picks, each with how its season ended. */
+  picks: CallTeam[];
+  /** The team favored right before the Finals, when a source says so (not the better-record stand-in). */
+  beforeFinals?: CallTeam;
+  /** The season's title narrative, if there is one. */
+  notion?: StoryNotion;
+}
+
+/** Seasons with a preseason pick on record that the pick didn't win, newest first. */
+export function titleMissRows(): TitleMissRow[] {
+  const notions = new Map(finalsRows().map((r) => [r.season, r.notion]));
+  const rows: TitleMissRow[] = [];
+  for (const season of seasonsNewestFirst()) {
+    const b = finalsBlock(season);
+    if (!b?.finals || !b.preseason.length || b.preseason.some((t) => t.verdict === 'held')) continue;
+    rows.push({
+      season, champion: b.finals[0], loser: b.finals[1], result: b.finals[2], picks: b.preseason,
+      beforeFinals: b.proxy ? undefined : b.beforeFinals, notion: notions.get(season),
+    });
+  }
+  return rows;
+}
+
+export interface FailedFavoriteRow { season: number; team: CallTeam; champion: string }
+
+/** Every preseason title pick that didn't win, newest first. */
+export function failedFavoriteRows(): FailedFavoriteRow[] {
+  const out: FailedFavoriteRow[] = [];
+  for (const season of seasonsNewestFirst()) {
+    const b = finalsBlock(season);
+    if (!b?.finals) continue;
+    for (const t of b.preseason) if (t.verdict === 'busted') out.push({ season, team: t, champion: b.finals[0] });
+  }
+  return out;
 }

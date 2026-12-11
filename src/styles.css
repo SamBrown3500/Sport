@@ -238,6 +238,7 @@ h1, h2, h3 { font-family: var(--body); font-weight: 800; line-height: 1.15; text
 .chip-cat { color: var(--ink); background: var(--hl); border-color: var(--hl-line); font-weight: 600; }
 .seasonlinks { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 8px 0 0; font: 600 13px var(--ui); }
 .seasonlinks span { color: var(--muted); font-weight: 400; }
+.section-questions { margin-top: 12px; font-weight: 400; }
 .cattabs { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--ink); font: 700 13px var(--ui); }
 .cattabs a { padding: 6px 12px; border: 1px solid var(--line); border-bottom: 0; margin-right: -1px; background: var(--shade); }
 .cattabs a[aria-current='page'] { background: var(--ink); color: var(--bg); border-color: var(--ink); }

@@ -9,7 +9,11 @@ export type GuideId =
   | 'nba-draft-busts-and-steals'
   | 'nba-playoff-upsets'
   | 'wrong-nba-predictions'
-  | 'nba-trades-graded-then-and-now';
+  | 'nba-trades-graded-then-and-now'
+  | 'nba-mvp-favorites-every-year'
+  | 'number-one-nba-draft-picks-every-year'
+  | 'nba-champions-nobody-expected'
+  | 'nba-title-favorites-who-failed';
 
 export interface Guide {
   id: GuideId;
@@ -56,6 +60,30 @@ export const GUIDES: Guide[] = [
     question: 'NBA trades graded then and now',
     title: 'NBA Trade Grades Then vs. Now: Who Really Won the Trade',
     description: 'Big NBA trades and free agency moves: the grades they got the week they happened, against a hindsight grade from what actually happened.',
+  },
+  {
+    id: 'nba-mvp-favorites-every-year',
+    question: 'Who was favored to win NBA MVP every year?',
+    title: 'NBA MVP Favorites Every Year vs. Who Actually Won',
+    description: 'Every NBA MVP race since 1955-56: who was billed as the favorite at the time, who actually won the award, and how often the favorite held.',
+  },
+  {
+    id: 'number-one-nba-draft-picks-every-year',
+    question: 'Every No. 1 NBA draft pick: what was expected and how it turned out',
+    title: 'Every No. 1 NBA Draft Pick by Year: Expected vs. How It Turned Out',
+    description: 'Every first overall pick since 1947: how he was seen on draft night, how his career went, and whether he ended up the best player in his draft.',
+  },
+  {
+    id: 'nba-champions-nobody-expected',
+    question: 'Which NBA champions weren\'t expected to win?',
+    title: 'NBA Champions Nobody Picked: Title Winners Who Weren\'t the Favorite',
+    description: 'Every NBA title won by a team that was not the preseason pick: who was expected to win, what happened to them, and how the champion got there.',
+  },
+  {
+    id: 'nba-title-favorites-who-failed',
+    question: 'Which NBA title favorites failed to win the championship?',
+    title: 'Preseason NBA Title Favorites Who Failed, and How They Went Out',
+    description: 'Every team picked to win the NBA title before the season that didn\'t: why they were the pick, how far they got, and who won instead.',
   },
 ];
 

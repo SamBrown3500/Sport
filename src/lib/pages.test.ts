@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { canonicalUrl, indexable, pageMeta, robotsTxt, seasonDescription, sitemapKeys, sitemapXml, unlistedKeys } from './pages';
-import { GUIDES, biggestUpsets, finalsRows, mvpRows } from './guides';
+import { GUIDES, biggestUpsets, failedFavoriteRows, finalsRows, mvpFavoriteRows, mvpRows, numberOneRows, titleMissRows } from './guides';
+import { answerFor } from './answers';
 import { parse } from './router';
 
 describe('sitemap', () => {
@@ -68,5 +69,17 @@ describe('search titles and question pages', () => {
     expect(finalsRows().length).toBeGreaterThan(70);
     expect(mvpRows().every((r) => r.winner[0] === '1')).toBe(true);
     expect(biggestUpsets().every((u) => u.winner.pct < u.loser.pct)).toBe(true);
+  });
+});
+
+describe('question pages added 2026-12-11', () => {
+  it('each list has rows and an answer box', () => {
+    expect(mvpFavoriteRows().some((r) => r.verdict)).toBe(true);
+    expect(numberOneRows().length).toBeGreaterThan(70);
+    expect(titleMissRows().length).toBeGreaterThan(10);
+    expect(failedFavoriteRows().length).toBeGreaterThanOrEqual(titleMissRows().length);
+    for (const id of ['nba-mvp-favorites-every-year', 'number-one-nba-draft-picks-every-year', 'nba-champions-nobody-expected', 'nba-title-favorites-who-failed']) {
+      expect(answerFor({ page: 'guide', id })?.answer.length).toBeGreaterThan(100);
+    }
   });
 });
