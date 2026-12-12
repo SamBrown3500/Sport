@@ -83,3 +83,29 @@ describe('question pages added 2026-12-11', () => {
     }
   });
 });
+
+describe('thin pages held back from Google', async () => {
+  const { pagesWithImpressions } = await import('../data/searchTraffic');
+  const { thinReason } = await import('./thin');
+  const listed = new Set(sitemapKeys());
+  const unlisted = new Set(unlistedKeys());
+
+  it('never hides a page Google already shows', () => {
+    for (const key of pagesWithImpressions) if (unlisted.has(key) || listed.has(key)) expect(listed.has(key), key).toBe(true);
+  });
+
+  it('keeps thin pages on the site, marked noindex, and out of the sitemap', () => {
+    expect(thinReason(parse('month-1985-06'))).toBeTruthy();
+    const held = [...unlisted].filter((k) => /^(story|player|month|year|offseason)-/.test(k));
+    expect(held.length).toBeGreaterThan(300);
+    for (const key of held) {
+      expect(thinReason(parse(key)), key).toBeTruthy();
+      expect(canonicalUrl(parse(key), key), key).toBeUndefined();
+    }
+  });
+
+  it('only holds back narratives with no source from the time', () => {
+    expect(thinReason(parse('story-sixers-trade-wilt-to-lakers-1968'))).toBeUndefined();
+    expect(thinReason(parse('story-lebron-drafted'))).toBe('no source');
+  });
+});
