@@ -1,4 +1,5 @@
-import { getSource, getStory, storiesForPlayer } from './db';
+import { getStory, storiesForPlayer } from './db';
+import { hasPeriodSource } from './sourcing';
 import type { Route } from './router';
 import type { Story } from '../data/types';
 import { unsourcedNotions } from '../data/unsourcedNotions';
@@ -16,15 +17,6 @@ import { searchAnswers } from '../data/searchAnswers';
  * When a page is strengthened (a period source, a second narrative) it comes
  * back by itself on the next build.
  */
-
-/** A source written the year of the event or the year after counts as "from the time". */
-function hasPeriodSource(s: Story): boolean {
-  const last = Number((s.end ?? s.date).slice(0, 4));
-  return (s.sources ?? []).some((c) => {
-    const year = Number(getSource(c.source)?.published?.slice(0, 4));
-    return year > 0 && year <= last + 1;
-  });
-}
 
 /** Why a narrative's page is too weak to index yet, or undefined if it is fine. */
 export function weakStory(s: Story): string | undefined {
