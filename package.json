@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "transcript": "node scripts/fetch-transcript.mjs",
-    "channel": "node scripts/fetch-channel.mjs"
+    "channel": "node scripts/fetch-channel.mjs",
+    "sources": "vite-node scripts/source-queue.tsx --"
   },
   "dependencies": {
     "react": "^18.3.1",
