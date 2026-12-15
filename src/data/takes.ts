@@ -10,6 +10,8 @@
  */
 
 export const takes: Record<string, string> = {
+  "nba-bubble": "The Disney World bubble was called \"a mesh hat\" before the restart, but it held and the Lakers won the 2020 title.",
+  "kings-move-to-sacramento": "The Kings left Kansas City for Sacramento in 1985 with no one expecting a contender soon, then made the playoffs in year one.",
   "capitols-49-11-fall-1947": "The 1947 Capitols went 49-11 and looked like the first champion, but Chicago knocked them out and Philadelphia won the title.",
   "first-draft-misses-1947": "The first BAA draft was supposed to lock up the best college players, but the No. 1 pick never played and the fourth pick chose baseball.",
   "bullets-win-1948-baa-title": "The defending champion Warriors had home court in the 1948 Finals, but a 28-20 Baltimore team that needed a tiebreaker just to get in beat them.",
@@ -514,7 +516,6 @@ export const takes: Record<string, string> = {
   "kareem-sixth-mvp-1980": "Rookie Magic Johnson arrived in 1980, but it was 32-year-old Kareem who won a record sixth MVP.",
   "moses-mvp-two-teams-1983": "Moses Malone had just won MVP in Houston, but after being traded he won it again for Philadelphia, almost unanimously.",
   "sixers-draft-barkley": "Charles Barkley was drafted fifth as help for Erving and Malone, but he became the franchise.",
-  "kings-move-to-sacramento": "The Kings moved to Sacramento for a fresh start and made the playoffs at 37-45, but years of losing followed.",
   "alex-english-moe-nuggets": "Doug Moe's Nuggets were the league's highest-scoring team for six seasons, but their best year ended with the Lakers beating them 4-1.",
   "bad-boys-pistons-titles": "The Bad Boys lost a seven-game Finals to the Lakers in 1988, but then they swept Los Angeles and won two straight titles.",
   "kemp-contract-feud": "Shawn Kemp and Gary Payton were supposed to keep electrifying Seattle, but a contract fight broke them up.",
