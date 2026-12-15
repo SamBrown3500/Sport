@@ -202,3 +202,23 @@ export function failedFavoriteRows(): FailedFavoriteRow[] {
   }
   return out;
 }
+
+/* ── Draft busts and steals by year ───────────────────────────────── */
+
+export interface DraftOutcomeRow {
+  year: number;
+  note: DraftRow;
+  /** Best career in the class, when it isn't this player and the class has played a few seasons. */
+  best?: DraftPick;
+}
+
+/** Every pick a draft narrative calls a bust (or a steal), newest draft first. */
+export function draftOutcomeRows(turned: 'bust' | 'steal'): DraftOutcomeRow[] {
+  const settledBy = currentSeason() - 4;
+  return Object.keys(draftClasses).map(Number).sort((a, b) => b - a).flatMap((year) => {
+    const best = year <= settledBy ? draftClasses[year].picks.find((p) => p[6] === 1 && (p[5] ?? 0) > 0) : undefined;
+    return draftRows(year).filter((r) => r.turned === turned)
+      .sort((a, b) => (a.pick ?? 99) - (b.pick ?? 99))
+      .map((note) => ({ year, note, best: best && best[2] !== note.player ? best : undefined }));
+  });
+}
