@@ -39,6 +39,8 @@ export const NOTION_VERDICTS: Record<NotionVerdict, string> = {
 };
 
 export const notions: Record<string, Notion> = {
+  "nba-bubble": ["The bubble at Walt Disney World might not hold long enough to finish the season.", "It did: 22 teams played there without fans and the Lakers won the title.", 'busted'],
+  "kings-move-to-sacramento": ["The Kings would not be a contender in Sacramento any time soon.", "Partly: they made the playoffs at 37-45 in their first season, then lost for years.", 'mixed'],
   "capitols-49-11-fall-1947": ["Washington, 49-11 with by far the best record, would win the first title.", "It didn't: Chicago beat the Capitols 4-2, and second-place Philadelphia won the title.", 'busted'],
   "first-draft-misses-1947": ["The first BAA draft would lock up the best college players and end the bidding war with the NBL.", "It didn't: No. 1 pick Clifton McNeely chose high school coaching, and fourth pick Walt Dropo chose baseball.", 'busted'],
   "bullets-win-1948-baa-title": ["Defending champion Philadelphia, the East winner with home court, would win the Finals.", "It didn't: Baltimore, a 28-20 team that needed a tiebreaker just to get in, beat the Warriors 4-2.", 'busted'],

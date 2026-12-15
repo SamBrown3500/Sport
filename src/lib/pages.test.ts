@@ -108,6 +108,7 @@ describe('thin pages held back from Google', async () => {
 
   it('only holds back narratives with no source from the time', () => {
     expect(thinReason(parse('story-sixers-trade-wilt-to-lakers-1968'))).toBeUndefined();
-    expect(thinReason(parse('story-lebron-drafted'))).toBe('no source');
+    expect(thinReason(parse('story-russell-trade'))).toBe('no source');
+    expect(thinReason(parse('story-lebron-drafted'))).toBeUndefined();
   });
 });
