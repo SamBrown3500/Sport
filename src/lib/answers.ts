@@ -3,7 +3,7 @@ import { draftClasses, type DraftPick } from '../data/draftClasses';
 import { bbSeason, records } from './bbref';
 import { currentSeason, seasonLabel } from './seasons';
 import type { Route } from './router';
-import { failedFavoriteRows, finalsRows, mvpFavoriteRecord, mvpFavoriteRows, numberOneRecord, numberOneRows, titleMissRows } from './guides';
+import { failedFavoriteRows, finalsRows, mvpFavoriteRecord, mvpFavoriteRows, numberOneRecord, numberOneRows, titleMissRows, draftOutcomeRows } from './guides';
 import { finalsCallRecord } from './finalsCalls';
 import { storiesInSeason } from './db';
 import { headline, notionsIn, type StoryNotion } from './notions';
@@ -209,6 +209,27 @@ function failedFavoritesAnswer(): SearchAnswer {
   };
 }
 
+/** Draft busts or steals by year: the latest one on file, then the count and range. */
+function draftOutcomeAnswer(turned: 'bust' | 'steal'): SearchAnswer {
+  const rows = draftOutcomeRows(turned);
+  // Lead with a pick whose career has had time to play out.
+  const r = rows.find((x) => x.year <= currentSeason() - 6) ?? rows[0];
+  const first = rows[rows.length - 1];
+  const parts: string[] = [];
+  if (r) parts.push(`In ${r.year}, ${r.note.player} went ${r.note.went ?? 'in the draft'}. On draft night: ${sentence(r.note.expected)} What happened: ${sentence(r.note.happened)}`);
+  parts.push(turned === 'bust'
+    ? `He is one of ${rows.length} busts on the site, picks that were expected to be far better than they turned out, going back to ${first?.note.player} in ${first?.year}.`
+    : `He is one of ${rows.length} steals on the site, picks that turned out far better than expected on draft night, going back to ${first?.note.player} in ${first?.year}.`);
+  parts.push(turned === 'bust'
+    ? 'Below is every one, year by year: what was expected, what happened, and who in the class turned out better.'
+    : 'Below is every one, year by year: how little was expected and the career that followed.');
+  return {
+    question: turned === 'bust' ? 'What were the biggest NBA draft busts each year?' : 'What were the biggest NBA draft steals each year?',
+    answer: parts.join(' '),
+    links: [[turned === 'bust' ? 'The steals, year by year' : 'The busts, year by year', turned === 'bust' ? 'nba-draft-steals-by-year' : 'nba-draft-busts-by-year'], ['Every No. 1 pick', 'number-one-nba-draft-picks-every-year'], ['Every NBA draft', 'nba-drafts']],
+  };
+}
+
 /** The answer box for a page, if it has one. */
 export function answerFor(route: Route): SearchAnswer | undefined {
   const key = answerKey(route);
@@ -219,6 +240,8 @@ export function answerFor(route: Route): SearchAnswer | undefined {
     case 'number-one-nba-draft-picks-every-year': return numberOneAnswer();
     case 'nba-champions-nobody-expected': return titleMissAnswer();
     case 'nba-title-favorites-who-failed': return failedFavoritesAnswer();
+    case 'nba-draft-busts-by-year': return draftOutcomeAnswer('bust');
+    case 'nba-draft-steals-by-year': return draftOutcomeAnswer('steal');
   }
   switch (route.page) {
     case 'season': return seasonAnswer(route.start);

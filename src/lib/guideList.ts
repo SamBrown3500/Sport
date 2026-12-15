@@ -13,7 +13,9 @@ export type GuideId =
   | 'nba-mvp-favorites-every-year'
   | 'number-one-nba-draft-picks-every-year'
   | 'nba-champions-nobody-expected'
-  | 'nba-title-favorites-who-failed';
+  | 'nba-title-favorites-who-failed'
+  | 'nba-draft-busts-by-year'
+  | 'nba-draft-steals-by-year';
 
 export interface Guide {
   id: GuideId;
@@ -84,6 +86,18 @@ export const GUIDES: Guide[] = [
     question: 'Which NBA title favorites failed to win the championship?',
     title: 'Preseason NBA Title Favorites Who Failed, and How They Went Out',
     description: 'Every team picked to win the NBA title before the season that didn\'t: why they were the pick, how far they got, and who won instead.',
+  },
+  {
+    id: 'nba-draft-busts-by-year',
+    question: 'The biggest NBA draft busts, year by year',
+    title: 'Biggest NBA Draft Busts by Year: What Was Expected vs. What Happened',
+    description: 'Every NBA draft bust on the site, from 1947 to today: what people expected of each pick on draft night, how his career went, and who in the class turned out better.',
+  },
+  {
+    id: 'nba-draft-steals-by-year',
+    question: 'The biggest NBA draft steals, year by year',
+    title: 'Biggest NBA Draft Steals by Year: Late Picks Nobody Expected to Be Stars',
+    description: 'Every NBA draft steal on the site, from 1948 to today: how little was expected of each pick on draft night, and the career he had instead.',
   },
 ];
 

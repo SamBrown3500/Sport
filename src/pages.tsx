@@ -901,7 +901,7 @@ export function SeasonPage({ start }: { start: number }) {
 /** Question pages that answer a season section's question for every season. */
 const SECTION_QUESTIONS: Partial<Record<Category, GuideId[]>> = {
   'mvp-race': ['nba-mvp-favorites-every-year', 'nba-mvp-debates'],
-  'draft-drama': ['number-one-nba-draft-picks-every-year', 'nba-draft-busts-and-steals'],
+  'draft-drama': ['number-one-nba-draft-picks-every-year', 'nba-draft-busts-by-year', 'nba-draft-steals-by-year'],
   contenders: ['nba-finals-favorites-every-year', 'nba-champions-nobody-expected', 'nba-title-favorites-who-failed'],
   surprises: ['nba-playoff-upsets', 'wrong-nba-predictions'],
 };
@@ -971,6 +971,8 @@ export function DraftPage({ year }: { year: number }) {
           <a href={href.season(year)}>{seasonLabel(year)}</a>
           <a href={href.category('draft-drama')}>Draft Drama, every season</a>
           <a href={href.guide('number-one-nba-draft-picks-every-year')}>Every No. 1 pick</a>
+          <a href={href.guide('nba-draft-busts-by-year')}>Busts by year</a>
+          <a href={href.guide('nba-draft-steals-by-year')}>Steals by year</a>
         </p>
       </PageHead>
       <AnswerBox answer={answerFor({ page: 'draft', year })} />
@@ -1011,7 +1013,8 @@ export function DraftsPage() {
         <p className="seasonlinks">
           <span>Questions:</span>
           <a href={href.guide('number-one-nba-draft-picks-every-year')}>Every No. 1 pick: expected vs. how it turned out</a>
-          <a href={href.guide('nba-draft-busts-and-steals')}>Draft busts and steals</a>
+          <a href={href.guide('nba-draft-busts-by-year')}>Draft busts by year</a>
+          <a href={href.guide('nba-draft-steals-by-year')}>Draft steals by year</a>
         </p>
       </PageHead>
       <div className="table-wrap">
