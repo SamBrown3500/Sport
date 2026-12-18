@@ -69,8 +69,32 @@ For NBA facts (scores, series results and lengths, records, seeds, awards and vo
    - **Draft Drama is a pick list** (gam, 2026-12-09). The Draft Drama section shows one bullet per notable pick from `src/data/draftNotes.ts` (keyed by draft year): how he was billed on draft night (the `DraftVerdict` tags from `src/data/draftTakes.ts`), what was expected at the time, how it turned out with a tag (Steal, Bust, Lived up to it, Fell short, Too soon to tell), and the story it comes from. Where he went and his career line (seasons, win shares, rank in the class) come automatically from the Basketball Reference class in `src/data/draftClasses.ts` (`src/lib/draftList.ts`), so spell `player` as it is there; a player missing from that snapshot can't get a bullet until the snapshot is refreshed. `npm test` checks names, story links and that each season with Draft Drama stories has a list. Add a bullet when you add a Draft Drama narrative.
    - **Add a preconceived notion** (gam, 2026-11-26). If the narrative states what people expected at the time, add one line to `src/data/notions.ts` under its story id: `[expected, happened, verdict]`, where verdict is `held`, `busted`, `mixed` or `open` (season still being played). Paraphrase only the narrative and its sources, one sentence each. Write `expected` as the prediction at the time ("would win the title", "would be the best of the class"), never as a fact or result, and open `happened` by confirming or denying it ("It did: ...", "It didn't: ...", "Partly: ..."), with the verdict matching (gam, 2026-12-08). The expectation must be one the sources actually state (a favorite, a pick, a survey, a quote); never infer one from a record or draft slot ("best record, so they were favored"). If no source states a prediction, add no notion (gam, 2026-12-08). Older notions still inferred are listed in `src/data/unsourcedNotions.ts`; when a new source states the prediction for one of them, rewrite it from that source and remove its id from the list. These fill the "Preconceived notions" sections on team, player, season and story pages and the `#notions` page, and mark the year-by-year tables. Leave it out when the narrative states no expectation.
 4. **Quotes are exact** and short (one or two sentences), copied word for word from the transcript. No timestamps.
-5. **Check:** `npm test` (it verifies every citation points at a real source, and transcripts exist) and `npm run build`.
+5. **Check:** run `npm run sources` to refresh `docs/SOURCE_QUEUE.md`, then `npm test` (it verifies every citation points at a real source, transcripts exist, and the queue is current) and `npm run build`.
 6. **Open a PR** listing: the source, narratives added, narratives that gained a citation, and any conflicts or claims you were unsure of.
+
+## Source strength and the source queue
+
+Every narrative has a source level, worked out by `src/lib/sourcing.ts` from its sources' outlets and publish dates (gam, 2026-12-12): **period** (published the year of the event or the year after, not AI-written), **retrospective** (a later article, book, video or podcast), **reference** (Wikipedia only), **ai** (Grokipedia only) or **none**. Pages without a period source are held back from Google (`src/lib/thin.ts`) unless Google already shows them, and come back by themselves once one is cited.
+
+`docs/SOURCE_QUEUE.md` (from `npm run sources`) lists what to source next, in gam's order: 1) pages Google already shows, most impressions first; 2) AI-written-only narratives; 3) "expected" boxes with no source stating the prediction; 4) other narratives with only later sources. Pick work from the top. `npm test` fails if the number of AI-only or unsourced narratives, or unsourced boxes, goes up, so new narratives need a real source; when you replace one, lower the baseline in `src/lib/sourcing.test.ts`.
+
+With `-- --reading-lists /mnt/project-files/calpoly-pilot --out /mnt/project-files/sourcing/source-queue-with-links.md` the script also writes a private copy with the not-yet-downloaded Cal Poly links under each story. Keep that copy out of the repo (the links carry the library account id).
+
+### Where period sources come from (checked 2026-12-12)
+
+| Source | Years | Access |
+|---|---|---|
+| Cal Poly library (ProQuest: NYT, LA Times, Chicago Tribune, WaPo and more) | 1946-now | Search only and make reading lists; gam downloads PDFs by hand. Never bulk-download or scrape. |
+| UPI Archives, upi.com/Archives | 1980-2004 | Free full text. Opens in the built-in browser (not from the server). Find stories with a web search for `site:upi.com/Archives <teams> <year>`. Wire stories often say who was favored. |
+| Deseret News archive, deseret.com/<year>/... | 1988-now | Free full text, many AP wire stories. Opens from the server (WebFetch). |
+| NBA.com GM Survey | 2002-now | Preseason picks; all years already added. |
+| Google News Archive, news.google.com/newspapers | varies | Free page scans by paper and date, no text search. Slow; use for one hard-to-find date. |
+| Sports Illustrated Vault | | Gone (every vault.si.com page returns 404). SI issues only as PDFs from gam. |
+| Library of Congress (Chronicling America) | to 1963 | Blocked by a bot check. |
+| archive.org (old ESPN.com, CNNSI.com pages) | 1995-2010 | Built-in browser asks for gam's OK first. |
+| Reddit, nytimes.com | | Blocked; gam saves PDFs. |
+
+Free-site articles still follow the usual rules: drafts go to gam for approval first, quotes are exact and short, the outlet is never named in the narrative text, and facts are checked on Basketball Reference.
 
 ## Trades and free agency (moves)
 

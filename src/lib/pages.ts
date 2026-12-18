@@ -2,13 +2,15 @@ import { site } from '../site';
 import { allSources, allStories, getPlayer, getSource, getStory, getTeam, players, teams } from './db';
 import { MONTHS } from './dates';
 import { allMoves, getMove, offseasons } from './moves';
-import { href, keyOf, type Route } from './router';
+import { href, keyOf, parse, type Route } from './router';
 import { CATEGORIES, FIRST_SEASON, categoryInfo, currentSeason, seasonLabel, seasonOf } from './seasons';
 import { bbSeason } from './bbref';
 import { GUIDES, getGuide } from './guideList';
 import type { Story } from '../data/types';
 import { searchAnswers } from '../data/searchAnswers';
+import { playerSummary } from './summaries';
 import { answerFor, answerKey, draftHeadline, draftYears, isDraftYear, seasonResult } from './answers';
+import { heldBack } from './thin';
 
 /*
  * What search engines see for each page: its browser-tab title and one-line
@@ -85,7 +87,15 @@ function baseMeta(route: Route): { title?: string; description?: string } {
       const context = storyContext(s);
       return { title: context ? `${s.title} · ${context}` : s.title, description: clip(s.summary) };
     }
-    case 'player': { const p = getPlayer(route.id); return p ? { title: `${p.name}: Expectations vs. Reality, Season by Season`, description: `What people predicted for ${p.name} at the time, season by season, against what actually happened.` } : {}; }
+    case 'player': {
+      const p = getPlayer(route.id);
+      if (!p) return {};
+      const sum = playerSummary(route.id);
+      return {
+        title: `${p.name}: Expectations vs. Reality, Season by Season`,
+        description: sum ? clip(sum.short) : `What people predicted for ${p.name} at the time, season by season, against what actually happened.`,
+      };
+    }
     case 'team': { const t = getTeam(route.id); return t ? { title: `${t.name} History: Preseason Expectations vs. Results`, description: `Every ${t.name} season: what people expected, the record, how the playoffs went, and the narratives at the time.` } : {}; }
     case 'season': return route.start >= FIRST_SEASON && route.start <= currentSeason() ? { title: seasonTitle(route.start), description: seasonDescription(route.start) } : {};
     case 'draft': {
@@ -146,6 +156,9 @@ const storyMonths = () => new Set(allStories.filter((s) => s.date.length >= 7).m
  * personal to each visitor), and an address that opens nothing gets no entry.
  */
 export function indexable(route: Route): boolean {
+  // Thin pages Google doesn't show yet stay out until they're stronger (src/lib/thin.ts).
+  const key = heldKey(route);
+  if (key && heldBack(route, key)) return false;
   switch (route.page) {
     case 'home': return true;
     case 'day': case 'onthisday': case 'search': case 'forum': case 'forumthread': case 'forumnew': return false;
@@ -155,6 +168,18 @@ export function indexable(route: Route): boolean {
     case 'moves': return !route.filter;
     case 'month': return storyMonths().has(`${route.year}-${p2(route.month)}`);
     default: return Boolean(pageMeta(route).title);
+  }
+}
+
+/** The address of a page kind that src/lib/thin.ts can hold back. */
+function heldKey(route: Route): string | undefined {
+  switch (route.page) {
+    case 'story': return keyOf(href.story(route.id));
+    case 'player': return keyOf(href.player(route.id));
+    case 'month': return keyOf(href.month(route.year, route.month));
+    case 'year': return keyOf(href.year(route.year));
+    case 'offseason': return keyOf(href.offseason(route.year));
+    default: return undefined;
   }
 }
 
@@ -181,11 +206,18 @@ export function unlistedKeys(): string[] {
     ...['trade', 'signing', 'draft-deal', 'deadline', 'blockbuster', 'misses'].map(href.movesBy),
     ...allSources.map((s) => href.source(s.id)),
   ];
-  return [...new Set(links.map(keyOf))];
+  // Thin pages held back from Google still get a page, marked noindex.
+  const held = candidateKeys().filter((k) => !indexable(parse(k)));
+  return [...new Set([...links.map(keyOf), ...held])];
 }
 
 /** Keys of every page worth listing for search engines (forum and search pages left out). */
 export function sitemapKeys(): string[] {
+  return candidateKeys().filter((k) => k === '' || indexable(parse(k)));
+}
+
+/** Every page that could be listed, before thin pages are held back. */
+function candidateKeys(): string[] {
   const years = new Set(allStories.map((s) => Number(s.date.slice(0, 4))));
   const decades = new Set([...years].map((y) => y - (y % 10)));
   const seasons: number[] = [];

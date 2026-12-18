@@ -3,7 +3,7 @@ import { draftClasses, type DraftPick } from '../data/draftClasses';
 import { bbSeason, records } from './bbref';
 import { currentSeason, seasonLabel } from './seasons';
 import type { Route } from './router';
-import { finalsRows } from './guides';
+import { failedFavoriteRows, finalsRows, mvpFavoriteRecord, mvpFavoriteRows, numberOneRecord, numberOneRows, titleMissRows, draftOutcomeRows } from './guides';
 import { finalsCallRecord } from './finalsCalls';
 import { storiesInSeason } from './db';
 import { headline, notionsIn, type StoryNotion } from './notions';
@@ -82,7 +82,7 @@ function draftAnswer(year: number): SearchAnswer | undefined {
   return {
     question: `Who went No. 1 in the ${year} NBA draft, and how did it turn out?`,
     answer: mentions(text, first[2]) ? text : `${text} The ${teamName(first[1], year)} took ${first[2]} with the first pick.`,
-    links: [[headline(n.story), `story-${n.story.id}`], [`${seasonLabel(year)} NBA season`, `nba-season-${year}`], ['Every NBA draft', 'nba-drafts']],
+    links: [[headline(n.story), `story-${n.story.id}`], [`${seasonLabel(year)} NBA season`, `nba-season-${year}`], ['Every No. 1 pick', 'number-one-nba-draft-picks-every-year']],
   };
 }
 
@@ -131,11 +131,118 @@ function finalsFavoritesAnswer(base: SearchAnswer): SearchAnswer {
   return { ...base, answer: parts.join(' ') };
 }
 
+const sentence = (t: string) => (/[.!?]$/.test(t.trim()) ? t.trim() : `${t.trim()}.`);
+const lower = (t?: string) => (t ? t.charAt(0).toLowerCase() + t.slice(1) : '');
+
+/** "Who was favored to win MVP every year": the latest race, then how often the favorite held. */
+function mvpFavoritesAnswer(): SearchAnswer {
+  const rows = mvpFavoriteRows().filter((r) => r.verdict);
+  const r = rows[0];
+  const rec = mvpFavoriteRecord();
+  const parts: string[] = [];
+  if (r) {
+    const fav = r.favorites[0];
+    const turn = r.winnerNote?.turn;
+    parts.push(`In ${seasonLabel(r.season)}, ${fav.player} was the MVP favorite: ${sentence(fav.why)}`);
+    parts.push(r.verdict === 'held' ? (turn ? sentence(`He won it. ${turn}`) : 'He won it.') : `${r.winner[1]} won it instead${turn ? ` (${lower(turn).replace(/\.$/, '')})` : ''}.`);
+  }
+  parts.push(`The favorite at the time won MVP in ${rec.held} of ${rec.seasons} seasons with a favorite on record.`);
+  parts.push('Below is every MVP vote since 1955-56: who was favored, who won and why.');
+  return {
+    question: 'Who was favored to win NBA MVP every year?',
+    answer: parts.join(' '),
+    links: [['Every MVP debate', 'nba-mvp-debates'], ['MVP Race, every season', 'category-mvp-race']],
+  };
+}
+
+/** "Every No. 1 pick": the latest pick that has played out, then how often No. 1 was the best of the class. */
+function numberOneAnswer(): SearchAnswer {
+  const rec = numberOneRecord();
+  const r = numberOneRows().find((x) => x.best && x.note && x.note.turned !== 'too-soon');
+  const parts: string[] = [];
+  if (r?.note) parts.push(`In ${r.year}, ${r.pick[2]} went first to the ${teamName(r.pick[1], r.year)}. On draft night: ${sentence(r.note.expected)} How it turned out: ${sentence(r.note.happened)}`);
+  parts.push(`Of the ${rec.drafts} No. 1 picks whose classes have played at least four seasons, only ${rec.best} ended up with the best career in their draft.`);
+  parts.push('Below is every first overall pick since 1947: how he was seen on draft night and how it turned out.');
+  return {
+    question: 'Who was the No. 1 pick in every NBA draft, and how did they turn out?',
+    answer: parts.join(' '),
+    links: [['Every NBA draft', 'nba-drafts'], ['Draft busts and steals', 'nba-draft-busts-and-steals']],
+  };
+}
+
+/** "Champions nobody expected": the latest one, then how often it happens. */
+function titleMissAnswer(): SearchAnswer {
+  const rows = titleMissRows();
+  const rec = finalsCallRecord();
+  const r = rows[0];
+  const parts: string[] = [];
+  if (r) {
+    if (r.notion) parts.push(`In ${seasonLabel(r.season)}: ${notionText(r.notion)}`);
+    else {
+      const t = r.picks[0];
+      parts.push(`Before ${seasonLabel(r.season)}, the ${t.team} were the title pick (${t.picks[0].detail}).${t.ended ? ` They ${lower(t.ended)}.` : ''} The ${r.champion} won the title instead, beating the ${r.loser} ${r.result}.`);
+    }
+  }
+  parts.push(`It happens often: in ${rows.length} of the ${rec.pre} seasons with a preseason pick on record, a team other than the pick won the championship.`);
+  parts.push('Below are those titles: who was expected to win instead, and what happened to them.');
+  return {
+    question: 'Which NBA champions weren\'t expected to win?',
+    answer: parts.join(' '),
+    links: [['Who was favored every Finals', 'nba-finals-favorites-every-year'], ['Biggest playoff upsets', 'nba-playoff-upsets']],
+  };
+}
+
+/** "Favorites who failed": how often, then the most recent misses. */
+function failedFavoritesAnswer(): SearchAnswer {
+  const rows = failedFavoriteRows();
+  const rec = finalsCallRecord();
+  const recent = rows.slice(0, 3).map((r) => `the ${seasonLabel(r.season)} ${r.team.team}${r.team.ended ? ` (${lower(r.team.ended)})` : ''}`);
+  const parts = [
+    `Being the preseason title pick is no guarantee: the pick failed to win it all in ${rec.pre - rec.preHeld} of ${rec.pre} seasons with a pick on record.`,
+    recent.length ? `The most recent misses: ${recent.join('; ')}.` : '',
+    `Below are all ${rows.length} failed picks: why each was the pick, how far they got and who won instead.`,
+  ].filter(Boolean);
+  return {
+    question: 'Which NBA title favorites failed to win the championship?',
+    answer: parts.join(' '),
+    links: [['Champions nobody expected', 'nba-champions-nobody-expected'], ['Who was favored every Finals', 'nba-finals-favorites-every-year']],
+  };
+}
+
+/** Draft busts or steals by year: the latest one on file, then the count and range. */
+function draftOutcomeAnswer(turned: 'bust' | 'steal'): SearchAnswer {
+  const rows = draftOutcomeRows(turned);
+  // Lead with a pick whose career has had time to play out.
+  const r = rows.find((x) => x.year <= currentSeason() - 6) ?? rows[0];
+  const first = rows[rows.length - 1];
+  const parts: string[] = [];
+  if (r) parts.push(`In ${r.year}, ${r.note.player} went ${r.note.went ?? 'in the draft'}. On draft night: ${sentence(r.note.expected)} What happened: ${sentence(r.note.happened)}`);
+  parts.push(turned === 'bust'
+    ? `He is one of ${rows.length} busts on the site, picks that were expected to be far better than they turned out, going back to ${first?.note.player} in ${first?.year}.`
+    : `He is one of ${rows.length} steals on the site, picks that turned out far better than expected on draft night, going back to ${first?.note.player} in ${first?.year}.`);
+  parts.push(turned === 'bust'
+    ? 'Below is every one, year by year: what was expected, what happened, and who in the class turned out better.'
+    : 'Below is every one, year by year: how little was expected and the career that followed.');
+  return {
+    question: turned === 'bust' ? 'What were the biggest NBA draft busts each year?' : 'What were the biggest NBA draft steals each year?',
+    answer: parts.join(' '),
+    links: [[turned === 'bust' ? 'The steals, year by year' : 'The busts, year by year', turned === 'bust' ? 'nba-draft-steals-by-year' : 'nba-draft-busts-by-year'], ['Every No. 1 pick', 'number-one-nba-draft-picks-every-year'], ['Every NBA draft', 'nba-drafts']],
+  };
+}
+
 /** The answer box for a page, if it has one. */
 export function answerFor(route: Route): SearchAnswer | undefined {
   const key = answerKey(route);
   if (key === 'nba-finals-favorites-every-year' && searchAnswers[key]) return finalsFavoritesAnswer(searchAnswers[key]);
   if (key && searchAnswers[key]) return searchAnswers[key];
+  switch (key) {
+    case 'nba-mvp-favorites-every-year': return mvpFavoritesAnswer();
+    case 'number-one-nba-draft-picks-every-year': return numberOneAnswer();
+    case 'nba-champions-nobody-expected': return titleMissAnswer();
+    case 'nba-title-favorites-who-failed': return failedFavoritesAnswer();
+    case 'nba-draft-busts-by-year': return draftOutcomeAnswer('bust');
+    case 'nba-draft-steals-by-year': return draftOutcomeAnswer('steal');
+  }
   switch (route.page) {
     case 'season': return seasonAnswer(route.start);
     case 'draft': return draftAnswer(route.year);

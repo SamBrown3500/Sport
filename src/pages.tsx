@@ -1,4 +1,5 @@
 import { MovesSection } from './moves';
+import { draftSummary, playersFromDraft } from './lib/summaries';
 import { movesFromSource, movesInSeason } from './lib/moves';
 import { useMemo, useState } from 'react';
 import {
@@ -6,6 +7,7 @@ import {
 } from './components';
 import { answerFor, draftHeadline, draftYears, isDraftYear, teamName as draftTeam } from './lib/answers';
 import type { Category, Citation, Source, Story } from './data/types';
+import { getGuide, type GuideId } from './lib/guideList';
 import {
   allSources, allStories, getPlayer, getSource, getStory, getTeam, isSourced, momentsOn, onThisDay, players, related,
   storiesBetween, storiesForPlayer, storiesInCategory, storiesInSeason, storiesFromSource, storylinesDuring,
@@ -872,6 +874,7 @@ export function SeasonPage({ start }: { start: number }) {
                 ? <Empty>The league did not name an MVP until {seasonLabel(FIRST_MVP_SEASON)}.</Empty>
                 : <Empty>No {c.name} narratives for {label} yet.</Empty>}
             <SeasonFacts season={start} category={c.id} />
+            <SectionQuestions category={c.id} />
           </Section>
         );
       })}
@@ -892,6 +895,25 @@ export function SeasonPage({ start }: { start: number }) {
         next={start < last ? [seasonLabel(start + 1), href.season(start + 1)] : undefined}
       />
     </>
+  );
+}
+
+/** Question pages that answer a season section's question for every season. */
+const SECTION_QUESTIONS: Partial<Record<Category, GuideId[]>> = {
+  'mvp-race': ['nba-mvp-favorites-every-year', 'nba-mvp-debates'],
+  'draft-drama': ['number-one-nba-draft-picks-every-year', 'nba-draft-busts-by-year', 'nba-draft-steals-by-year'],
+  contenders: ['nba-finals-favorites-every-year', 'nba-champions-nobody-expected', 'nba-title-favorites-who-failed'],
+  surprises: ['nba-playoff-upsets', 'wrong-nba-predictions'],
+};
+
+function SectionQuestions({ category }: { category: Category }) {
+  const ids = SECTION_QUESTIONS[category];
+  if (!ids) return null;
+  return (
+    <p className="seasonlinks section-questions">
+      <span>Every season:</span>
+      {ids.map((id) => <a key={id} href={href.guide(id)}>{getGuide(id)!.question}</a>)}
+    </p>
   );
 }
 
@@ -935,6 +957,7 @@ export function CategoryPage({ id }: { id: string }) {
 export function DraftPage({ year }: { year: number }) {
   if (!isDraftYear(year)) return <NotFound what="draft" />;
   const stories = inCategory(storiesInSeason(year), 'draft-drama');
+  const drafted = playersFromDraft(year);
   const i = draftYears.indexOf(year);
   const prev = draftYears[i - 1];
   const next = draftYears[i + 1];
@@ -942,11 +965,14 @@ export function DraftPage({ year }: { year: number }) {
     <>
       <Crumbs items={[['Calendar', href.home], ['NBA drafts', href.drafts], [`${year} draft`]]} />
       <PageHead eyebrow="NBA draft" title={`${year} NBA draft`}>
-        <p className="lede">Who went where, how the picks were seen on draft night, and how their careers turned out.</p>
+        <p className="lede">{draftSummary(year) ?? 'Who went where, how the picks were seen on draft night, and how their careers turned out.'}</p>
         <p className="seasonlinks">
           <span>Season:</span>
           <a href={href.season(year)}>{seasonLabel(year)}</a>
           <a href={href.category('draft-drama')}>Draft Drama, every season</a>
+          <a href={href.guide('number-one-nba-draft-picks-every-year')}>Every No. 1 pick</a>
+          <a href={href.guide('nba-draft-busts-by-year')}>Busts by year</a>
+          <a href={href.guide('nba-draft-steals-by-year')}>Steals by year</a>
         </p>
       </PageHead>
       <AnswerBox answer={answerFor({ page: 'draft', year })} />
@@ -956,6 +982,19 @@ export function DraftPage({ year }: { year: number }) {
           : <Empty>No narratives on file yet for how the {year} draft was seen at the time.</Empty>}
       </Section>
       <SeasonFacts season={year} category="draft-drama" />
+      {drafted.length > 0 && (
+        <Section title={`${year} draftees with their own page`} count={drafted.length}>
+          <p className="section-lede">What people expected of each of them at the time, season by season, against what happened.</p>
+          <ul className="directory">
+            {drafted.map((d) => (
+              <li key={d.id}>
+                <a href={href.player(d.id)}>{d.name}</a>
+                <span>{d.spot.pick ? `No. ${d.spot.pick}` : 'Later round'} · {draftTeam(d.spot.team, year)}</span>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      )}
       <PrevNext
         prev={prev ? [`${prev} draft`, href.draft(prev)] : undefined}
         next={next ? [`${next} draft`, href.draft(next)] : undefined}
@@ -971,6 +1010,12 @@ export function DraftsPage() {
       <Crumbs items={[['Calendar', href.home], ['NBA drafts']]} />
       <PageHead eyebrow="NBA" title="Every NBA draft">
         <p className="lede">Each draft since {draftYears[0]}: the No. 1 pick, the best career in the class by win shares, and the narratives about how the picks were seen at the time.</p>
+        <p className="seasonlinks">
+          <span>Questions:</span>
+          <a href={href.guide('number-one-nba-draft-picks-every-year')}>Every No. 1 pick: expected vs. how it turned out</a>
+          <a href={href.guide('nba-draft-busts-by-year')}>Draft busts by year</a>
+          <a href={href.guide('nba-draft-steals-by-year')}>Draft steals by year</a>
+        </p>
       </PageHead>
       <div className="table-wrap">
         <table className="stats">

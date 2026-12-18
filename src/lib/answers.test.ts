@@ -6,6 +6,8 @@ import { parse } from './router';
 
 describe('search answers', () => {
   const listed = new Set(sitemapKeys());
+  // Pages held back from Google (src/lib/thin.ts) are still real pages to link to.
+  const real = new Set([...listed, ...unlistedKeys()]);
 
   it('only answers pages that exist and are listed for Google', () => {
     for (const key of Object.keys(searchAnswers)) {
@@ -16,7 +18,7 @@ describe('search answers', () => {
 
   it('links only to real pages', () => {
     for (const [key, a] of Object.entries(searchAnswers)) {
-      for (const [, to] of a.links ?? []) expect(listed.has(to), `${key} -> ${to}`).toBe(true);
+      for (const [, to] of a.links ?? []) expect(real.has(to), `${key} -> ${to}`).toBe(true);
     }
   });
 
@@ -44,7 +46,7 @@ describe('search answers', () => {
 
   it('every computed link points to a real page', () => {
     const keys = [...listed].filter((k) => /^(nba-season|nba-draft)-/.test(k));
-    for (const key of keys) for (const [, to] of answerFor(parse(key))?.links ?? []) expect(listed.has(to), `${key} -> ${to}`).toBe(true);
+    for (const key of keys) for (const [, to] of answerFor(parse(key))?.links ?? []) expect(real.has(to), `${key} -> ${to}`).toBe(true);
   });
 
   it('keeps source pages out of Google so the draft and narrative pages rank instead', () => {

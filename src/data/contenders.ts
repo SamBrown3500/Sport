@@ -100,8 +100,9 @@ export const contenders: Partial<Record<number, ContenderNote[]>> = {
     { team: 'Cincinnati Royals', billed: 'dark-horse', why: `Oscar Robertson's Royals were the East's other threat.` },
   ],
   1963: [
-    { team: 'Boston Celtics', billed: 'favorite', why: `Five straight titles, and they went 59-21 without the retired Bob Cousy.` },
-    { team: 'San Francisco Warriors', billed: 'contender', why: `Wilt Chamberlain's Warriors won the West at 48-32, setting up the first Russell-Chamberlain Finals.` },
+    { team: 'Boston Celtics', billed: 'favorite', why: `Favored again before the season for their depth, after five straight titles, and went 59-21 without the retired Bob Cousy.` },
+    { team: 'San Francisco Warriors', billed: 'dark-horse', why: `Called the league's most unknown quantity before the season, then won the West at 48-32, setting up the first Russell-Chamberlain Finals.` },
+    { team: 'Cincinnati Royals', billed: 'contender', why: `Called the most serious challenge yet to Boston before the season. Went 55-25 and lost the East finals 4-1.` },
   ],
   1964: [
     { team: 'Boston Celtics', billed: 'favorite', why: `Six straight titles and a record 62 wins.` },
@@ -128,8 +129,8 @@ export const contenders: Partial<Record<number, ContenderNote[]>> = {
     { team: 'Boston Celtics', billed: 'long-shot', why: `An aging team, fourth in the East at 48-34, in what would be Bill Russell's last season.` },
   ],
   1969: [
-    { team: 'New York Knicks', billed: 'favorite', why: `Red Holzman's defense-first team had the league's best record.` },
-    { team: 'Los Angeles Lakers', billed: 'contender', why: `Wilt Chamberlain, Jerry West and Elgin Baylor, back in the Finals after losing Game 7 the year before.` },
+    { team: 'New York Knicks', billed: 'favorite', why: `Before the season few people didn't expect them to win the East and beat the Lakers for their first title. Red Holzman's defense-first team had the league's best record.` },
+    { team: 'Los Angeles Lakers', billed: 'contender', why: `The West favorite before the season, with Wilt Chamberlain, Jerry West and Elgin Baylor, back in the Finals after losing Game 7 the year before.` },
   ],
   1970: [
     { team: 'Milwaukee Bucks', billed: 'favorite', why: `Traded for an unhappy Oscar Robertson to pair with Kareem Abdul-Jabbar, then went 66-16 with a 20-game winning streak.` },
@@ -147,8 +148,9 @@ export const contenders: Partial<Record<number, ContenderNote[]>> = {
     { team: 'Los Angeles Lakers', billed: 'contender', why: `The defending champions, back in the Finals.` },
   ],
   1973: [
-    { team: 'Milwaukee Bucks', billed: 'favorite', why: `Kareem Abdul-Jabbar's Bucks won 59 games and had home court in the Finals.` },
-    { team: 'Boston Celtics', billed: 'contender', why: `Won the East a year after their 68-win team fell to the Knicks.` },
+    { team: 'Milwaukee Bucks', billed: 'contender', why: `In the preseason elite group, with no clear favorite named. Kareem Abdul-Jabbar's Bucks won 59 games and had home court in the Finals.` },
+    { team: 'Boston Celtics', billed: 'contender', why: `Named with the Knicks as the East's best before the season. Won the East a year after their 68-win team fell to the Knicks.` },
+    { team: 'New York Knicks', billed: 'contender', why: `The defending champions, in the preseason elite group with Boston. Lost to the Celtics 4-1 in the East finals.` },
   ],
   1974: [
     { team: 'Washington Bullets', billed: 'favorite', why: `Tied Boston for the best record at 60-22 and knocked the Celtics out, so they were heavy favorites in the Finals.` },
@@ -156,19 +158,23 @@ export const contenders: Partial<Record<number, ContenderNote[]>> = {
     { team: 'Golden State Warriors', billed: 'long-shot', why: `A 48-34 team that reached the Finals as a heavy underdog.` },
   ],
   1975: [
-    { team: 'Golden State Warriors', billed: 'favorite', why: `The defending champions went 59-23 and were the West's top seed.` },
+    { team: 'Golden State Warriors', billed: 'contender', why: `The defending champions went 59-23 and were the West's top seed.` },
     { team: 'Boston Celtics', billed: 'contender', why: `Had blown their chance as a 60-win team the year before and won 54 this time.` },
     { team: 'Phoenix Suns', billed: 'long-shot', why: `A 42-40 team.` },
+    { team: 'Washington Bullets', billed: 'favorite', why: `The preseason title pick after reaching the 1975 Finals, predicted to beat the Lakers in the Finals.` },
+    { team: 'Los Angeles Lakers', billed: 'contender', why: `Predicted before the season to reach the Finals against Washington, with Kareem Abdul-Jabbar newly arrived.` },
   ],
   1976: [
-    { team: 'Philadelphia 76ers', billed: 'contender', why: `A star-studded team, the East's best.` },
+    { team: 'Philadelphia 76ers', billed: 'contender', why: `Called the class of the East before the season, then bought Julius Erving from the Nets days later.` },
     { team: 'Los Angeles Lakers', billed: 'contender', why: `Kareem Abdul-Jabbar's Lakers had the league's best record at 53-29.` },
     { team: 'Portland Trail Blazers', billed: 'long-shot', why: `Had missed the playoffs in each of their first six seasons, before Bill Walton, Maurice Lucas and new coach Jack Ramsay.` },
+    { team: 'Golden State Warriors', billed: 'contender', why: `Expected before the season to dominate the West, unless Bill Walton came through for Portland.` },
   ],
   1977: [
     { team: 'Portland Trail Blazers', billed: 'favorite', why: `The defending champions had the league's best record at 58-24 with MVP Bill Walton, until a stress fracture in his foot was found in the playoffs.` },
-    { team: 'Los Angeles Lakers', billed: 'dark-horse', why: `Won 20 of 26 after the All-Star break and looked like a late title threat, with Kareem Abdul-Jabbar calling it the best group he had ever played with.` },
+    { team: 'Los Angeles Lakers', billed: 'contender', why: `Rebuilt around Kareem Abdul-Jabbar and picked before the season to win the Pacific and perhaps the title. Won 20 of 26 after the All-Star break and looked like a late title threat.` },
     { team: 'Washington Bullets', billed: 'long-shot', why: `Had lost the Finals in 1971 and 1975 and were only the East's third seed at 44-38.` },
+    { team: 'Seattle SuperSonics', billed: 'long-shot', why: `Called a big question mark in a tough division before the season, then started 5-17 before Lenny Wilkens took over.` },
   ],
   1978: [
     { team: 'Washington Bullets', billed: 'favorite', why: `The defending champions had the best record, 54-28, and home court in a Finals rematch, after coming back from 3-1 down against San Antonio.` },
@@ -176,8 +182,9 @@ export const contenders: Partial<Record<number, ContenderNote[]>> = {
   ],
   1979: [
     { team: 'Boston Celtics', billed: 'contender', why: `Rookie Larry Bird helped make them the league's best team at 61-21.` },
-    { team: 'Los Angeles Lakers', billed: 'contender', why: `Already had Kareem Abdul-Jabbar and added Magic Johnson with the first pick.` },
+    { team: 'Los Angeles Lakers', billed: 'contender', why: `Seen as Seattle's main rival in the Pacific. Already had Kareem Abdul-Jabbar and added Magic Johnson with the first pick.` },
     { team: 'Philadelphia 76ers', billed: 'contender', why: `Julius Erving's 76ers won 59.` },
+    { team: 'Seattle SuperSonics', billed: 'favorite', why: `The defending champions were favored to repeat before the season.` },
   ],
   1980: [
     { team: 'Philadelphia 76ers', billed: 'favorite', why: `Before the season, many coaches and general managers thought it was finally Philadelphia's time.` },
@@ -186,9 +193,9 @@ export const contenders: Partial<Record<number, ContenderNote[]>> = {
     { team: 'Los Angeles Lakers', billed: 'contender', why: `The champions, but nobody had repeated in 11 years, and coaches and GMs doubted Kareem Abdul-Jabbar's motivation at 33 and whether Magic could match his rookie year.` },
   ],
   1981: [
-    { team: 'Los Angeles Lakers', billed: 'contender', why: `Eleven games in, Magic Johnson said he wanted to be traded and Paul Westhead was fired. Pat Riley took over.` },
+    { team: 'Los Angeles Lakers', billed: 'contender', why: `Before the season, people asked whether money could buy them a title after Magic Johnson's 25-year, $25 million deal; they were favored to win the Pacific. Eleven games in, Johnson said he wanted to be traded and Paul Westhead was fired. Pat Riley took over.` },
     { team: 'Philadelphia 76ers', billed: 'contender', why: `Julius Erving's 76ers, with Andrew Toney, the guard who scored 46 on the Lakers in March.` },
-    { team: 'Boston Celtics', billed: 'favorite', why: `The defending champions had the league's best record at 63-19.` },
+    { team: 'Boston Celtics', billed: 'favorite', why: `The defending champions, whose coach said they had a chance to win it again, had the league's best record at 63-19.` },
   ],
   1982: [
     { team: 'Philadelphia 76ers', billed: 'contender', why: `Had lost the Finals to the Lakers twice in three years, then added reigning MVP Moses Malone and went 65-17.` },

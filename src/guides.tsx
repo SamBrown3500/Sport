@@ -4,7 +4,13 @@ import { NotionsTable } from './byYear';
 import { MovesTable } from './moves';
 import { NotFound } from './pages';
 import { allMoves, biggestSwing } from './lib/moves';
-import { GUIDES, biggestUpsets, bustedNotions, draftNotions, finalsRows, getGuide, mvpRows, type GuideId } from './lib/guides';
+import {
+  GUIDES, biggestUpsets, bustedNotions, draftNotions, failedFavoriteRows, finalsRows, getGuide, mvpFavoriteRecord, mvpFavoriteRows,
+  mvpRows, numberOneRecord, numberOneRows, titleMissRows, draftOutcomeRows, type GuideId,
+} from './lib/guides';
+import { teamName } from './lib/answers';
+import { OUTCOME } from './lib/draftList';
+import { VERDICTS as DRAFT_BILLED } from './data/draftTakes';
 import { href, linkTo } from './lib/router';
 import { searchAnswers } from './data/searchAnswers';
 import { isGuide } from './lib/guideList';
@@ -43,7 +49,7 @@ function FinalsFavorites() {
               return (
                 <tr key={r.season}>
                   <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
-                  <td className="wrap">{b?.preseason.length ? b.preseason.map((t) => <div key={t.team}><CallCell t={t} /></div>) : <CallCell />}</td>
+                  <td className="wrap">{b?.preseason.length ? b.preseason.map((t) => <div key={t.team}><CallCell t={t} /></div>) : b?.preseasonNote ? <span className="note">{b.preseasonNote.text}</span> : <CallCell />}</td>
                   <td className="wrap"><CallCell t={b?.beforeFinals} proxy={b?.proxy} /></td>
                   <td className="wrap"><strong>{r.winner}</strong> beat {r.loser}, {r.result}{r.notion ? <> · <a href={href.story(r.notion.story.id)}>Read the narrative</a></> : null}</td>
                 </tr>
@@ -109,6 +115,174 @@ function PlayoffUpsets() {
   );
 }
 
+const Verdict = ({ v }: { v: 'held' | 'busted' }) => <span className={`nv nv-${v}`}>{v === 'held' ? 'Held' : 'Busted'}</span>;
+
+function MvpFavorites() {
+  const rows = mvpFavoriteRows();
+  const rec = mvpFavoriteRecord();
+  return (
+    <>
+      <p className="note">The player billed as the favorite at the time won MVP in {rec.held} of {rec.seasons} seasons with a favorite on record. Votes and finishes from Basketball Reference.</p>
+      <div className="table-wrap">
+        <table className="stats notions">
+          <thead>
+            <tr><th scope="col">Season</th><th scope="col">Favored at the time</th><th scope="col">Who won, and why</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.season}>
+                <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
+                <td className="wrap">
+                  {r.favorites.length
+                    ? r.favorites.map((f) => (
+                      <div key={f.player}>
+                        <strong>{f.playerId ? <a href={href.player(f.playerId)}>{f.player}</a> : f.player}</strong> <Verdict v={f.winner ? 'held' : 'busted'} />
+                        <br /><span className="note">{f.why}{f.winner ? '' : ` ${f.ended}.`}</span>
+                      </div>
+                    ))
+                    : <span className="note">No favorite on record yet</span>}
+                </td>
+                <td className="wrap">
+                  <strong>{r.winnerNote?.playerId ? <a href={href.player(r.winnerNote.playerId)}>{r.winner[1]}</a> : r.winner[1]}</strong> <span className="note">{r.winner[2]}</span>
+                  {r.winnerNote?.turn && <><br /><span className="note">{r.winnerNote.turn}</span></>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+function NumberOnePicks() {
+  const rows = numberOneRows();
+  const rec = numberOneRecord();
+  return (
+    <>
+      <p className="note">Of the {rec.drafts} No. 1 picks whose classes have played at least four seasons, {rec.best} ended up with the best career in their draft by win shares. Picks and careers from Basketball Reference.</p>
+      <div className="table-wrap">
+        <table className="stats notions">
+          <thead>
+            <tr><th scope="col">Draft</th><th scope="col">No. 1 pick</th><th scope="col">Expected on draft night</th><th scope="col">How it turned out</th><th scope="col">Best career in the class</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.year}>
+                <td><a href={href.draft(r.year)}>{r.year}</a></td>
+                <td className="wrap"><strong>{r.pick[2]}</strong><br /><span className="note">{teamName(r.pick[1], r.year)}</span></td>
+                <td className="wrap">{r.note ? r.note.expected : <span className="note">No draft-night take on record yet</span>}</td>
+                <td className="wrap">
+                  {r.note && <><span className={`billed turned-${r.note.turned}`}>{OUTCOME[r.note.turned]}</span> {r.note.happened}<br /></>}
+                  <span className="note">{r.note?.career ?? (r.pick[4] ? `${r.pick[4]} seasons, ${(r.pick[5] ?? 0).toFixed(1)} career win shares` : 'Never played in the NBA')}</span>
+                </td>
+                <td className="wrap">{r.best ? (r.best[2] === r.pick[2] ? <strong>The No. 1 pick</strong> : <>{r.best[2]} <span className="note">({r.best[0] ? `No. ${r.best[0]}` : 'later round'})</span></>) : <span className="note">Too soon to tell</span>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+function ChampionsNobodyExpected() {
+  const rows = titleMissRows();
+  const rec = finalsCallRecord();
+  return (
+    <>
+      <p className="note">In {rows.length} of the {rec.pre} seasons with a preseason pick on record, someone else won the title. Seasons with no pick on record are left out; see <a href={href.guide('nba-finals-favorites-every-year')}>every Finals favorite</a> for all of them.</p>
+      <div className="table-wrap">
+        <table className="stats notions">
+          <thead>
+            <tr><th scope="col">Season</th><th scope="col">Expected before the season</th><th scope="col">Who won instead</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.season}>
+                <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
+                <td className="wrap">
+                  {r.picks.map((t) => (
+                    <div key={t.team}>
+                      <strong>{t.teamId ? <a href={href.team(t.teamId)}>{t.team}</a> : t.team}</strong> <Verdict v="busted" />
+                      <br /><span className="note">{t.picks.map((p) => p.detail).join('; ')}.{t.ended ? ` ${t.ended}.` : ''}</span>
+                    </div>
+                  ))}
+                </td>
+                <td className="wrap">
+                  <strong>{r.champion}</strong> beat the {r.loser}, {r.result}
+                  {r.beforeFinals && <><br /><span className="note">{r.beforeFinals.verdict === 'held' ? 'Favored by the time the Finals started' : `Still the underdog in the Finals, where the ${r.beforeFinals.team} were favored`}.</span></>}
+                  {r.notion && <><br /><a href={href.story(r.notion.story.id)}>Read the narrative</a></>}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+function FailedFavorites() {
+  const rows = failedFavoriteRows();
+  return (
+    <div className="table-wrap">
+      <table className="stats notions">
+        <thead>
+          <tr><th scope="col">Season</th><th scope="col">The pick, and why</th><th scope="col">How it ended</th><th scope="col">Champion</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={`${r.season}-${r.team.team}`}>
+              <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
+              <td className="wrap">
+                <strong>{r.team.teamId ? <a href={href.team(r.team.teamId)}>{r.team.team}</a> : r.team.team}</strong>
+                <br /><span className="note">{r.team.picks.map((p) => p.detail).join('; ')}</span>
+                {r.team.picks.find((p) => p.story) && <> · <a href={href.story(r.team.picks.find((p) => p.story)!.story!)}>The story</a></>}
+              </td>
+              <td className="wrap">{r.team.ended ?? '—'}</td>
+              <td>{r.champion}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function DraftOutcomes({ turned }: { turned: 'bust' | 'steal' }) {
+  const rows = draftOutcomeRows(turned);
+  return (
+    <div className="table-wrap">
+      <table className="stats notions">
+        <thead>
+          <tr>
+            <th scope="col">Draft</th><th scope="col">Player</th><th scope="col">Expected on draft night</th><th scope="col">What happened</th>
+            {turned === 'bust' && <th scope="col">Best career in the class</th>}
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={`${r.year}-${r.note.player}`}>
+              <td><a href={href.draft(r.year)}>{r.year}</a></td>
+              <td className="wrap"><strong>{r.note.player}</strong>{r.note.went && <><br /><span className="note">{r.note.went}</span></>}</td>
+              <td className="wrap">
+                <span className={`billed draft-${r.note.billed}`}>{DRAFT_BILLED[r.note.billed]}</span> {r.note.expected}
+              </td>
+              <td className="wrap">
+                {r.note.happened}
+                {r.note.career && <><br /><span className="note">{r.note.career}</span></>}
+                {r.note.story && <><br /><a href={href.story(r.note.story)}>Read the narrative</a></>}
+              </td>
+              {turned === 'bust' && <td className="wrap">{r.best ? <>{r.best[2]} <span className="note">({r.best[0] ? `No. ${r.best[0]}` : 'later round'})</span></> : <span className="note">—</span>}</td>}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
 function Body({ id }: { id: GuideId }) {
   switch (id) {
     case 'nba-finals-favorites-every-year':
@@ -147,6 +321,49 @@ function Body({ id }: { id: GuideId }) {
       return (
         <Section title="Biggest gap between the grade then and now first">
           <MovesTable list={[...allMoves].sort((a, b) => biggestSwing(b) - biggestSwing(a))} />
+        </Section>
+      );
+    case 'nba-mvp-favorites-every-year':
+      return (
+        <Section title="Every MVP race, newest first">
+          <MvpFavorites />
+          <p><a className="more" href={href.guide('nba-mvp-debates')}>Why each MVP beat the runner-up →</a></p>
+        </Section>
+      );
+    case 'number-one-nba-draft-picks-every-year':
+      return (
+        <Section title="Every first overall pick, newest first">
+          <NumberOnePicks />
+          <p><a className="more" href={href.drafts}>Every NBA draft →</a></p>
+        </Section>
+      );
+    case 'nba-champions-nobody-expected':
+      return (
+        <Section title="Titles the preseason pick didn't win, newest first">
+          <ChampionsNobodyExpected />
+        </Section>
+      );
+    case 'nba-draft-busts-by-year':
+      return (
+        <Section title="Every bust on file, newest draft first">
+          <p className="note">Picks the draft narratives call busts: how each was billed on draft night against how his career went. Draft slots and career win shares from Basketball Reference.</p>
+          <DraftOutcomes turned="bust" />
+          <p><a className="more" href={href.guide('nba-draft-steals-by-year')}>The steals, year by year →</a></p>
+        </Section>
+      );
+    case 'nba-draft-steals-by-year':
+      return (
+        <Section title="Every steal on file, newest draft first">
+          <p className="note">Picks the draft narratives call steals: how little was expected on draft night against the career that followed. Draft slots and career win shares from Basketball Reference.</p>
+          <DraftOutcomes turned="steal" />
+          <p><a className="more" href={href.guide('nba-draft-busts-by-year')}>The busts, year by year →</a></p>
+        </Section>
+      );
+    case 'nba-title-favorites-who-failed':
+      return (
+        <Section title="Preseason title picks that missed, newest first">
+          <p className="note">Picks come from title odds, the preseason GM poll and period previews; each links to its story where there is one. How each season ended is from Basketball Reference.</p>
+          <FailedFavorites />
         </Section>
       );
   }

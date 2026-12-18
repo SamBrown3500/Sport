@@ -1,4 +1,5 @@
 import { MovesSection } from './moves';
+import { draftSpotText, playerSummary } from './lib/summaries';
 import { movesForPlayer, movesForTeam } from './lib/moves';
 import { useMemo, useState, type ReactNode } from 'react';
 import { AnswerBox, Crumbs, Empty, PageHead, Section, Timeline } from './components';
@@ -240,6 +241,7 @@ export function PlayerPage({ id }: { id: string }) {
   const notes = notionsIn(list).sort(newestFirst);
   const stats = statsFor(id);
   const highlights = careerHighlights(stats);
+  const summary = playerSummary(id);
   const first = groups[groups.length - 1]?.[0];
   const last = groups[0]?.[0];
   return (
@@ -251,6 +253,12 @@ export function PlayerPage({ id }: { id: string }) {
         {p.aliases?.length ? <p className="lede">Also known as {p.aliases.join(', ')}.</p> : null}
         {first !== undefined && (
           <p className="lede">{list.length} narratives from {seasonLabel(first)}{last !== first ? ` to ${seasonLabel(last)}` : ''}, {notes.length} with a preconceived notion.</p>
+        )}
+        {summary && (
+          <p className="lede">
+            {summary.draft && <><a href={href.draft(summary.draft.year)}>{draftSpotText(summary.draft)}</a>. </>}
+            {summary.rest}
+          </p>
         )}
         {highlights.length > 0 && <ul className="tl-awards">{highlights.map((h) => <li key={h}>{h}</li>)}</ul>}
       </PageHead>

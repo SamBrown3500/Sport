@@ -54,7 +54,7 @@ export const searchAnswers: Record<string, SearchAnswer> = {
     question: 'Who won the 2018 NBA MVP?',
     answer: 'Before the season, half the GMs picked LeBron James for MVP and only 7% picked James Harden. Then Houston traded for Chris Paul, went 65-17 with the West\'s best record, and Harden won the 2017-18 MVP at 30.4 points and 8.8 assists, with James second. The Rockets took Golden State to seven in the conference finals before Paul\'s hamstring gave out.',
     title: 'James Harden Wins the 2018 NBA MVP · 2017-18 MVP Race',
-    links: [['2017-18 NBA season', 'nba-season-2017'], ['Every MVP debate', 'nba-mvp-debates']],
+    links: [['2017-18 NBA season', 'nba-season-2017'], ['Every MVP debate', 'nba-mvp-debates'], ['Who was favored to win MVP', 'nba-mvp-favorites-every-year']],
   },
   'move-lebron-to-lakers-2018': {
     question: 'When was LeBron traded to the Lakers?',
@@ -139,7 +139,7 @@ export const searchAnswers: Record<string, SearchAnswer> = {
     question: 'Did Wilt Chamberlain average 50 points in a season?',
     answer: 'Yes: Wilt Chamberlain averaged a record 50.4 points in 1961-62, including his 100-point game, and still didn\'t win MVP. The players voted for Bill Russell, whose Celtics were the first team to win 60 games, by almost twice Chamberlain\'s share, and the argument over which of them mattered more never went away.',
     title: 'Wilt Averaged 50 Points and Russell Won MVP · 1961-62 MVP Race',
-    links: [['Wilt scores 100', 'story-wilt-100'], ['1961-62 NBA season', 'nba-season-1961'], ['Every MVP debate', 'nba-mvp-debates']],
+    links: [['Wilt scores 100', 'story-wilt-100'], ['1961-62 NBA season', 'nba-season-1961'], ['Every MVP debate', 'nba-mvp-debates'], ['Who was favored to win MVP', 'nba-mvp-favorites-every-year']],
   },
   'story-wilt-100': {
     question: 'When did Wilt Chamberlain score 100 points?',
@@ -223,7 +223,7 @@ export const searchAnswers: Record<string, SearchAnswer> = {
     question: 'When did Michael Jordan win his first MVP?',
     answer: 'Larry Bird and Magic Johnson had won the previous four MVP awards between them. In 1987-88 Michael Jordan led the league at 35.0 points on 53.5 percent shooting, was named Defensive Player of the Year, and won his first MVP clearly ahead of both, with Bird and Magic nearly tied for second. He was only the fourth guard to win it.',
     title: "Michael Jordan's First MVP (1988): Ahead of Bird and Magic · 1987-88 MVP Race",
-    links: [['1987-88 NBA season', 'nba-season-1987'], ['Michael Jordan, season by season', 'player-michael-jordan'], ['Every MVP debate', 'nba-mvp-debates']],
+    links: [['1987-88 NBA season', 'nba-season-1987'], ['Michael Jordan, season by season', 'player-michael-jordan'], ['Every MVP debate', 'nba-mvp-debates'], ['Who was favored to win MVP', 'nba-mvp-favorites-every-year']],
   },
   'story-lebron-drafted': {
     question: 'Which team drafted LeBron James?',
@@ -260,19 +260,19 @@ export const searchAnswers: Record<string, SearchAnswer> = {
     question: 'Who won the 2014 NBA MVP?',
     answer: 'Kevin Durant had finished second to LeBron James in MVP voting three times, and in April 2013 he said he was "done with being second." In 2013-14, with Russell Westbrook hurt for half the year, he averaged 32 a game and scored 25 or more in 41 straight games, and he finally won MVP, with James second. His speech calling his mother "the real MVP" became a cultural moment.',
     title: 'Kevin Durant Wins the 2014 NBA MVP Over LeBron · 2013-14 MVP Race',
-    links: [['2013-14 NBA season', 'nba-season-2013'], ['Kevin Durant, season by season', 'player-kevin-durant'], ['Every MVP debate', 'nba-mvp-debates']],
+    links: [['2013-14 NBA season', 'nba-season-2013'], ['Kevin Durant, season by season', 'player-kevin-durant'], ['Every MVP debate', 'nba-mvp-debates'], ['Who was favored to win MVP', 'nba-mvp-favorites-every-year']],
   },
   'story-lebron-first-mvp-2009': {
     question: 'Who won the 2009 NBA MVP?',
     answer: 'Adding Mo Williams turned Cleveland into a 66-16 team in 2008-09, a franchise record and the league\'s best, and LeBron James won his first MVP with 109 first-place votes, well ahead of Kobe Bryant and Dwyane Wade. He was the first Cavalier to win it.',
     title: 'LeBron James Wins the 2009 NBA MVP, His First · 2008-09 MVP Race',
-    links: [['2008-09 NBA season', 'nba-season-2008'], ['LeBron James, season by season', 'player-lebron-james'], ['Every MVP debate', 'nba-mvp-debates']],
+    links: [['2008-09 NBA season', 'nba-season-2008'], ['LeBron James, season by season', 'player-lebron-james'], ['Every MVP debate', 'nba-mvp-debates'], ['Who was favored to win MVP', 'nba-mvp-favorites-every-year']],
   },
   'story-duncan-repeats-over-garnett-2003': {
     question: 'Who won the 2003 NBA MVP?',
     answer: 'Kevin Garnett put up 23.0 points, 13.4 rebounds and 6.0 assists for Minnesota in 2002-03, but Tim Duncan\'s 23.3 points, career-high 12.9 rebounds and 2.9 blocks for the 60-22 Spurs won him a second straight MVP. Duncan finished the season with the title and Finals MVP, and Garnett won the award the next year.',
     title: '2003 NBA MVP: Tim Duncan Repeats Over Kevin Garnett · 2002-03 MVP Race',
-    links: [['2002-03 NBA season', 'nba-season-2002'], ['Tim Duncan, season by season', 'player-tim-duncan'], ['Every MVP debate', 'nba-mvp-debates']],
+    links: [['2002-03 NBA season', 'nba-season-2002'], ['Tim Duncan, season by season', 'player-tim-duncan'], ['Every MVP debate', 'nba-mvp-debates'], ['Who was favored to win MVP', 'nba-mvp-favorites-every-year']],
   },
   'nba-season-2026': {
     question: 'What were the predictions for the 2026-27 NBA season?',

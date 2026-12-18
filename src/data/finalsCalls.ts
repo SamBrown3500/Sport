@@ -10,7 +10,8 @@
  *     1984-85 on; the Finals series price from 1969 on)
  *   - 'gms': the preseason GM poll (2002-03 on)
  *   - 'press': a period article quoted in the linked narrative
- * A season with no preseason pick shows as "no pick on record yet". A season
+ * A season with no preseason pick shows as "no pick on record yet", unless a
+ * period source said there was no clear favorite (preseasonNote). A season
  * with no pick right before the Finals falls back to the better regular-season
  * record, labeled as a stand-in (src/lib/finalsCalls.ts). Never invent a pick:
  * add one only from a source, and give the narrative or source it comes from.
@@ -35,19 +36,24 @@ export interface FinalsCall {
   preseason: FinalsPick[];
   /** Expected winner right before the Finals. */
   beforeFinals?: FinalsPick;
+  /** When a period source says there was no clear favorite: shown in place of a preseason pick. */
+  preseasonNote?: { text: string; story?: string; source?: string };
 }
 
 export const finalsCalls: Partial<Record<number, FinalsCall>> = {
+  1963: { preseason: [{ team: "Boston Celtics", basis: "press", detail: "Favored again for their depth, with the strengthened Royals seen as the main threat", story: "royals-seen-as-celtics-threat-1964", source: "nyt-1963-10-15-royals-challenge-celtics" }] },
+  1965: { preseason: [{ team: "Boston Celtics", basis: "press", detail: "Favored to repeat, with the Lakers again their main rival", story: "auerbach-last-shot-1966", source: "lasentinel-1965-10-14-celtics-lakers-favored" }] },
   1968: { preseason: [{ team: "Los Angeles Lakers", basis: "press", detail: "Expected to be invincible after trading for Wilt Chamberlain to join Jerry West and Elgin Baylor", story: "underdog-celtics-wilt-benched-1969" }], beforeFinals: { team: "Los Angeles Lakers", basis: "odds", detail: "11-5 favorites in Las Vegas, because of Chamberlain", story: "lakers-11-5-favorites-1969-finals" } },
-  1969: { preseason: [], beforeFinals: { team: "New York Knicks", basis: "odds", detail: "-160 series favorite (Los Angeles Lakers +140)", source: "soh-nba-finals-series-odds" } },
+  1969: { preseason: [{ team: "New York Knicks", basis: "press", detail: "Few didn't expect them to win the East and beat the Lakers for their first title", story: "knicks-picked-first-title-1970", source: "nyt-1969-10-12-knicks-expected-to-win" }], beforeFinals: { team: "New York Knicks", basis: "odds", detail: "-160 series favorite (Los Angeles Lakers +140)", source: "soh-nba-finals-series-odds" } },
   1971: { preseason: [], beforeFinals: { team: "Los Angeles Lakers", basis: "odds", detail: "-250 series favorite (New York Knicks +200)", source: "soh-nba-finals-series-odds" } },
   1972: { preseason: [{ team: "New York Knicks", basis: "press", detail: "Called the favorites for next year right after losing the 1972 Finals, if Willis Reed was healthy", story: "knicks-win-1973-title" }], beforeFinals: { team: "Los Angeles Lakers", basis: "odds", detail: "-160 series favorite (New York Knicks +140)", source: "soh-nba-finals-series-odds" } },
+  1973: { preseason: [], preseasonNote: { text: "No clear favorite: previews named an elite group (Knicks, Celtics, Bucks, Warriors, maybe Lakers and Bulls) but no clear-cut pick.", story: "no-clear-favorite-1974", source: "lat-1973-10-16-power-divided" } },
   1974: { preseason: [], beforeFinals: { team: "Washington Bullets", basis: "odds", detail: "-200 series favorite (Golden State Warriors +170)", source: "soh-nba-finals-series-odds" } },
-  1975: { preseason: [], beforeFinals: { team: "Boston Celtics", basis: "odds", detail: "-200 series favorite (Phoenix Suns +170)", source: "soh-nba-finals-series-odds" } },
-  1976: { preseason: [], beforeFinals: { team: "Philadelphia 76ers", basis: "odds", detail: "-160 series favorite (Portland Trail Blazers +140)", source: "soh-nba-finals-series-odds" } },
-  1977: { preseason: [], beforeFinals: { team: "Seattle SuperSonics", basis: "odds", detail: "-140 series favorite (Washington Bullets +120)", source: "soh-nba-finals-series-odds" } },
+  1975: { preseason: [{ team: "Washington Bullets", basis: "press", detail: "The preseason favorite, predicted to beat the Lakers in the Finals", story: "bullets-preseason-favorites-1976", source: "nyt-1975-10-19-bullets-loom" }], beforeFinals: { team: "Boston Celtics", basis: "odds", detail: "-200 series favorite (Phoenix Suns +170)", source: "soh-nba-finals-series-odds" } },
+  1976: { preseason: [], preseasonNote: { text: "No clear favorite: a coach said \"You can't name me one team that can't win.\" Philadelphia was called the class of the East, and Golden State was expected to rule the West unless Bill Walton came through.", story: "anyone-can-win-merger-1977", source: "nyt-1976-10-17-new-teams-new-coaches" }, beforeFinals: { team: "Philadelphia 76ers", basis: "odds", detail: "-160 series favorite (Portland Trail Blazers +140)", source: "soh-nba-finals-series-odds" } },
+  1977: { preseason: [{ team: "Los Angeles Lakers", basis: "press", detail: "Picked to win the Pacific \"and perhaps\" the title after adding Jamaal Wilkes, Lou Hudson and Ernie DiGregorio", story: "lakers-picked-sonics-doubted-1978", source: "nyt-1977-10-16-wholesale-shifts" }], beforeFinals: { team: "Seattle SuperSonics", basis: "odds", detail: "-140 series favorite (Washington Bullets +120)", source: "soh-nba-finals-series-odds" } },
   1978: { preseason: [], beforeFinals: { team: "Washington Bullets", basis: "odds", detail: "-150 series favorite (Seattle SuperSonics +130)", source: "soh-nba-finals-series-odds" } },
-  1979: { preseason: [], beforeFinals: { team: "Los Angeles Lakers", basis: "odds", detail: "-190 series favorite (Philadelphia 76ers +170)", source: "soh-nba-finals-series-odds" } },
+  1979: { preseason: [{ team: "Seattle SuperSonics", basis: "press", detail: "The defending champions were favored to repeat", story: "sonics-favored-to-repeat-1980", source: "nyt-1979-10-07-sonics-favored-repeat" }], beforeFinals: { team: "Los Angeles Lakers", basis: "odds", detail: "-190 series favorite (Philadelphia 76ers +170)", source: "soh-nba-finals-series-odds" } },
   1980: { preseason: [{ team: "Philadelphia 76ers", basis: "press", detail: "Many coaches and general managers thought it was finally Philadelphia's time, and doubted the Lakers could repeat", story: "lakers-no-repeat-1981" }], beforeFinals: { team: "Boston Celtics", basis: "odds", detail: "-260 series favorite (Houston Rockets +220)", source: "soh-nba-finals-series-odds" } },
   1981: { preseason: [], beforeFinals: { team: "Los Angeles Lakers", basis: "odds", detail: "-160 series favorite (Philadelphia 76ers +140)", source: "soh-nba-finals-series-odds" } },
   1982: { preseason: [{ team: "Los Angeles Lakers", basis: "press", detail: "Favored to become the first team in 13 seasons to repeat", story: "moses-malone-fo-fo-fo" }] },

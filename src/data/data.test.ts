@@ -243,6 +243,13 @@ describe('Finals picks', () => {
         if (p.source) expect(srcIds, `${season} ${p.source}`).toContain(p.source);
         expect(p.story || p.source, `${season} ${p.team} needs a story or source`).toBeTruthy();
       }
+      const n = call!.preseasonNote;
+      if (n) {
+        expect(call!.preseason.length, `${season} has both a pick and a no-favorite note`).toBe(0);
+        if (n.story) expect(storyIds, `${season} ${n.story}`).toContain(n.story);
+        if (n.source) expect(srcIds, `${season} ${n.source}`).toContain(n.source);
+        expect(n.story || n.source, `${season} note needs a story or source`).toBeTruthy();
+      }
     }
   });
 });

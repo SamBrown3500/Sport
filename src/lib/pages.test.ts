@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { canonicalUrl, indexable, pageMeta, robotsTxt, seasonDescription, sitemapKeys, sitemapXml, unlistedKeys } from './pages';
-import { GUIDES, biggestUpsets, finalsRows, mvpRows } from './guides';
+import { GUIDES, biggestUpsets, failedFavoriteRows, finalsRows, mvpFavoriteRows, mvpRows, numberOneRows, titleMissRows, draftOutcomeRows } from './guides';
+import { answerFor } from './answers';
 import { parse } from './router';
 
 describe('sitemap', () => {
@@ -68,5 +69,46 @@ describe('search titles and question pages', () => {
     expect(finalsRows().length).toBeGreaterThan(70);
     expect(mvpRows().every((r) => r.winner[0] === '1')).toBe(true);
     expect(biggestUpsets().every((u) => u.winner.pct < u.loser.pct)).toBe(true);
+  });
+});
+
+describe('question pages added 2026-12-11', () => {
+  it('each list has rows and an answer box', () => {
+    expect(mvpFavoriteRows().some((r) => r.verdict)).toBe(true);
+    expect(numberOneRows().length).toBeGreaterThan(70);
+    expect(titleMissRows().length).toBeGreaterThan(10);
+    expect(failedFavoriteRows().length).toBeGreaterThanOrEqual(titleMissRows().length);
+    expect(draftOutcomeRows('bust').length).toBeGreaterThan(20);
+    expect(draftOutcomeRows('steal').length).toBeGreaterThan(20);
+    for (const id of ['nba-draft-busts-by-year', 'nba-draft-steals-by-year', 'nba-mvp-favorites-every-year', 'number-one-nba-draft-picks-every-year', 'nba-champions-nobody-expected', 'nba-title-favorites-who-failed']) {
+      expect(answerFor({ page: 'guide', id })?.answer.length).toBeGreaterThan(100);
+    }
+  });
+});
+
+describe('thin pages held back from Google', async () => {
+  const { pagesWithImpressions } = await import('../data/searchTraffic');
+  const { thinReason } = await import('./thin');
+  const listed = new Set(sitemapKeys());
+  const unlisted = new Set(unlistedKeys());
+
+  it('never hides a page Google already shows', () => {
+    for (const key of pagesWithImpressions) if (unlisted.has(key) || listed.has(key)) expect(listed.has(key), key).toBe(true);
+  });
+
+  it('keeps thin pages on the site, marked noindex, and out of the sitemap', () => {
+    expect(thinReason(parse('month-1985-06'))).toBeTruthy();
+    const held = [...unlisted].filter((k) => /^(story|player|month|year|offseason)-/.test(k));
+    expect(held.length).toBeGreaterThan(300);
+    for (const key of held) {
+      expect(thinReason(parse(key)), key).toBeTruthy();
+      expect(canonicalUrl(parse(key), key), key).toBeUndefined();
+    }
+  });
+
+  it('only holds back narratives with no source from the time', () => {
+    expect(thinReason(parse('story-sixers-trade-wilt-to-lakers-1968'))).toBeUndefined();
+    expect(thinReason(parse('story-russell-trade'))).toBe('no source');
+    expect(thinReason(parse('story-lebron-drafted'))).toBeUndefined();
   });
 });
