@@ -11,6 +11,8 @@
     "test": "vitest run",
     "transcript": "node scripts/fetch-transcript.mjs",
     "channel": "node scripts/fetch-channel.mjs",
+    "promo:find": "vite-node scripts/promo/find-takes.ts --",
+    "promo:make": "vite-node scripts/promo/make-video.ts --",
     "sources": "vite-node scripts/source-queue.tsx --"
   },
   "dependencies": {
