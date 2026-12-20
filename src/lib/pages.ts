@@ -122,6 +122,7 @@ function baseMeta(route: Route): { title?: string; description?: string } {
     case 'guides': return { title: 'NBA History Questions: Who Was Favored, Who Won and Why', description: 'Who was favored to win every Finals, every MVP debate, draft busts and steals, the biggest playoff upsets and trades graded then and now.' };
     case 'source': { const s = getSource(route.id); return s ? { title: `Source: ${s.title}` } : {}; }
     case 'sources': return { title: 'Sources' };
+    case 'about': return { title: 'About Hindsight Hoops: How the Narratives Are Sourced', description: 'What Hindsight Hoops is, where its facts come from (Basketball Reference), how each narrative is sourced and graded, and how to suggest a correction.' };
     case 'players': return { title: 'NBA Players', description: 'Every NBA player on the site, with what people expected of them at the time against what actually happened.' };
     case 'teams': return { title: 'NBA Teams', description: 'Every NBA franchise, season by season: what people expected against what actually happened.' };
     case 'timeline': return { title: 'NBA History Timeline' };
@@ -224,7 +225,7 @@ function candidateKeys(): string[] {
   for (let y = FIRST_SEASON; y <= currentSeason(); y++) seasons.push(y);
   const links = [
     href.guides, ...GUIDES.map((g) => href.guide(g.id)),
-    href.seasons, href.timeline, href.notions, href.moves, href.players, href.teams, href.sources,
+    href.about, href.seasons, href.timeline, href.notions, href.moves, href.players, href.teams, href.sources,
     ...seasons.map(href.season),
     href.drafts, ...draftYears.map(href.draft),
     ...CATEGORIES.map((c) => href.category(c.id)),
