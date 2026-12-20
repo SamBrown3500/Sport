@@ -21,6 +21,7 @@ const { renderToString } = await import('react-dom/server');
 const { default: App } = await import('../src/App');
 const { canonicalUrl, fullTitle, pageMeta, sitemapKeys, unlistedKeys } = await import('../src/lib/pages');
 const { parse } = await import('../src/lib/router');
+const { isArticle, structuredData } = await import('../src/lib/structured');
 
 const dist = new URL('../dist/', import.meta.url);
 const template = readFileSync(new URL('index.html', dist), 'utf8');
@@ -41,13 +42,17 @@ for (const key of keys) {
   const head = canonical
     ? `  <link rel="canonical" href="${canonical}" />\n    <meta property="og:url" content="${canonical}" />\n`
     : `  <meta name="robots" content="noindex, follow" />\n`;
+  // What the page is about, for search engines and AI assistants (indexed pages only).
+  const ld = canonical && structuredData(route, key, origin);
+  const jsonLd = ld ? `    <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : '';
   const body = renderToString(createElement(App));
   const html = template
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, `$1${description}`)
     .replace(/(<meta property="og:description" content=")[^"]*/, `$1${description}`)
     .replace(/(<meta property="og:title" content=")[^"]*/, `$1${title}`)
-    .replace('</head>', `${head}    <meta property="og:image" content="${origin}/logo.png" />\n  </head>`)
+    .replace(/(<meta property="og:type" content=")[^"]*/, `$1${isArticle(route) ? 'article' : 'website'}`)
+    .replace('</head>', `${head}    <meta property="og:image" content="${origin}/logo.png" />\n${jsonLd}  </head>`)
     .replace('<div id="root"></div>', `<div id="root">${body}</div>`);
   writeFileSync(new URL(key ? `${key}.html` : 'index.html', dist), html);
 }

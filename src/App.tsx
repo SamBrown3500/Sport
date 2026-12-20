@@ -11,6 +11,7 @@ import { Home, TimelinePage } from './visual';
 import { MovePage, MovesPage, OffseasonPage } from './moves';
 import type { MoveFilter } from './lib/moves';
 import { GuidePage, GuidesPage } from './guides';
+import { AboutPage } from './about';
 import { GUIDES } from './lib/guideList';
 import { SearchContext } from './lib/searchBox';
 import { currentSeason, seasonLabel } from './lib/seasons';
@@ -55,6 +56,7 @@ function Page({ route, query }: { route: Route; query: string }) {
     case 'offseason': return <OffseasonPage year={route.year} />;
     case 'guides': return <GuidesPage />;
     case 'guide': return <GuidePage id={route.id} />;
+    case 'about': return <AboutPage />;
     default: return <NotFound />;
   }
 }
@@ -184,7 +186,8 @@ export default function App() {
             {GUIDES.map((g) => <a key={g.id} href={href.guide(g.id)}>{g.question}</a>)}
           </nav>
           <nav aria-label="About">
-            <b>About</b>
+            <b><a href={href.about}>About</a></b>
+            <a href={href.about}>How narratives are sourced</a>
             <a href={href.notions}>Preconceived notions</a>
             <a href={href.sources}>Sources</a>
             <a href={href.forum}>Forum</a>

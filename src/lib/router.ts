@@ -50,7 +50,8 @@ export type Route =
   | { page: 'move'; id: string }
   | { page: 'offseason'; year: number }
   | { page: 'guides' }
-  | { page: 'guide'; id: string };
+  | { page: 'guide'; id: string }
+  | { page: 'about' };
 
 export function parse(hash: string): Route {
   const h = hash.replace(/^#/, '');
@@ -86,6 +87,7 @@ export function parse(hash: string): Route {
   if (h === 'nba-questions') return { page: 'guides' };
   if (isGuide(h)) return { page: 'guide', id: h };
   if (h === 'sources') return { page: 'sources' };
+  if (h === 'about') return { page: 'about' };
   if (h === 'search') return { page: 'search' };
   if (h === 'players') return { page: 'players' };
   if (h === 'teams') return { page: 'teams' };
@@ -128,6 +130,7 @@ export const href = {
   offseason: (year: number) => link(`offseason-${year}`),
   guides: link('nba-questions'),
   guide: (id: string) => link(id),
+  about: link('about'),
 };
 
 /** Link for a partial ISO date at whatever precision it has. */
