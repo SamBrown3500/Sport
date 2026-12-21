@@ -7,6 +7,7 @@ import { allMoves, biggestSwing } from './lib/moves';
 import {
   GUIDES, biggestUpsets, bustedNotions, draftNotions, failedFavoriteRows, finalsRows, getGuide, mvpFavoriteRecord, mvpFavoriteRows,
   mvpRows, numberOneRecord, numberOneRows, titleMissRows, draftOutcomeRows, type GuideId,
+  bestRecordRecord, bestRecordRows, finalsUpsetRows, turnRows, type TurnRow,
 } from './lib/guides';
 import { teamName } from './lib/answers';
 import { OUTCOME } from './lib/draftList';
@@ -359,6 +360,37 @@ function Body({ id }: { id: GuideId }) {
           <p><a className="more" href={href.guide('nba-draft-busts-by-year')}>The busts, year by year →</a></p>
         </Section>
       );
+    case 'nba-best-record-no-championship':
+      return (
+        <Section title="Every season, newest first">
+          <BestRecord />
+          <p><a className="more" href={href.guide('nba-finals-favorites-every-year')}>Who was favored to win every Finals →</a></p>
+        </Section>
+      );
+    case 'biggest-nba-finals-upsets':
+      return (
+        <Section title="Finals won by the worse team, biggest gap first">
+          <p className="note">Ranked by how far apart the two teams' regular-season winning percentages were. Records and results from Basketball Reference; preseason picks from title odds, the GM poll and period previews.</p>
+          <FinalsUpsets />
+          <p><a className="more" href={href.guide('nba-playoff-upsets')}>Upsets in every round →</a></p>
+        </Section>
+      );
+    case 'biggest-nba-turnarounds':
+      return (
+        <Section title="Biggest jumps in wins from one season to the next">
+          <p className="note">Wins are scaled to the season's schedule so short seasons compare fairly. Teams that moved or changed names between the two seasons are left out. Records from Basketball Reference.</p>
+          <Turns direction="up" />
+          <p><a className="more" href={href.guide('biggest-nba-collapses')}>The biggest collapses →</a></p>
+        </Section>
+      );
+    case 'biggest-nba-collapses':
+      return (
+        <Section title="Biggest drops in wins from one season to the next">
+          <p className="note">Wins are scaled to the season's schedule so short seasons compare fairly. Teams that moved or changed names between the two seasons are left out. Records from Basketball Reference.</p>
+          <Turns direction="down" />
+          <p><a className="more" href={href.guide('biggest-nba-turnarounds')}>The biggest turnarounds →</a></p>
+        </Section>
+      );
     case 'nba-title-favorites-who-failed':
       return (
         <Section title="Preseason title picks that missed, newest first">
@@ -367,6 +399,89 @@ function Body({ id }: { id: GuideId }) {
         </Section>
       );
   }
+}
+
+function BestRecord() {
+  const rows = bestRecordRows();
+  const rec = bestRecordRecord();
+  return (
+    <>
+      <p className="note">The best regular-season record won the title in {rec.won} of {rec.seasons} seasons. Records and results from Basketball Reference.</p>
+      <div className="table-wrap">
+        <table className="stats notions">
+          <thead>
+            <tr><th scope="col">Season</th><th scope="col">Best record</th><th scope="col">How they went out</th><th scope="col">Champion</th></tr>
+          </thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr key={r.season}>
+                <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
+                <td className="wrap">{r.teams.map((t) => <div key={t.team}><strong>{t.team}</strong> {t.wins}-{t.losses} <Verdict v={t.won ? 'held' : 'busted'} /></div>)}</td>
+                <td className="wrap">{r.teams.map((t) => <div key={t.team}>{t.ended ?? '—'}</div>)}</td>
+                <td className="wrap">
+                  {r.teams.some((t) => t.won) ? <span className="note">Same team</span> : <><strong>{r.champion}</strong>{r.champRecord ? ` ${r.champRecord.wins}-${r.champRecord.losses}` : ''}</>}
+                  {r.notion ? <> · <a href={href.story(r.notion.story.id)}>Read the narrative</a></> : null}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </>
+  );
+}
+
+function FinalsUpsets() {
+  const rows = finalsUpsetRows();
+  return (
+    <div className="table-wrap">
+      <table className="stats notions">
+        <thead>
+          <tr><th scope="col">Season</th><th scope="col">Champion</th><th scope="col">Beat</th><th scope="col">Picked before the season</th><th scope="col">The narrative</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={r.season}>
+              <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
+              <td className="wrap"><strong>{r.winner.team}</strong> {r.winner.wins}-{r.winner.losses}<br /><span className="note">Won {r.series[3]}</span></td>
+              <td className="wrap">{r.loser.team} {r.loser.wins}-{r.loser.losses}</td>
+              <td className="wrap">{r.preseason.length ? r.preseason.map((t) => <div key={t.team}><CallCell t={t} /></div>) : <span className="note">No pick on record yet</span>}</td>
+              <td className="wrap">{r.notion ? <>{r.notion.expected} {r.notion.happened} <a href={href.story(r.notion.story.id)}>Read it</a></> : '—'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Turns({ direction }: { direction: 'up' | 'down' }) {
+  const rows = turnRows(direction);
+  const story = (r: TurnRow) => r.surprise
+    ? <>{r.surprise.expected ? <>{r.surprise.expected} </> : null}{r.surprise.happened}{r.surprise.story ? <> <a href={href.story(r.surprise.story)}>Read it</a></> : null}</>
+    : r.notion ? <>{r.notion.expected} {r.notion.happened} <a href={href.story(r.notion.story.id)}>Read it</a></> : '—';
+  return (
+    <div className="table-wrap">
+      <table className="stats notions">
+        <thead>
+          <tr><th scope="col">Season</th><th scope="col">Team</th><th scope="col" className="num">Year before</th><th scope="col" className="num">That year</th><th scope="col" className="num">Wins</th><th scope="col">How it ended</th><th scope="col">Expected vs. what happened</th></tr>
+        </thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr key={`${r.season}-${r.now.team}`}>
+              <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
+              <td><strong>{r.now.team}</strong></td>
+              <td className="num">{r.before.wins}-{r.before.losses}</td>
+              <td className="num">{r.now.wins}-{r.now.losses}</td>
+              <td className="num">{r.change > 0 ? `+${r.change}` : r.change}</td>
+              <td className="wrap">{r.ended ?? '—'}</td>
+              <td className="wrap">{story(r)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 export function GuidePage({ id }: { id: string }) {

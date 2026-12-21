@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { canonicalUrl, indexable, pageMeta, robotsTxt, seasonDescription, sitemapKeys, sitemapXml, unlistedKeys } from './pages';
-import { GUIDES, biggestUpsets, failedFavoriteRows, finalsRows, mvpFavoriteRows, mvpRows, numberOneRows, titleMissRows, draftOutcomeRows } from './guides';
+import { GUIDES, biggestUpsets, failedFavoriteRows, finalsRows, mvpFavoriteRows, mvpRows, numberOneRows, titleMissRows, draftOutcomeRows, bestRecordRows, finalsUpsetRows, turnRows } from './guides';
 import { answerFor } from './answers';
 import { parse } from './router';
 
@@ -82,6 +82,18 @@ describe('question pages added 2026-12-11', () => {
     expect(draftOutcomeRows('steal').length).toBeGreaterThan(20);
     for (const id of ['nba-draft-busts-by-year', 'nba-draft-steals-by-year', 'nba-mvp-favorites-every-year', 'number-one-nba-draft-picks-every-year', 'nba-champions-nobody-expected', 'nba-title-favorites-who-failed']) {
       expect(answerFor({ page: 'guide', id })?.answer.length).toBeGreaterThan(100);
+    }
+  });
+});
+
+describe('question pages added 2026-12-21', () => {
+  it('each list has rows and a narrative answer box', () => {
+    expect(bestRecordRows().length).toBeGreaterThan(70);
+    expect(finalsUpsetRows().every((u) => u.series[0] === 'Finals' && u.winner.pct < u.loser.pct)).toBe(true);
+    expect(turnRows('up').every((t) => t.change > 0)).toBe(true);
+    expect(turnRows('down').every((t) => t.change < 0)).toBe(true);
+    for (const id of ['nba-best-record-no-championship', 'biggest-nba-finals-upsets', 'biggest-nba-turnarounds', 'biggest-nba-collapses']) {
+      expect(answerFor({ page: 'guide', id })?.answer.length).toBeGreaterThan(150);
     }
   });
 });

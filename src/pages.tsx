@@ -902,8 +902,8 @@ export function SeasonPage({ start }: { start: number }) {
 const SECTION_QUESTIONS: Partial<Record<Category, GuideId[]>> = {
   'mvp-race': ['nba-mvp-favorites-every-year', 'nba-mvp-debates'],
   'draft-drama': ['number-one-nba-draft-picks-every-year', 'nba-draft-busts-by-year', 'nba-draft-steals-by-year'],
-  contenders: ['nba-finals-favorites-every-year', 'nba-champions-nobody-expected', 'nba-title-favorites-who-failed'],
-  surprises: ['nba-playoff-upsets', 'wrong-nba-predictions'],
+  contenders: ['nba-finals-favorites-every-year', 'nba-champions-nobody-expected', 'nba-title-favorites-who-failed', 'nba-best-record-no-championship'],
+  surprises: ['nba-playoff-upsets', 'biggest-nba-finals-upsets', 'biggest-nba-turnarounds', 'biggest-nba-collapses', 'wrong-nba-predictions'],
 };
 
 function SectionQuestions({ category }: { category: Category }) {
