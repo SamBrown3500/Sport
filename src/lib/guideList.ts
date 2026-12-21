@@ -15,7 +15,11 @@ export type GuideId =
   | 'nba-champions-nobody-expected'
   | 'nba-title-favorites-who-failed'
   | 'nba-draft-busts-by-year'
-  | 'nba-draft-steals-by-year';
+  | 'nba-draft-steals-by-year'
+  | 'nba-best-record-no-championship'
+  | 'biggest-nba-finals-upsets'
+  | 'biggest-nba-turnarounds'
+  | 'biggest-nba-collapses';
 
 export interface Guide {
   id: GuideId;
@@ -98,6 +102,30 @@ export const GUIDES: Guide[] = [
     question: 'The biggest NBA draft steals, year by year',
     title: 'Biggest NBA Draft Steals by Year: Late Picks Nobody Expected to Be Stars',
     description: 'Every NBA draft steal on the site, from 1948 to today: how little was expected of each pick on draft night, and the career he had instead.',
+  },
+  {
+    id: 'nba-best-record-no-championship',
+    question: 'Which NBA teams had the best record but didn\'t win the title?',
+    title: 'Best Record in the NBA but No Championship: Every Season',
+    description: 'Every NBA season since 1946: the team with the best regular-season record, the favorite by the standings, against who actually won the title and how the top team went out.',
+  },
+  {
+    id: 'biggest-nba-finals-upsets',
+    question: 'What were the biggest upsets in NBA Finals history?',
+    title: 'Biggest NBA Finals Upsets: Underdogs Who Won the Title',
+    description: 'Every NBA Finals won by the team with the worse regular-season record, biggest gap first: who was expected to win, and what happened instead.',
+  },
+  {
+    id: 'biggest-nba-turnarounds',
+    question: 'What are the biggest one-season turnarounds in NBA history?',
+    title: 'Biggest NBA Turnarounds: Teams That Went From Bad to Great in One Season',
+    description: 'The biggest jumps in wins from one NBA season to the next: what was expected of each team after its bad year, and the season it had instead.',
+  },
+  {
+    id: 'biggest-nba-collapses',
+    question: 'What are the biggest one-season collapses in NBA history?',
+    title: 'Biggest NBA Collapses: Good Teams That Fell Apart the Next Season',
+    description: 'The biggest drops in wins from one NBA season to the next: what was expected of each team after its good year, and what went wrong.',
   },
 ];
 

@@ -3,7 +3,8 @@ import { draftClasses, type DraftPick } from '../data/draftClasses';
 import { bbSeason, records } from './bbref';
 import { currentSeason, seasonLabel } from './seasons';
 import type { Route } from './router';
-import { failedFavoriteRows, finalsRows, mvpFavoriteRecord, mvpFavoriteRows, numberOneRecord, numberOneRows, titleMissRows, draftOutcomeRows } from './guides';
+import { failedFavoriteRows, finalsRows, mvpFavoriteRecord, mvpFavoriteRows, numberOneRecord, numberOneRows, titleMissRows, draftOutcomeRows,
+  bestRecordRecord, bestRecordRows, finalsUpsetRows, turnRows, type TurnRow } from './guides';
 import { finalsCallRecord } from './finalsCalls';
 import { storiesInSeason } from './db';
 import { headline, notionsIn, type StoryNotion } from './notions';
@@ -230,6 +231,70 @@ function draftOutcomeAnswer(turned: 'bust' | 'steal'): SearchAnswer {
   };
 }
 
+/** "Best record, no title": the latest best team that missed, told as expected vs. what happened, then how often it happens. */
+function bestRecordAnswer(): SearchAnswer {
+  const rec = bestRecordRecord();
+  const r = bestRecordRows().find((x) => !x.teams.some((t) => t.won));
+  const parts: string[] = [];
+  if (r) {
+    const t = r.teams[0];
+    parts.push(`In ${seasonLabel(r.season)}, the ${t.team} went ${t.wins}-${t.losses}, the best record in the league, which made them the favorite by the standings.${t.ended ? ` Instead they ${lower(t.ended)}.` : ''} The ${r.champion} won the title.`);
+    if (r.notion) parts.push(notionText(r.notion));
+  }
+  parts.push(`The best regular-season team has won the championship in only ${rec.won} of ${rec.seasons} seasons.`);
+  parts.push('Below is every season: the best record, how that team went out, and who won instead.');
+  return {
+    question: 'Which NBA teams had the best record but didn\'t win the title?',
+    answer: parts.join(' '),
+    links: [['Who was favored every Finals', 'nba-finals-favorites-every-year'], ['Biggest Finals upsets', 'biggest-nba-finals-upsets'], ['Title favorites who failed', 'nba-title-favorites-who-failed']],
+  };
+}
+
+/** "Biggest Finals upsets": the biggest one, with its narrative, then the count. */
+function finalsUpsetAnswer(): SearchAnswer {
+  const rows = finalsUpsetRows();
+  const r = rows.find((x) => x.notion) ?? rows[0];
+  const parts: string[] = [];
+  if (r) {
+    parts.push(`In the ${seasonLabel(r.season)} Finals, the ${r.loser.team} had gone ${r.loser.wins}-${r.loser.losses}, by far the better record, and the ${r.winner.team} (${r.winner.wins}-${r.winner.losses}) beat them ${r.series[3]}.`);
+    if (r.notion) parts.push(notionText(r.notion));
+  }
+  parts.push(`It is one of ${rows.length} Finals won by the team with the worse regular-season record.`);
+  parts.push('Below is every one, biggest gap in record first, with who was picked before the season.');
+  return {
+    question: 'What were the biggest upsets in NBA Finals history?',
+    answer: parts.join(' '),
+    links: [['Biggest playoff upsets, every round', 'nba-playoff-upsets'], ['Champions nobody expected', 'nba-champions-nobody-expected'], ['Best record, no title', 'nba-best-record-no-championship']],
+  };
+}
+
+const turnNarrative = (r: TurnRow) =>
+  r.surprise ? [r.surprise.expected, r.surprise.happened].filter(Boolean).join(' ') : r.notion ? notionText(r.notion) : '';
+
+/** Biggest turnarounds or collapses: the biggest one with a narrative on file, then what the list is. */
+function turnAnswer(direction: 'up' | 'down'): SearchAnswer {
+  const rows = turnRows(direction);
+  const r = rows.find((x) => turnNarrative(x)) ?? rows[0];
+  const parts: string[] = [];
+  if (r) {
+    parts.push(`The ${seasonLabel(r.season)} ${r.now.team} were coming off a ${r.before.wins}-${r.before.losses} season, and went ${r.now.wins}-${r.now.losses}.`);
+    const story = turnNarrative(r);
+    if (story) parts.push(story);
+  }
+  const top = rows[0];
+  if (top && top !== r) parts.push(`The biggest swing on record: the ${seasonLabel(top.season)} ${top.now.team}, from ${top.before.wins}-${top.before.losses} to ${top.now.wins}-${top.now.losses}.`);
+  parts.push(direction === 'up'
+    ? `Below are the ${rows.length} biggest jumps in wins from one season to the next, with what was expected and how each season ended.`
+    : `Below are the ${rows.length} biggest drops in wins from one season to the next, with what was expected and what went wrong.`);
+  return {
+    question: direction === 'up' ? 'What are the biggest one-season turnarounds in NBA history?' : 'What are the biggest one-season collapses in NBA history?',
+    answer: parts.join(' '),
+    links: direction === 'up'
+      ? [['Biggest collapses', 'biggest-nba-collapses'], ['Champions nobody expected', 'nba-champions-nobody-expected'], ['Every surprise season', 'category-surprises']]
+      : [['Biggest turnarounds', 'biggest-nba-turnarounds'], ['Title favorites who failed', 'nba-title-favorites-who-failed'], ['Every surprise season', 'category-surprises']],
+  };
+}
+
 /** The answer box for a page, if it has one. */
 export function answerFor(route: Route): SearchAnswer | undefined {
   const key = answerKey(route);
@@ -242,6 +307,10 @@ export function answerFor(route: Route): SearchAnswer | undefined {
     case 'nba-title-favorites-who-failed': return failedFavoritesAnswer();
     case 'nba-draft-busts-by-year': return draftOutcomeAnswer('bust');
     case 'nba-draft-steals-by-year': return draftOutcomeAnswer('steal');
+    case 'nba-best-record-no-championship': return bestRecordAnswer();
+    case 'biggest-nba-finals-upsets': return finalsUpsetAnswer();
+    case 'biggest-nba-turnarounds': return turnAnswer('up');
+    case 'biggest-nba-collapses': return turnAnswer('down');
   }
   switch (route.page) {
     case 'season': return seasonAnswer(route.start);

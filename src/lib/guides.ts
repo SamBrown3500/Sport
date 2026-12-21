@@ -1,13 +1,16 @@
 import type { Story } from '../data/types';
 import type { Vote } from '../data/bbref';
-import { bbSeason, upsets, type Upset } from './bbref';
+import { bbSeason, records, upsets, type TeamRecord, type Upset } from './bbref';
+import { endedFor } from './contenders';
+import { franchises, nameMatches } from '../data/franchises';
+import { surprises, type SurpriseNote } from '../data/surprises';
 import { nbaStories, storiesInCategory, storiesInSeason } from './db';
 import { notionsIn, type StoryNotion } from './notions';
 import { FIRST_MVP_SEASON, FIRST_SEASON, currentSeason, seasonOf } from './seasons';
 import { mvpRows as candidateRows, type MvpRow as CandidateRow } from './mvpList';
 import { draftRows, type DraftRow } from './draftList';
 import { draftClasses, type DraftPick } from '../data/draftClasses';
-import { finalsBlock, type CallTeam } from './finalsCalls';
+import { finalsBlock, finalsOf, type CallTeam } from './finalsCalls';
 
 
 /*
@@ -221,4 +224,93 @@ export function draftOutcomeRows(turned: 'bust' | 'steal'): DraftOutcomeRow[] {
       .sort((a, b) => (a.pick ?? 99) - (b.pick ?? 99))
       .map((note) => ({ year, note, best: best && best[2] !== note.player ? best : undefined }));
   });
+}
+
+/* ── Best record without the title ───────────────────────────────── */
+
+export interface BestRecordTeam extends TeamRecord { ended?: string; won: boolean }
+export interface BestRecordRow {
+  season: number;
+  /** The team (or teams, when tied) with the best regular-season record. */
+  teams: BestRecordTeam[];
+  champion: string;
+  champRecord?: TeamRecord;
+  /** The season's title narrative, if there is one. */
+  notion?: StoryNotion;
+}
+
+/** One row per finished season: the best regular-season record against who won the title, newest first. */
+export function bestRecordRows(): BestRecordRow[] {
+  const notions = new Map(finalsRows().map((r) => [r.season, r.notion]));
+  const rows: BestRecordRow[] = [];
+  for (const season of seasonsNewestFirst()) {
+    const finals = finalsOf(season);
+    if (!finals) continue;
+    const rec = records(season);
+    const played = [...rec.values()].filter((r) => r.wins + r.losses > 0);
+    if (!played.length) continue;
+    const top = Math.max(...played.map((r) => r.pct));
+    const teams = played.filter((r) => r.pct === top).map((r) => ({ ...r, ended: endedFor(season, r.team).ended, won: r.team === finals[0] }));
+    rows.push({ season, teams, champion: finals[0], champRecord: rec.get(finals[0]), notion: notions.get(season) });
+  }
+  return rows;
+}
+
+export function bestRecordRecord() {
+  const rows = bestRecordRows();
+  return { seasons: rows.length, won: rows.filter((r) => r.teams.some((t) => t.won)).length };
+}
+
+/* ── Finals upsets ────────────────────────────────────────────────── */
+
+export interface FinalsUpsetRow extends UpsetRow { preseason: CallTeam[]; notion?: StoryNotion }
+
+/** Finals won by the team with the worse regular-season record, biggest gap first. */
+export function finalsUpsetRows(): FinalsUpsetRow[] {
+  const notions = new Map(finalsRows().map((r) => [r.season, r.notion]));
+  return biggestUpsets(Infinity).filter((u) => u.series[0] === 'Finals')
+    .map((u) => ({ ...u, preseason: finalsBlock(u.season)?.preseason ?? [], notion: notions.get(u.season) }));
+}
+
+/* ── Biggest one-season turnarounds and collapses ─────────────────── */
+
+export interface TurnRow {
+  season: number;
+  now: TeamRecord;
+  before: TeamRecord;
+  /** Change in wins from the season before, scaled to this season's schedule. */
+  change: number;
+  ended?: string;
+  /** The season's Surprises bullet about this team, if there is one. */
+  surprise?: SurpriseNote;
+  /** Otherwise a preconceived notion from one of the team's stories that season. */
+  notion?: StoryNotion;
+}
+
+const nickname = (team: string) => (/Trail Blazers$/.test(team) ? 'Blazers' : team.split(' ').slice(-1)[0]);
+
+/**
+ * Every team's change in wins from one season to the next (same name both
+ * seasons, so moved or renamed teams are left out), biggest jump or drop first.
+ */
+export function turnRows(direction: 'up' | 'down', limit = 30): TurnRow[] {
+  const rows: TurnRow[] = [];
+  for (const season of seasonsNewestFirst()) {
+    const now = records(season);
+    const before = records(season - 1);
+    for (const r of now.values()) {
+      const b = before.get(r.team);
+      if (!b || !(r.wins + r.losses) || !(b.wins + b.losses)) continue;
+      const change = Math.round((r.pct - b.pct) * (r.wins + r.losses));
+      if (direction === 'up' ? change <= 0 : change >= 0) continue;
+      const nick = nickname(r.team);
+      const kinds = direction === 'up' ? ['breakout', 'shock'] : ['collapse', 'shock'];
+      const surprise = surprises[season]?.find((n) => kinds.includes(n.kind) && n.title.includes(nick));
+      const id = Object.keys(franchises).find((f) => nameMatches(franchises[f], r.team, season));
+      const notion = surprise || !id ? undefined
+        : notionsIn(storiesInSeason(season).filter((s) => s.teams[0] === id && !s.categories?.includes('mvp-race') && s.categories?.some((c) => c === 'surprises' || c === 'contenders')))[0];
+      rows.push({ season, now: r, before: b, change, ended: endedFor(season, r.team).ended, surprise, notion });
+    }
+  }
+  return rows.sort((a, b) => (direction === 'up' ? b.change - a.change : a.change - b.change) || b.season - a.season).slice(0, limit);
 }
