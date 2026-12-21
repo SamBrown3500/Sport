@@ -16,9 +16,9 @@ describe('sourcing levels', () => {
     const c = coverage();
     // 2026-12-12 baseline. New narratives must come with a real source; when
     // a period source replaces an AI-written one, lower the number.
-    expect(c.byLevel.ai).toBeLessThanOrEqual(104);
+    expect(c.byLevel.ai).toBeLessThanOrEqual(95);
     expect(c.byLevel.none).toBeLessThanOrEqual(21);
-    expect(c.unsourcedNotions).toBeLessThanOrEqual(176);
+    expect(c.unsourcedNotions).toBeLessThanOrEqual(173);
   });
 
   it('puts pages Google shows first, and skips narratives that are fully sourced', () => {
