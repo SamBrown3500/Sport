@@ -18,7 +18,7 @@ body{width:1000px;height:1500px;background:#1b1f24;color:#f3f5f7;font-family:Arc
 .eyebrow{font:800 30px/1 Archivo;letter-spacing:.1em;text-transform:uppercase;color:#1b1f24;background:#ffcc33;align-self:flex-start;padding:14px 20px}
 h1{font:800 116px/1.03 'Source Serif 4',Georgia,serif;letter-spacing:-.025em;text-wrap:balance}
 .chips{display:flex;gap:24px}
-.chip{flex:1;border:4px solid #f3f5f7;padding:26px 0;text-align:center;font:800 46px/1 Archivo;letter-spacing:.02em}
+.chip{flex:1;border:4px solid #f3f5f7;padding:26px 0;text-align:center;font:800 42px/1 Archivo;letter-spacing:.01em}
 .chip b{display:block;font:700 22px/1 Archivo;letter-spacing:.1em;color:#9aa3ad;margin-bottom:12px;text-transform:uppercase}
 .tease{font:italic 400 42px/1.3 'Source Serif 4',Georgia,serif;color:#c9d0d7;border-left:8px solid #ffcc33;padding-left:26px}
 .foot{background:#ffcc33;color:#1b1f24;padding:34px 64px 38px;display:flex;justify-content:space-between;align-items:center}
@@ -31,7 +31,7 @@ const page = (a) => `<!doctype html><html><head><meta charset="utf-8"><style>${c
 <div class="main">
 <div class="eyebrow">${esc(a.eyebrow)}</div>
 <h1 id="h">${esc(a.question)}</h1>
-${a.chips.length ? `<div class="chips">${a.chips.map((c, i) => `<div class="chip"><b>Option ${'AB'[i]}</b>${esc(c)}</div>`).join('')}</div>` : ''}
+${a.chips.length ? `<div class="chips">${a.chips.map((c, i) => `<div class="chip"><b>Option ${'ABC'[i]}</b>${esc(c)}</div>`).join('')}</div>` : ''}
 <div class="tease">${esc(a.tease)}</div>
 </div>
 <div class="foot"><div><div class="read">See what experts said then</div><div class="url">hindsighthoops.com</div></div><div class="arrow">&rarr;</div></div>
@@ -47,7 +47,7 @@ for (const a of ads) {
     while (main.scrollHeight > main.clientHeight + 1 && n++ < 30) { hs -= 3; h.style.fontSize = hs + 'px'; }
     return hs;
   });
-  await pg.screenshot({ path: `${out}/${a.slug}-B-question.png` });
+  await pg.screenshot({ path: `${out}/${a.slug}.png` });
   console.log(a.slug, 'headline px', fit);
 }
 await browser.close();

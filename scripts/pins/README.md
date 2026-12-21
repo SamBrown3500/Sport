@@ -15,3 +15,7 @@ They are served at `https://hindsighthoops.com/pins/<slug>.png`, which is the Me
     node scripts/pins/ads/render-ads.mjs scripts/pins/ads/ads.json <outdir>
 
 Ads are uploaded by hand in Pinterest Ads Manager, so these images don't need to be on the site.
+
+Free organic "question" pins are the same cards, hosted at `public/pins/q/<slug>.png` (hindsighthoops.com/pins/q/...) so Pinterest's bulk upload CSV can fetch them:
+
+    node scripts/pins/ads/render-ads.mjs scripts/pins/ads/ads.json public/pins/q
