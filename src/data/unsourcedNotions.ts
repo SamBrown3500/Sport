@@ -90,7 +90,6 @@ export const unsourcedNotions: ReadonlySet<string> = new Set([
   'knicks-fire-thibodeau-2025',
   'knicks-force-game-7-from-0-3-1951',
   'knicks-heyman-warriors-thurmond-1963',
-  'knicks-lose-1951-finals',
   'knicks-rebuild-after-melo',
   'knicks-take-barnes-then-reed-1964',
   'knicks-win-first-coin-flip-1966',

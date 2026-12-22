@@ -51,7 +51,7 @@ export const notions: Record<string, Notion> = {
   "royals-tie-lakers-then-swept-1950": ["Rochester, tied for the Central's best record at 51-17, would make a deep playoff run.", "It didn't: the Royals lost the tiebreaker for first and were swept in round one by 40-28 Fort Wayne.", 'busted'],
   "lakers-beat-syracuse-1950-finals": ["Syracuse, with the new NBA's best record at 51-13 and home court, would win the Finals.", "It didn't: Minneapolis won Game 1 on a buzzer-beater and took the series in six behind George Mikan.", 'busted'],
   "celtics-take-share-over-cousy-1950": ["Chuck Share, Boston's first pick, would be a better choice than Bob Cousy.", "Wrong: Cousy ended up in Boston anyway and won six titles.", 'busted'],
-  "knicks-lose-1951-finals": ["The Knicks, a 36-30 third-place team in a city that belonged to baseball and hockey, would not threaten for a title.", "Half wrong: they reached the Finals and took Rochester to a seventh game, then lost.", 'mixed'],
+  "knicks-lose-1951-finals": ["Down 3-0, the Knicks were counted out.", "They forced a Game 7, then lost it.", 'mixed'],
   "royals-win-1951-title": ["Minneapolis, winner of two straight titles, would make it three.", "It didn't: Rochester beat the Lakers in the division finals and held off the Knicks in Game 7 for its only title.", 'busted'],
   "knicks-force-game-7-from-0-3-1951": ["Second-place Boston would beat third-place New York, and Rochester, up 3-0, would close out the Finals.", "Half right: the Knicks beat Boston and became the first team to force a Game 7 from 0-3, then lost it.", 'mixed'],
   "melchiorre-first-pick-never-plays-1951": ["Bradley star Gene Melchiorre would be worth the first overall pick.", "He wasn't: he never played in the NBA because of the point-shaving scandal, and the class produced no Hall of Famers.", 'busted'],
@@ -714,4 +714,6 @@ export const notions: Record<string, Notion> = {
   "money-buy-lakers-title-1982": ["The free-spending Lakers would win the Pacific, though whether money could buy a title was in doubt.", "It did, and more: after a rough start they won the title over Philadelphia.", 'held'],
   "kings-trade-cousins-2017": ["Critics said Sacramento got far too little and would be worse for it.", "It was: the Kings went 27-55 the next season, and the drought went on.", 'held'],
   "arenas-gun-suspension": ["Stern warned of a substantial suspension \"and perhaps worse.\"", "Arenas missed the rest of the season, and Washington traded him within a year.", 'held'],
+  "jazz-trade-for-pistol-pete": ["Trading Maravich would land Atlanta David Thompson.", "The Hawks drafted him first in 1975, but he signed with Denver of the ABA.", 'busted'],
+  "nuggets-aba-peak": ["After a split in Denver, the Nets held the upper hand in the last ABA Finals.", "They did: the Nets won the series 4-2.", 'held'],
 };
