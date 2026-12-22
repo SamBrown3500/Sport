@@ -9,7 +9,6 @@
  * new ids: new notions must come from a source.
  */
 export const unsourcedNotions: ReadonlySet<string> = new Set([
-  'anthony-davis-trade-request',
   'barkley-mvp-1993',
   'benson-first-sikma-eighth-1977',
   'bird-first-mvp-1984',
@@ -43,7 +42,6 @@ export const unsourcedNotions: ReadonlySet<string> = new Set([
   'cousy-mvp-1957',
   'cowens-mvp-1973',
   'dirk-knee-2003-wcf',
-  'draymond-punches-poole',
   'drexler-blazers-two-finals',
   'duncan-repeats-over-garnett-2003',
   'expansion-bulls-make-playoffs-1967',
@@ -119,7 +117,6 @@ export const unsourcedNotions: ReadonlySet<string> = new Set([
   'magic-oblique-injuries-2025',
   'magic-over-barkley-mvp-1990',
   'magic-second-mvp-1989',
-  'magic-trade-dwight-howard-2012',
   'magic-wants-out-westhead-fired-1981',
   'mcadoo-mvp-1975',
   'melchiorre-first-pick-never-plays-1951',
@@ -142,7 +139,6 @@ export const unsourcedNotions: ReadonlySet<string> = new Set([
   'raptors-2025-26-rise',
   'raptors-get-vince-carter',
   'raptors-lowry-derozan-59-wins',
-  'raptors-win-2019-title',
   'ray-allen-leaves-for-heat',
   'reed-triple-mvp-1970',
   'robinson-mvp-then-hakeem-1995',
