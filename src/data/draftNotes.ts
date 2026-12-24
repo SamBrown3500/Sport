@@ -363,7 +363,7 @@ export const draftNotes: Partial<Record<number, DraftNote[]>> = {
     { player: "Karl-Anthony Towns", billed: 'favored', expected: `The No. 1 pick, though GMs narrowly picked Jahlil Okafor over him for Rookie of the Year.`, happened: `Won Rookie of the Year with all 130 first-place votes.`, turned: 'lived-up', story: 'gm-survey-2015-roy' },
     { player: "Jahlil Okafor", billed: 'favored', expected: `The GMs' Rookie of the Year pick at 44.8%.`, happened: `Taken third, he finished well behind Porziņģis in the class.`, turned: 'bust', story: 'gm-survey-2015-roy' },
     { player: "Kristaps Porziņģis", billed: 'doubted', expected: `Knicks fans booed "loud and long," and Phil Jackson himself called him a great risk.`, happened: `Second for Rookie of the Year and fourth in the class in win shares, well ahead of picks two and three.`, turned: 'steal', story: 'knicks-fans-boo-porzingis-2015' },
-    { player: "Devin Booker", billed: 'modest', expected: `Taken 13th by Phoenix.`, happened: `Became the franchise's centerpiece.`, turned: 'steal', story: 'suns-draft-booker-2015' },
+    { player: "Devin Booker", billed: 'modest', expected: `Taken 13th as a shooter who might earn rotation minutes.`, happened: `Became the franchise's centerpiece.`, turned: 'steal', story: 'suns-draft-booker-2015' },
   ],
   2016: [
     { player: "Ben Simmons", billed: 'consensus', expected: `The top of a "two-player draft," with pressure to justify The Process, despite struggles at LSU.`, happened: `A foot injury cost him his first season; he was Rookie of the Year the next.`, turned: 'fell-short', story: 'two-player-draft-2016' },
@@ -378,7 +378,7 @@ export const draftNotes: Partial<Record<number, DraftNote[]>> = {
     { player: "Jayson Tatum", billed: 'favored', expected: `Boston settled for him at three and got a B for the trade-down.`, happened: `The second-most win shares in the class.`, turned: 'steal', story: 'sixers-trade-up-for-fultz-2017' },
     { player: "De'Aaron Fox", billed: 'favored', expected: `Taken fifth by Sacramento.`, happened: `Became the Kings' cornerstone.`, turned: 'lived-up', story: 'kings-draft-fox-and-bagley' },
     { player: "Lauri Markkanen", billed: 'favored', expected: `The No. 7 pick Chicago got in the Jimmy Butler trade.`, happened: `Chicago went 27-55 and 22-60 the next two seasons.`, turned: 'lived-up', story: 'bulls-trade-butler-for-lavine' },
-    { player: "Donovan Mitchell", billed: 'modest', expected: `Utah got the 13th pick from Denver for Trey Lyles.`, happened: `Averaged 20.5 as a rookie and finished second for Rookie of the Year.`, turned: 'steal', story: 'jazz-draft-donovan-mitchell' },
+    { player: "Donovan Mitchell", billed: 'modest', expected: `Utah traded up for him as a defense-first guard.`, happened: `Averaged 20.5 as a rookie and finished second for Rookie of the Year.`, turned: 'steal', story: 'jazz-draft-donovan-mitchell' },
     { player: "Bam Adebayo", billed: 'modest', expected: `Taken 14th after cursing out the Heat's brass in a workout.`, happened: `His switching became a big part of Miami's defense.`, turned: 'steal', story: 'heat-draft-bam' },
   ],
   2018: [
