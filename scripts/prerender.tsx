@@ -10,7 +10,7 @@
  * addresses with no file get 404.html, marked "not found" for search engines;
  * the app still opens there, so forum threads and empty days work for visitors.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { site } from '../src/site';
 
 // The app reads the address from `location`; give it the live site's.
@@ -31,6 +31,15 @@ if (!template.includes('<div id="root"></div>')) throw new Error('dist/index.htm
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const origin = `https://${site.domain}`;
 
+// Outside the browser build, an imported photo is its source path (/src/assets/decades/1940.jpg);
+// point it at the built file (/assets/1940-<hash>.jpg) so the photo shows before the script loads.
+const built = readdirSync(new URL('assets/', dist));
+const realAssets = (html: string) => html.replace(/\/src\/assets\/[\w/-]*?([\w-]+)\.(\w+)/g, (path, name, ext) => {
+  const file = built.find((f) => f.startsWith(`${name}-`) && f.endsWith(`.${ext}`));
+  if (!file) throw new Error(`no built file for ${path}`);
+  return `/assets/${file}`;
+});
+
 // 404.html answers every address with no file of its own (wrangler.jsonc).
 const keys = [...sitemapKeys(), ...unlistedKeys(), '404'];
 for (const key of keys) {
@@ -47,7 +56,7 @@ for (const key of keys) {
   // What the page is about, for search engines and AI assistants (indexed pages only).
   const ld = canonical && structuredData(route, key, origin);
   const jsonLd = ld ? `    <script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>\n` : '';
-  const body = renderToString(createElement(App));
+  const body = realAssets(renderToString(createElement(App)));
   const html = template
     .replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
     .replace(/(<meta name="description" content=")[^"]*/, `$1${description}`)

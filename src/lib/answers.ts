@@ -1,4 +1,5 @@
 import { searchAnswers, type SearchAnswer } from '../data/searchAnswers';
+import { draftNotes } from '../data/draftNotes';
 import { draftClasses, type DraftPick } from '../data/draftClasses';
 import { bbSeason, records } from './bbref';
 import { currentSeason, seasonLabel } from './seasons';
@@ -63,6 +64,7 @@ export function seasonResult(start: number) {
 }
 
 
+const plainName = (name: string) => name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 const lastName = (name: string) => name.split(' ').slice(-1)[0];
 const mentions = (text: string, name: string) => text.includes(lastName(name));
 const notionText = (n: StoryNotion) => `${n.expected} ${n.happened}`;
@@ -78,11 +80,14 @@ function draftAnswer(year: number): SearchAnswer | undefined {
   const { first } = draftHeadline(year);
   const list = notionsIn(storiesInSeason(year).filter((s) => s.categories?.includes('draft-drama') && !/^gm-survey-/.test(s.id)));
   if (!first || !list.length) return undefined;
-  const n = list.find((x) => mentions(notionText(x), first[2])) ?? list[0];
-  const text = notionText(n);
+  // Say who went first, then his story: the notion that is about him, else his draft-night note, else the draft's own notion.
+  const about = list.find((x) => mentions(x.expected.slice(0, 80), first[2]));
+  const note = about ? undefined : draftNotes[year]?.find((d) => plainName(d.player) === plainName(first[2]));
+  const n = about ?? list.find((x) => x.story.id === note?.story) ?? list[0];
+  const text = note ? `${note.expected} ${note.happened}` : notionText(n);
   return {
     question: `Who went No. 1 in the ${year} NBA draft, and how did it turn out?`,
-    answer: mentions(text, first[2]) ? text : `${text} The ${teamName(first[1], year)} took ${first[2]} with the first pick.`,
+    answer: `The ${teamName(first[1], year)} took ${first[2]} first. ${text}`,
     links: [[headline(n.story), `story-${n.story.id}`], [`${seasonLabel(year)} NBA season`, `nba-season-${year}`], ['Every No. 1 pick', 'number-one-nba-draft-picks-every-year']],
   };
 }
