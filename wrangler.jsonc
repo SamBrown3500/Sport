@@ -1,8 +1,9 @@
 // Cloudflare settings for the live site, deployed from main. No "name" here: the
 // Worker's name comes from the Cloudflare dashboard and its deploy command, and
 // Cloudflare stops the build if the two differ.
-// "single-page-application" serves index.html for every page address, such as
-// /story-the-decision, so each page has its own link that search engines can index.
+// Every page has its own ready-made file (scripts/prerender.tsx). "404-page" answers
+// any other address with 404.html, so search engines skip it instead of seeing another
+// copy of the home page; the app still runs there, so forum threads open as before.
 // worker/index.ts runs only for /api/ addresses (the email newsletter list) and
 // hands anything else to the site's files.
 // SUBSCRIBERS has no id on purpose: Cloudflare creates the storage on the first
@@ -13,7 +14,7 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    "not_found_handling": "single-page-application",
+    "not_found_handling": "404-page",
     "run_worker_first": ["/api/*"]
   },
   "kv_namespaces": [{ "binding": "SUBSCRIBERS" }],

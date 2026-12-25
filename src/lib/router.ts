@@ -52,7 +52,8 @@ export type Route =
   | { page: 'guides' }
   | { page: 'guide'; id: string }
   | { page: 'about' }
-  | { page: 'newsletter' };
+  | { page: 'newsletter' }
+  | { page: 'notfound' };
 
 export function parse(hash: string): Route {
   const h = hash.replace(/^#/, '');
@@ -94,6 +95,17 @@ export function parse(hash: string): Route {
   if (h === 'players') return { page: 'players' };
   if (h === 'teams') return { page: 'teams' };
   return { page: 'home' };
+}
+
+/**
+ * The page at an address on the live site: like `parse`, except that an
+ * address that opens nothing is a "not found" page instead of the home page,
+ * so Google doesn't see hundreds of copies of the home page.
+ */
+export function routeAt(key: string): Route {
+  const clean = key.replace(/\/$/, '');
+  const route = parse(clean);
+  return route.page === 'home' && clean && clean !== 'index.html' ? { page: 'notfound' } : route;
 }
 
 const p2 = (n: number) => String(n).padStart(2, '0');
@@ -156,6 +168,8 @@ function currentKey(): string {
   return keyOf(location.pathname);
 }
 
+const currentRoute = (): Route => (usePaths ? routeAt(currentKey()) : parse(currentKey()));
+
 const NAV = 'hh:navigate';
 
 /** Go to a page made by `href`, from code (links navigate on their own). */
@@ -177,10 +191,10 @@ function onClick(e: MouseEvent) {
 }
 
 export function useRoute(): Route {
-  const [route, setRoute] = useState(() => parse(currentKey()));
+  const [route, setRoute] = useState(currentRoute);
   useEffect(() => {
     const on = () => {
-      setRoute(parse(currentKey()));
+      setRoute(currentRoute());
       window.scrollTo(0, 0);
     };
     const events = usePaths ? ['popstate', NAV] : ['hashchange'];

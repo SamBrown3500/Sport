@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { canonicalUrl, indexable, pageMeta, robotsTxt, seasonDescription, sitemapKeys, sitemapXml, unlistedKeys } from './pages';
 import { GUIDES, biggestUpsets, failedFavoriteRows, finalsRows, mvpFavoriteRows, mvpRows, numberOneRows, titleMissRows, draftOutcomeRows, bestRecordRows, finalsUpsetRows, turnRows } from './guides';
 import { answerFor } from './answers';
-import { parse } from './router';
+import { parse, routeAt } from './router';
 
 describe('sitemap', () => {
   const keys = sitemapKeys();
@@ -38,6 +38,23 @@ describe('sitemap', () => {
   it('points unknown addresses at the home page and leaves missing pages out', () => {
     expect(canonicalUrl(parse('no-such-page'), 'no-such-page', 'https://example.com')).toBe('https://example.com/');
     expect(canonicalUrl(parse('story-no-such-story'), 'story-no-such-story')).toBeUndefined();
+  });
+
+  it('opens a not-found page, not the home page, at unknown live addresses', () => {
+    expect(routeAt('no-such-page')).toEqual({ page: 'notfound' });
+    expect(indexable(routeAt('no-such-page'))).toBe(false);
+    expect(routeAt('')).toEqual({ page: 'home' });
+    expect(routeAt('about/')).toEqual({ page: 'about' });
+  });
+
+  it('gives every listed page its own description', () => {
+    const seen = new Map<string, string>();
+    for (const key of keys) {
+      const d = pageMeta(parse(key)).description;
+      expect(d, key).toBeTruthy();
+      expect(seen.get(d!), `${key} repeats a description`).toBeUndefined();
+      seen.set(d!, key);
+    }
   });
 
   it('writes valid sitemap and robots files', () => {

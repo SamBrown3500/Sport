@@ -114,7 +114,7 @@ export function Decade({ decade }: { decade: number }) {
             return a <= `${y}-12-31` && b >= `${y}-01-01`;
           }).length;
           return (
-            <a key={y} href={href.year(y)} className={n ? '' : 'is-quiet'}>
+            <a key={y} href={href.year(y)} rel={n ? undefined : 'nofollow'} className={n ? '' : 'is-quiet'}>
               <strong>{y}</strong>
               <span>{n ? `${n} ${n === 1 ? 'story' : 'stories'}` : '—'}</span>
             </a>
@@ -286,7 +286,7 @@ export function Month({ year, month }: { year: number; month: number }) {
             const d = i + 1;
             const here = onDay(d);
             return (
-              <a key={d} href={href.day(year, month, d)} role="gridcell" className={`cell ${here.length ? 'has' : ''}`}
+              <a key={d} href={href.day(year, month, d)} rel={here.length ? undefined : 'nofollow'} role="gridcell" className={`cell ${here.length ? 'has' : ''}`}
                 aria-label={`${MONTHS[month - 1]} ${d}${here.length ? `: ${here.map((s) => s.title).join('; ')}` : ''}`}>
                 <span className="num">{d}</span>
                 {here.map((s) => (
@@ -335,10 +335,10 @@ export function Day({ year, month, day }: { year: number; month: number; day: nu
         <Timeline stories={ongoing} empty="No long-running storylines were underway on this date." />
       </Section>
       <Section title={`${MONTHS[month - 1]} ${day} in other years`} count={otherYears.length}
-        aside={<a className="more" href={href.onThisDay(month, day)}>On this day →</a>}>
+        aside={<a className="more" rel="nofollow" href={href.onThisDay(month, day)}>On this day →</a>}>
         <Timeline stories={otherYears} empty="Nothing else on file for this date." />
       </Section>
-      <PrevNext prev={[formatDate(iso(...p)), href.day(...p)]} next={[formatDate(iso(...n)), href.day(...n)]} />
+      <PrevNext quiet prev={[formatDate(iso(...p)), href.day(...p)]} next={[formatDate(iso(...n)), href.day(...n)]} />
     </>
   );
 }
@@ -359,7 +359,7 @@ export function OnThisDay({ month, day }: { month?: number; day?: number }) {
         <p className="lede">Every year since {FIRST_YEAR}, oldest first.</p>
       </PageHead>
       <Timeline stories={list} empty="Nothing on file for this date yet." />
-      <PrevNext prev={[`${MONTHS[p[1] - 1]} ${p[2]}`, href.onThisDay(p[1], p[2])]}
+      <PrevNext quiet prev={[`${MONTHS[p[1] - 1]} ${p[2]}`, href.onThisDay(p[1], p[2])]}
         next={[`${MONTHS[n[1] - 1]} ${n[2]}`, href.onThisDay(n[1], n[2])]} />
     </>
   );
@@ -394,7 +394,7 @@ export function StoryPage({ id }: { id: string }) {
         )}
         {story.categories?.length ? (
           <div><dt>Season page</dt><dd>
-            {story.league === 'NBA' && <a className="chip chip-team" href={href.season(seasonOf(story))}>{seasonLabel(seasonOf(story))} NBA season</a>}
+            {story.league === 'NBA' && seasonOf(story) >= FIRST_SEASON && <a className="chip chip-team" href={href.season(seasonOf(story))}>{seasonLabel(seasonOf(story))} NBA season</a>}
             {story.categories.includes('draft-drama') && isDraftYear(seasonOf(story)) && <a className="chip chip-team" href={href.draft(seasonOf(story))}>{seasonOf(story)} NBA draft</a>}
             {story.categories.map((c) => <a key={c} className="chip chip-cat" href={href.category(c)}>{categoryInfo(c)?.name}</a>)}
           </dd></div>
