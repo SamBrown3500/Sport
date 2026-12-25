@@ -730,7 +730,23 @@ a.contender-team:hover { color: var(--link); }
 .champ-recent a { color: var(--ink); }
 .champ-recent b { font-family: var(--serif); }
 
+/* Newsletter signup: home page, narrative pages and /newsletter */
+.signup { border: 2px solid var(--ink); border-left: 8px solid var(--accent); padding: 20px 24px; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px 32px; align-items: center; }
+.signup h2 { font: 800 26px/1.1 var(--serif); margin-top: 6px; }
+.signup-pitch { margin: 6px 0 0; font: 17px/1.4 var(--serif); }
+.signup-row { display: flex; border: 2px solid var(--ink); }
+.signup-row input { flex: 1; min-width: 0; font: 16px var(--ui); padding: 12px 14px; border: 0; background: var(--surface); color: var(--ink); }
+.signup-row input:focus { outline: 2px solid var(--accent); outline-offset: -4px; }
+.signup-row button { font: 700 13px var(--ui); letter-spacing: 0.08em; text-transform: uppercase; background: var(--ink); color: var(--bg); border: 0; padding: 0 20px; cursor: pointer; }
+.signup-note { margin: 8px 0 0; font: 13px var(--ui); color: var(--muted); }
+.signup-note.is-error { color: var(--doubt); font-weight: 600; }
+.signup-trap { position: absolute; left: -9999px; }
+.signup-page { max-width: 560px; }
+.signup-note.is-sent { color: var(--ink); font-weight: 600; }
+.story .signup { margin-block: 24px; }
+
 @media (max-width: 900px) {
+  .signup { grid-template-columns: minmax(0, 1fr); padding: 18px; }
   .intro, .lead-grid, .game, .three-col { grid-template-columns: minmax(0, 1fr); }
   .rail { border-left: 0; padding-left: 0; }
   .home-decade-row { grid-template-columns: repeat(5, minmax(0, 1fr)); }
