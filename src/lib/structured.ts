@@ -67,7 +67,8 @@ export function structuredData(route: Route, key: string, origin = `https://${si
         ...s.players.map(playerName).filter(Boolean).map((n) => ({ '@type': 'Person', name: n })),
         ...s.teams.map(teamName).filter(Boolean).map((n) => ({ '@type': 'SportsTeam', name: n, sport: 'Basketball' })),
       ];
-      const citation = (s.sources ?? []).map((c) => getSource(c.source)).filter((src) => !!src).map((src) => ({
+      // A narrative can quote one source several times; list each source once, as the page does.
+      const citation = [...new Set((s.sources ?? []).map((c) => c.source))].map((id) => getSource(id)).filter((src) => !!src).map((src) => ({
         '@type': 'CreativeWork',
         name: src!.title,
         ...(src!.outlet ? { publisher: { '@type': 'Organization', name: src!.outlet } } : {}),
