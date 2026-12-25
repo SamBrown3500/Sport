@@ -9,8 +9,10 @@ import { llmsTxt } from './src/lib/llms';
 // scripts/prerender.tsx writes a ready-made page for every address (npm run build).
 // `vite build --mode preview` makes one self-contained dist-preview/index.html for
 // the hosted preview, which can live anywhere (npm run build:preview).
+// The live build keeps every photo as its own file (assetsInlineLimit 0) so the
+// ready-made pages can point at it.
 export default defineConfig(({ mode }) => ({
-  build: { chunkSizeWarningLimit: 4000, ...(mode === 'preview' ? { outDir: 'dist-preview' } : {}) },
+  build: { chunkSizeWarningLimit: 4000, ...(mode === 'preview' ? { outDir: 'dist-preview' } : { assetsInlineLimit: 0 }) },
   plugins: [
     react(),
     ...(mode === 'preview' ? [viteSingleFile()] : []),

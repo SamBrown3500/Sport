@@ -172,7 +172,7 @@ export default function App() {
         <div className="footer-inner">
           <div className="footer-brand">
             <a className="footer-name" href={href.home}>{site.name}</a>
-            <p>{site.description} Facts from Basketball Reference; every narrative lists its sources.</p>
+            <p>{site.description} Facts from Basketball Reference; each narrative lists the sources it has.</p>
           </div>
           <nav aria-label="Browse">
             <b>Browse</b>
@@ -196,7 +196,7 @@ export default function App() {
             <a href={href.forum}>Forum</a>
           </nav>
         </div>
-        <p className="footer-fine">{site.domain} · Narratives marked draft are awaiting sources.</p>
+        <p className="footer-fine">{site.domain} · A few older narratives are still awaiting sources.</p>
       </footer>
     </SearchContext.Provider>
   );

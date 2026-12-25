@@ -50,9 +50,9 @@ function FinalsFavorites() {
               return (
                 <tr key={r.season}>
                   <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
-                  <td className="wrap">{b?.preseason.length ? b.preseason.map((t) => <div key={t.team}><CallCell t={t} /></div>) : b?.preseasonNote ? <span className="note">{b.preseasonNote.text}</span> : <CallCell />}</td>
-                  <td className="wrap"><CallCell t={b?.beforeFinals} proxy={b?.proxy} /></td>
-                  <td className="wrap"><strong>{r.winner}</strong> beat {r.loser}, {r.result}{r.notion ? <> · <a href={href.story(r.notion.story.id)}>Read the narrative</a></> : null}</td>
+                  <td className="wrap" data-label="Expected before the season">{b?.preseason.length ? b.preseason.map((t) => <div key={t.team}><CallCell t={t} /></div>) : b?.preseasonNote ? <span className="note">{b.preseasonNote.text}</span> : <CallCell />}</td>
+                  <td className="wrap" data-label="Expected before the Finals"><CallCell t={b?.beforeFinals} proxy={b?.proxy} /></td>
+                  <td className="wrap" data-label="What happened"><strong>{r.winner}</strong> beat {r.loser}, {r.result}{r.notion ? <> · <a href={href.story(r.notion.story.id)}>Read the narrative</a></> : null}</td>
                 </tr>
               );
             })}
@@ -133,7 +133,7 @@ function MvpFavorites() {
             {rows.map((r) => (
               <tr key={r.season}>
                 <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
-                <td className="wrap">
+                <td className="wrap" data-label="Favored at the time">
                   {r.favorites.length
                     ? r.favorites.map((f) => (
                       <div key={f.player}>
@@ -143,7 +143,7 @@ function MvpFavorites() {
                     ))
                     : <span className="note">No favorite on record yet</span>}
                 </td>
-                <td className="wrap">
+                <td className="wrap" data-label="Who won, and why">
                   <strong>{r.winnerNote?.playerId ? <a href={href.player(r.winnerNote.playerId)}>{r.winner[1]}</a> : r.winner[1]}</strong> <span className="note">{r.winner[2]}</span>
                   {r.winnerNote?.turn && <><br /><span className="note">{r.winnerNote.turn}</span></>}
                 </td>
@@ -171,13 +171,13 @@ function NumberOnePicks() {
             {rows.map((r) => (
               <tr key={r.year}>
                 <td><a href={href.draft(r.year)}>{r.year}</a></td>
-                <td className="wrap"><strong>{r.pick[2]}</strong><br /><span className="note">{teamName(r.pick[1], r.year)}</span></td>
-                <td className="wrap">{r.note ? r.note.expected : <span className="note">No draft-night take on record yet</span>}</td>
-                <td className="wrap">
+                <td className="wrap" data-label="No. 1 pick"><strong>{r.pick[2]}</strong><br /><span className="note">{teamName(r.pick[1], r.year)}</span></td>
+                <td className="wrap" data-label="Expected on draft night">{r.note ? r.note.expected : <span className="note">No draft-night take on record yet</span>}</td>
+                <td className="wrap" data-label="How it turned out">
                   {r.note && <><span className={`billed turned-${r.note.turned}`}>{OUTCOME[r.note.turned]}</span> {r.note.happened}<br /></>}
                   <span className="note">{r.note?.career ?? (r.pick[4] ? `${r.pick[4]} seasons, ${(r.pick[5] ?? 0).toFixed(1)} career win shares` : 'Never played in the NBA')}</span>
                 </td>
-                <td className="wrap">{r.best ? (r.best[2] === r.pick[2] ? <strong>The No. 1 pick</strong> : <>{r.best[2]} <span className="note">({r.best[0] ? `No. ${r.best[0]}` : 'later round'})</span></>) : <span className="note">Too soon to tell</span>}</td>
+                <td className="wrap" data-label="Best career in the class">{r.best ? (r.best[2] === r.pick[2] ? <strong>The No. 1 pick</strong> : <>{r.best[2]} <span className="note">({r.best[0] ? `No. ${r.best[0]}` : 'later round'})</span></>) : <span className="note">Too soon to tell</span>}</td>
               </tr>
             ))}
           </tbody>
@@ -202,7 +202,7 @@ function ChampionsNobodyExpected() {
             {rows.map((r) => (
               <tr key={r.season}>
                 <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
-                <td className="wrap">
+                <td className="wrap" data-label="Expected before the season">
                   {r.picks.map((t) => (
                     <div key={t.team}>
                       <strong>{t.teamId ? <a href={href.team(t.teamId)}>{t.team}</a> : t.team}</strong> <Verdict v="busted" />
@@ -210,7 +210,7 @@ function ChampionsNobodyExpected() {
                     </div>
                   ))}
                 </td>
-                <td className="wrap">
+                <td className="wrap" data-label="Who won instead">
                   <strong>{r.champion}</strong> beat the {r.loser}, {r.result}
                   {r.beforeFinals && <><br /><span className="note">{r.beforeFinals.verdict === 'held' ? 'Favored by the time the Finals started' : `Still the underdog in the Finals, where the ${r.beforeFinals.team} were favored`}.</span></>}
                   {r.notion && <><br /><a href={href.story(r.notion.story.id)}>Read the narrative</a></>}
@@ -236,13 +236,13 @@ function FailedFavorites() {
           {rows.map((r) => (
             <tr key={`${r.season}-${r.team.team}`}>
               <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
-              <td className="wrap">
+              <td className="wrap" data-label="The pick, and why">
                 <strong>{r.team.teamId ? <a href={href.team(r.team.teamId)}>{r.team.team}</a> : r.team.team}</strong>
                 <br /><span className="note">{r.team.picks.map((p) => p.detail).join('; ')}</span>
                 {r.team.picks.find((p) => p.story) && <> · <a href={href.story(r.team.picks.find((p) => p.story)!.story!)}>The story</a></>}
               </td>
-              <td className="wrap">{r.team.ended ?? '—'}</td>
-              <td>{r.champion}</td>
+              <td className="wrap" data-label="How it ended">{r.team.ended ?? '—'}</td>
+              <td data-label="Champion">{r.champion}</td>
             </tr>
           ))}
         </tbody>
@@ -266,16 +266,16 @@ function DraftOutcomes({ turned }: { turned: 'bust' | 'steal' }) {
           {rows.map((r) => (
             <tr key={`${r.year}-${r.note.player}`}>
               <td><a href={href.draft(r.year)}>{r.year}</a></td>
-              <td className="wrap"><strong>{r.note.player}</strong>{r.note.went && <><br /><span className="note">{r.note.went}</span></>}</td>
-              <td className="wrap">
+              <td className="wrap" data-label="Player"><strong>{r.note.player}</strong>{r.note.went && <><br /><span className="note">{r.note.went}</span></>}</td>
+              <td className="wrap" data-label="Expected on draft night">
                 <span className={`billed draft-${r.note.billed}`}>{DRAFT_BILLED[r.note.billed]}</span> {r.note.expected}
               </td>
-              <td className="wrap">
+              <td className="wrap" data-label="What happened">
                 {r.note.happened}
                 {r.note.career && <><br /><span className="note">{r.note.career}</span></>}
                 {r.note.story && <><br /><a href={href.story(r.note.story)}>Read the narrative</a></>}
               </td>
-              {turned === 'bust' && <td className="wrap">{r.best ? <>{r.best[2]} <span className="note">({r.best[0] ? `No. ${r.best[0]}` : 'later round'})</span></> : <span className="note">—</span>}</td>}
+              {turned === 'bust' && <td className="wrap" data-label="Best career in the class">{r.best ? <>{r.best[2]} <span className="note">({r.best[0] ? `No. ${r.best[0]}` : 'later round'})</span></> : <span className="note">—</span>}</td>}
             </tr>
           ))}
         </tbody>
@@ -416,9 +416,9 @@ function BestRecord() {
             {rows.map((r) => (
               <tr key={r.season}>
                 <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
-                <td className="wrap">{r.teams.map((t) => <div key={t.team}><strong>{t.team}</strong> {t.wins}-{t.losses} <Verdict v={t.won ? 'held' : 'busted'} /></div>)}</td>
-                <td className="wrap">{r.teams.map((t) => <div key={t.team}>{t.ended ?? '—'}</div>)}</td>
-                <td className="wrap">
+                <td className="wrap" data-label="Best record">{r.teams.map((t) => <div key={t.team}><strong>{t.team}</strong> {t.wins}-{t.losses} <Verdict v={t.won ? 'held' : 'busted'} /></div>)}</td>
+                <td className="wrap" data-label="How they went out">{r.teams.map((t) => <div key={t.team}>{t.ended ?? '—'}</div>)}</td>
+                <td className="wrap" data-label="Champion">
                   {r.teams.some((t) => t.won) ? <span className="note">Same team</span> : <><strong>{r.champion}</strong>{r.champRecord ? ` ${r.champRecord.wins}-${r.champRecord.losses}` : ''}</>}
                   {r.notion ? <> · <a href={href.story(r.notion.story.id)}>Read the narrative</a></> : null}
                 </td>
@@ -443,10 +443,10 @@ function FinalsUpsets() {
           {rows.map((r) => (
             <tr key={r.season}>
               <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
-              <td className="wrap"><strong>{r.winner.team}</strong> {r.winner.wins}-{r.winner.losses}<br /><span className="note">Won {r.series[3]}</span></td>
-              <td className="wrap">{r.loser.team} {r.loser.wins}-{r.loser.losses}</td>
-              <td className="wrap">{r.preseason.length ? r.preseason.map((t) => <div key={t.team}><CallCell t={t} /></div>) : <span className="note">No pick on record yet</span>}</td>
-              <td className="wrap">{r.notion ? <>{r.notion.expected} {r.notion.happened} <a href={href.story(r.notion.story.id)}>Read it</a></> : '—'}</td>
+              <td className="wrap" data-label="Champion"><strong>{r.winner.team}</strong> {r.winner.wins}-{r.winner.losses}<br /><span className="note">Won {r.series[3]}</span></td>
+              <td className="wrap" data-label="Beat">{r.loser.team} {r.loser.wins}-{r.loser.losses}</td>
+              <td className="wrap" data-label="Picked before the season">{r.preseason.length ? r.preseason.map((t) => <div key={t.team}><CallCell t={t} /></div>) : <span className="note">No pick on record yet</span>}</td>
+              <td className="wrap" data-label="The narrative">{r.notion ? <>{r.notion.expected} {r.notion.happened} <a href={href.story(r.notion.story.id)}>Read it</a></> : '—'}</td>
             </tr>
           ))}
         </tbody>
@@ -470,12 +470,12 @@ function Turns({ direction }: { direction: 'up' | 'down' }) {
           {rows.map((r) => (
             <tr key={`${r.season}-${r.now.team}`}>
               <td><a href={href.season(r.season)}>{seasonLabel(r.season)}</a></td>
-              <td><strong>{r.now.team}</strong></td>
-              <td className="num">{r.before.wins}-{r.before.losses}</td>
-              <td className="num">{r.now.wins}-{r.now.losses}</td>
-              <td className="num">{r.change > 0 ? `+${r.change}` : r.change}</td>
-              <td className="wrap">{r.ended ?? '—'}</td>
-              <td className="wrap">{story(r)}</td>
+              <td data-label="Team"><strong>{r.now.team}</strong></td>
+              <td className="num" data-label="Year before">{r.before.wins}-{r.before.losses}</td>
+              <td className="num" data-label="That year">{r.now.wins}-{r.now.losses}</td>
+              <td className="num" data-label="Wins">{r.change > 0 ? `+${r.change}` : r.change}</td>
+              <td className="wrap" data-label="How it ended">{r.ended ?? '—'}</td>
+              <td className="wrap" data-label="Expected vs. what happened">{story(r)}</td>
             </tr>
           ))}
         </tbody>
