@@ -36,11 +36,13 @@ export function PageHead({ eyebrow, title, children }: { eyebrow?: string; title
   );
 }
 
-export function PrevNext({ prev, next }: { prev?: [string, string]; next?: [string, string] }) {
+/** `quiet` asks search engines not to follow the links (day pages, which run on forever). */
+export function PrevNext({ prev, next, quiet }: { prev?: [string, string]; next?: [string, string]; quiet?: boolean }) {
+  const rel = quiet ? 'nofollow' : undefined;
   return (
     <div className="prevnext">
-      {prev ? <a href={prev[1]}>← {prev[0]}</a> : <span />}
-      {next ? <a href={next[1]}>{next[0]} →</a> : <span />}
+      {prev ? <a href={prev[1]} rel={rel}>← {prev[0]}</a> : <span />}
+      {next ? <a href={next[1]} rel={rel}>{next[0]} →</a> : <span />}
     </div>
   );
 }

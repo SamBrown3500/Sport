@@ -429,7 +429,7 @@ export function StoryDebates({ story }: { story: Story }) {
   const notion = notionFor(story);
   return (
     <Section title="Debate" count={list.length || undefined}
-      aside={<a className="more" href={href.forumDebate(story.id)}>Start a debate →</a>}>
+      aside={<a className="more" rel="nofollow" href={href.forumDebate(story.id)}>Start a debate →</a>}>
       {list.length
         ? (
           <ul className="headlines">

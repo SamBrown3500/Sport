@@ -7,7 +7,8 @@
  * visitors see the same site as before.
  *
  * dist/story-the-decision.html is served at /story-the-decision by Cloudflare;
- * addresses with no file (forum threads, search) still get index.html.
+ * addresses with no file get 404.html, marked "not found" for search engines;
+ * the app still opens there, so forum threads and empty days work for visitors.
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 import { site } from '../src/site';
@@ -20,7 +21,7 @@ const { createElement } = await import('react');
 const { renderToString } = await import('react-dom/server');
 const { default: App } = await import('../src/App');
 const { canonicalUrl, fullTitle, pageMeta, sitemapKeys, unlistedKeys } = await import('../src/lib/pages');
-const { parse } = await import('../src/lib/router');
+const { routeAt } = await import('../src/lib/router');
 const { isArticle, structuredData } = await import('../src/lib/structured');
 
 const dist = new URL('../dist/', import.meta.url);
@@ -30,10 +31,11 @@ if (!template.includes('<div id="root"></div>')) throw new Error('dist/index.htm
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const origin = `https://${site.domain}`;
 
-const keys = [...sitemapKeys(), ...unlistedKeys()];
+// 404.html answers every address with no file of its own (wrangler.jsonc).
+const keys = [...sitemapKeys(), ...unlistedKeys(), '404'];
 for (const key of keys) {
   loc.pathname = `/${key}`;
-  const route = parse(key);
+  const route = routeAt(key);
   const title = esc(fullTitle(route));
   const description = esc(pageMeta(route).description ?? site.description);
   // Listed pages name their own address as the one to index; the rest say noindex.
