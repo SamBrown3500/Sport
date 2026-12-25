@@ -1,4 +1,4 @@
-import { site } from '../site';
+import { newsletter, site } from '../site';
 import { allSources, allStories, getPlayer, getSource, getStory, getTeam, players, teams } from './db';
 import { MONTHS } from './dates';
 import { allMoves, getMove, offseasons } from './moves';
@@ -123,6 +123,7 @@ function baseMeta(route: Route): { title?: string; description?: string } {
     case 'source': { const s = getSource(route.id); return s ? { title: `Source: ${s.title}` } : {}; }
     case 'sources': return { title: 'Sources' };
     case 'about': return { title: 'About Hindsight Hoops: How the Narratives Are Sourced', description: 'What Hindsight Hoops is, where its facts come from (Basketball Reference), how each narrative is sourced and graded, and how to suggest a correction.' };
+    case 'newsletter': return { title: `${newsletter.name}: Free NBA Email Newsletter`, description: newsletter.pitch };
     case 'players': return { title: 'NBA Players', description: 'Every NBA player on the site, with what people expected of them at the time against what actually happened.' };
     case 'teams': return { title: 'NBA Teams', description: 'Every NBA franchise, season by season: what people expected against what actually happened.' };
     case 'timeline': return { title: 'NBA History Timeline' };
@@ -162,7 +163,7 @@ export function indexable(route: Route): boolean {
   if (key && heldBack(route, key)) return false;
   switch (route.page) {
     case 'home': return true;
-    case 'day': case 'onthisday': case 'search': case 'forum': case 'forumthread': case 'forumnew': return false;
+    case 'day': case 'onthisday': case 'search': case 'forum': case 'forumthread': case 'forumnew': case 'newsletter': return false;
     // A source's own page is just a list of the narratives it backs; send Google to those narratives.
     case 'source': return false;
     case 'notions': return !route.verdict;
@@ -202,7 +203,7 @@ export function unlistedKeys(): string[] {
   const days = new Set(allStories.filter((s) => s.date.length >= 10).map((s) => s.date.slice(0, 10)));
   const links = [
     ...[...days].sort().map((d) => { const [y, m, n] = d.split('-').map(Number); return href.day(y, m, n); }),
-    href.onThisDay(), href.search, href.forum, href.forumTab('debates'), href.forumTab('suggestions'),
+    href.onThisDay(), href.search, href.newsletter, href.forum, href.forumTab('debates'), href.forumTab('suggestions'),
     ...(['busted', 'held', 'mixed', 'open'] as const).map(href.notionsBy),
     ...['trade', 'signing', 'draft-deal', 'deadline', 'blockbuster', 'misses'].map(href.movesBy),
     ...allSources.map((s) => href.source(s.id)),

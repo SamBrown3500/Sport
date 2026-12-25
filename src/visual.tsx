@@ -1,3 +1,4 @@
+import { NewsletterSignup } from './newsletter';
 import { useMemo, useRef, useState } from 'react';
 import { PageHead } from './components';
 import { bbref } from './data/bbref';
@@ -432,6 +433,7 @@ export function Home() {
         </div>
       )}
       <FavoredGame />
+      <NewsletterSignup />
       <Ledger />
       <div className="three-col">
         <GradedTwice />

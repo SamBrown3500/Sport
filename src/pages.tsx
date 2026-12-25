@@ -1,3 +1,4 @@
+import { NewsletterSignup } from './newsletter';
 import { MovesSection } from './moves';
 import { draftSummary, playersFromDraft } from './lib/summaries';
 import { movesFromSource, movesInSeason } from './lib/moves';
@@ -402,6 +403,7 @@ export function StoryPage({ id }: { id: string }) {
         {story.aliases && <div><dt>Also called</dt><dd>{story.aliases.join(', ')}</dd></div>}
       </dl>
       <StoryDebates story={story} />
+      <NewsletterSignup />
       {rel.length > 0 && (
         <Section title="Related narratives">
           <Timeline stories={rel} />
