@@ -143,7 +143,7 @@ export const searchAnswers: Record<string, SearchAnswer> = {
   },
   'story-wilt-100': {
     question: 'When did Wilt Chamberlain score 100 points?',
-    answer: 'On March 2, 1962, in Hershey, Pennsylvania, with no TV cameras there, Wilt Chamberlain scored 100 points as the Philadelphia Warriors beat the Knicks 169-147. It is still the NBA record, and it came in a season he averaged 50.4 a game and lost the MVP to Bill Russell anyway.',
+    answer: 'On March 2, 1962, in Hershey, Pennsylvania, three months after his coach predicted he would do it someday. Wilt Chamberlain\'s 100 came as the Philadelphia Warriors beat the Knicks 169-147. It is still the NBA record, and it came in a season he averaged 50.4 a game and lost the MVP to Bill Russell anyway.',
     links: [['Wilt averages 50 and Russell wins MVP', 'story-russell-mvp-over-wilt-50-1962'], ['1961-62 NBA season', 'nba-season-1961']],
   },
   'story-jazz-move-to-utah': {
