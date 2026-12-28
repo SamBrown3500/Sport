@@ -52,12 +52,11 @@ export function DecadeStrip({ current }: { current?: number }) {
       {counts.map(({ d, n }) => {
         const photo = decadePhotos[d];
         return (
-          <a key={d} href={href.decade(d)} className={d === current ? 'is-current' : ''}
-            aria-label={`${d}s: ${n} narratives`}>
+          <a key={d} href={href.decade(d)} className={d === current ? 'is-current' : ''}>
             {photo
-              ? <img className="decade-photo" src={photo.src} alt={photo.player} title={`${photo.player} · ${photo.author}, ${photo.license}`} loading="lazy" />
+              ? <img className="decade-photo" src={photo.src} alt="" title={`${photo.player} · ${photo.author}, ${photo.license}`} loading="lazy" />
               : <span className="decade-photo is-empty" aria-hidden="true" />}
-            <span className="decade-label">{String(d).slice(2)}s</span>
+            <span className="decade-label"><span className="visually-hidden">{String(d).slice(0, 2)}</span>{String(d).slice(2)}s<span className="visually-hidden">: {n} narratives</span></span>
           </a>
         );
       })}
@@ -277,18 +276,17 @@ export function Month({ year, month }: { year: number; month: number }) {
       <Crumbs items={[['Calendar', href.home], [`${decade}s`, href.decade(decade)], [String(year), href.year(year)], [MONTHS[month - 1]]]} />
       <PageHead eyebrow="Month" title={`${MONTHS[month - 1]} ${year}`} />
       <div className="calendar-wrap">
-        <div className="calendar" role="grid" aria-label={`${MONTHS[month - 1]} ${year}`}>
+        <div className="calendar" role="group" aria-label={`${MONTHS[month - 1]} ${year}`}>
           {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
-            <div key={d} className="dow" role="columnheader">{d}</div>
+            <div key={d} className="dow">{d}</div>
           ))}
           {Array.from({ length: offset }, (_, i) => <div key={`x${i}`} className="cell is-blank" />)}
           {Array.from({ length: days }, (_, i) => {
             const d = i + 1;
             const here = onDay(d);
             return (
-              <a key={d} href={href.day(year, month, d)} rel={here.length ? undefined : 'nofollow'} role="gridcell" className={`cell ${here.length ? 'has' : ''}`}
-                aria-label={`${MONTHS[month - 1]} ${d}${here.length ? `: ${here.map((s) => s.title).join('; ')}` : ''}`}>
-                <span className="num">{d}</span>
+              <a key={d} href={href.day(year, month, d)} rel={here.length ? undefined : 'nofollow'} className={`cell ${here.length ? 'has' : ''}`}>
+                <span className="num"><span className="visually-hidden">{MONTHS[month - 1]} </span>{d}</span>
                 {here.map((s) => (
                   <span key={s.id} className="dot">{s.title}</span>
                 ))}
