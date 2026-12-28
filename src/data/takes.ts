@@ -10,6 +10,16 @@
  */
 
 export const takes: Record<string, string> = {
+  "wilt-100": "Wilt's coach said he'd score 100 someday after his 78, and three months later he did.",
+  "kobe-81": "Wilt's 100 had seemed unreachable for 44 years, and Kobe's 81 in 2006 was the closest anyone had come.",
+  "the-decision": "Dan Gilbert guaranteed the Cavs a title before LeBron won one, but LeBron won two in Miami first.",
+  "magic-hiv": "Magic retired in 1991 with a doctor saying he'd be around a long time, and he won Olympic gold and played again.",
+  "dream-team": "The Dream Team was supposed to win gold easily in 1992, and it beat Croatia 117-85 in the final.",
+  "im-back": "Jordan was thought to need eight or nine games to be himself again in 1995, but he scored 55 in his fifth.",
+  "nba-suspends": "The NBA was heading for games in empty arenas in March 2020, but it shut down that night and didn't return until July 30.",
+  "three-pointer": "Coaches thought the three-pointer would open things up just a bit in 1979, and it did, until teams started taking 37 a game.",
+  "magic-bird-ncaa": "Bird's unbeaten Indiana State was ranked No. 1 but widely doubted, and Magic's Michigan State beat it 75-64.",
+  "russell-last-title": "The Lakers were 11-5 favorites in the 1969 Finals, but Russell's Celtics won Game 7 on their floor for his 11th title.",
   "nba-bubble": "The Disney World bubble was called \"a mesh hat\" before the restart, but it held and the Lakers won the 2020 title.",
   "kings-move-to-sacramento": "The Kings left Kansas City for Sacramento in 1985 with no one expecting a contender soon, then made the playoffs in year one.",
   "capitols-49-11-fall-1947": "The 1947 Capitols went 49-11 and looked like the first champion, but Chicago knocked them out and Philadelphia won the title.",

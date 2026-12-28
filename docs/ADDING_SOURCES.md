@@ -89,7 +89,7 @@ With `-- --reading-lists /mnt/project-files/calpoly-pilot --out /mnt/project-fil
 | Deseret News archive, deseret.com/<year>/... | 1988-now | Free full text, many AP wire stories. Opens from the server (WebFetch). |
 | NBA.com GM Survey | 2002-now | Preseason picks; all years already added. |
 | Google News Archive, news.google.com/newspapers | varies | Free page scans by paper and date, no text search. Slow; use for one hard-to-find date. |
-| Sports Illustrated Vault | | Gone (every vault.si.com page returns 404). SI issues only as PDFs from gam. |
+| Sports Illustrated Vault, vault.si.com | 1954-now | Works again (Dec 2026) from the server (WebFetch), not every issue. |
 | Library of Congress (Chronicling America) | to 1963 | Blocked by a bot check. |
 | archive.org (old ESPN.com, CNNSI.com pages) | 1995-2010 | Built-in browser asks for gam's OK first. |
 | Reddit, nytimes.com | | Blocked; gam saves PDFs. |

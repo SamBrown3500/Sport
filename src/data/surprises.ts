@@ -102,7 +102,8 @@ export const surprises: Partial<Record<number, SurpriseNote[]>> = {
   ],
   1961: [
     { title: 'Wilt Chamberlain scores 100', kind: 'shock', story: 'wilt-100',
-      happened: `In Hershey, Pennsylvania, with no TV cameras present, Chamberlain scored 100 in a 169-147 win over the Knicks. It is still the single-game record.` },
+      expected: `After Chamberlain scored 78 that December, his coach said he would hit 100 someday.`,
+      happened: `He did it three months later, in Hershey, Pennsylvania, in a 169-147 win over the Knicks. It is still the single-game record.` },
   ],
   1962: [
     { title: 'The Royals knock out Syracuse', kind: 'upset', story: 'royals-shock-syracuse-push-celtics-1963',
@@ -271,7 +272,8 @@ export const surprises: Partial<Record<number, SurpriseNote[]>> = {
   ],
   1991: [
     { title: 'Magic Johnson announces he has HIV', kind: 'shock', story: 'magic-hiv',
-      happened: `At a news conference that stunned the country, Johnson said he had tested positive and was retiring immediately.` },
+      expected: `He had taken the Lakers to the Finals five months earlier. The team doctor expected him to stay healthy and be around a long time.`,
+      happened: `He retired on the spot, won Olympic gold in 1992 and came back for 32 games in 1996.` },
     { title: 'Don Nelson breaks up Run TMC', kind: 'shock', story: 'warriors-break-up-run-tmc',
       expected: `Chris Mullin, Mitch Richmond and Tim Hardaway had combined for 72.5 points a game.`,
       happened: `Looking for size, Nelson traded Richmond for Billy Owens. The Warriors won 55, but thin defense and no size kept them from going far.` },
